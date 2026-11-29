@@ -251,54 +251,78 @@ function closeCart() {
   document.getElementById('cartDrawer')?.classList.remove('active');
 }
 
-// Stripe initialization
-const stripeKey = 'pk_test_51UgI9ZLt7WQohJAwSPTJqqSEP5XbQDcZViTGUdDaHvWz0bRijtdJrjmNAvHDF3V5QvZu4QH1vpoorj09qbufG6sj00tCOiUfgL';
-let stripe = null;
-let elements = null;
-let cardElement = null;
+// PayPal Smart Buttons Initialization
+let paypalRendered = false;
 
-function initStripe() {
-  if (typeof Stripe === 'undefined') {
-    setTimeout(initStripe, 200);
-    return;
-  }
-  if (!stripe) {
-    try {
-      stripe = Stripe(stripeKey);
-      elements = stripe.elements();
-      cardElement = elements.create('card', {
-        hidePostalCode: false,
-        style: {
-          base: {
-            color: '#1a1a1a',
-            fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-            fontSmoothing: 'antialiased',
-            fontSize: '16px',
-            lineHeight: '24px',
-            '::placeholder': {
-              color: '#a0a0a0'
-            }
-          },
-          invalid: {
-            color: '#e74c3c',
-            iconColor: '#e74c3c'
-          }
-        }
-      });
-      const cardMountPoint = document.getElementById('card-element');
-      if (cardMountPoint) {
-        cardElement.mount('#card-element');
-        cardElement.on('change', (event) => {
-          const displayError = document.getElementById('card-errors');
-          if (displayError) {
-            displayError.textContent = event.error ? event.error.message : '';
-          }
-        });
+function initPayPalButtons() {
+  const container = document.getElementById('paypal-button-container');
+  if (!container || paypalRendered || typeof paypal === 'undefined') return;
+
+  container.innerHTML = '';
+  paypal.Buttons({
+    style: {
+      layout: 'vertical',
+      color:  'gold',
+      shape:  'rect',
+      label:  'paypal',
+      height: 44
+    },
+    createOrder: function(data, actions) {
+      const custName = document.getElementById('custName')?.value.trim();
+      const custEmail = document.getElementById('custEmail')?.value.trim();
+      const custAddr = document.getElementById('custAddr')?.value.trim();
+
+      if (!custName || !custEmail || !custAddr) {
+        alert('Please fill in your Name, Email, and Address before paying.');
+        return;
       }
-    } catch (err) {
-      console.error('Stripe initialization failed:', err);
+
+      const totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
+      const totalGBP = cart.reduce((sum, i) => sum + i.priceGBP * i.qty, 0);
+      const isGBP = currentCurrency === 'GBP';
+      const val = isGBP ? totalGBP.toFixed(2) : totalUSD.toFixed(2);
+      const curr = isGBP ? 'GBP' : 'USD';
+
+      return actions.order.create({
+        purchase_units: [{
+          description: "SONG CELADON - Imperial Chinese Porcelain",
+          amount: {
+            currency_code: curr,
+            value: val
+          }
+        }]
+      });
+    },
+    onApprove: function(data, actions) {
+      return actions.order.capture().then(function(details) {
+        closeModal();
+        const orderRef = 'SC-' + Math.floor(100000 + Math.random() * 900000);
+        const custName = document.getElementById('custName')?.value || details.payer.name.given_name;
+        const custEmail = document.getElementById('custEmail')?.value || details.payer.email_address;
+        const totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
+        const totalGBP = cart.reduce((sum, i) => sum + i.priceGBP * i.qty, 0);
+
+        const successModal = document.getElementById('successModal');
+        if (successModal) {
+          document.getElementById('orderSuccessRef').textContent = `Order Reference: ${orderRef}`;
+          document.getElementById('successName').textContent = custName;
+          document.getElementById('successEmail').textContent = custEmail;
+          document.getElementById('successTotal').textContent = formatPrice(totalUSD, totalGBP);
+          document.getElementById('successMethod').textContent = 'PayPal Verified Payment';
+          successModal.classList.add('active');
+        }
+
+        cart = [];
+        updateCartUI();
+        document.getElementById('orderForm')?.reset();
+      });
+    },
+    onError: function(err) {
+      console.error('PayPal Checkout Error:', err);
     }
-  }
+  }).render('#paypal-button-container');
+
+  paypalRendered = true;
 }
 
 // Modal
@@ -312,9 +336,7 @@ function openModal() {
   let totalGBP = cart.reduce((sum, i) => sum + i.priceGBP * i.qty, 0);
   if (modalTotal) modalTotal.textContent = formatPrice(totalUSD, totalGBP);
 
-  if (!cardElement) {
-    setTimeout(initStripe, 50);
-  }
+  setTimeout(initPayPalButtons, 100);
 }
 
 function closeModal() {
@@ -325,7 +347,6 @@ function closeModal() {
 document.addEventListener('DOMContentLoaded', () => {
   renderProducts(PRODUCTS);
   updateCartUI();
-  initStripe();
 
   // Currency select
   const currencySelect = document.getElementById('currencySelect');
@@ -378,69 +399,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // Checkout modal
   document.getElementById('checkoutBtn')?.addEventListener('click', openModal);
   document.getElementById('closeModalBtn')?.addEventListener('click', closeModal);
-
-  // Order submission
-  const orderForm = document.getElementById('orderForm');
-  if (orderForm) {
-    orderForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      
-      const paySubmitBtn = document.getElementById('paySubmitBtn');
-      if (paySubmitBtn) {
-        paySubmitBtn.disabled = true;
-        paySubmitBtn.textContent = 'Processing Payment...';
-      }
-
-      const orderRef = 'SC-' + Math.floor(100000 + Math.random() * 900000);
-      const custName = document.getElementById('custName')?.value || 'Valued Collector';
-      const custEmail = document.getElementById('custEmail')?.value || '';
-      const custAddr = document.getElementById('custAddr')?.value || '';
-      const totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
-      const totalGBP = cart.reduce((sum, i) => sum + i.priceGBP * i.qty, 0);
-      const formattedTotal = formatPrice(totalUSD, totalGBP);
-
-      // Create Payment Token via Stripe SDK
-      if (stripe && cardElement) {
-        const {token, error} = await stripe.createToken(cardElement, {
-          name: custName,
-          address_line1: custAddr
-        });
-
-        if (error) {
-          const errorElement = document.getElementById('card-errors');
-          if (errorElement) errorElement.textContent = error.message;
-          if (paySubmitBtn) {
-            paySubmitBtn.disabled = false;
-            paySubmitBtn.textContent = '🔒 Pay Now & Place Order';
-          }
-          return;
-        }
-      }
-
-      closeModal();
-
-      // Show professional in-site order confirmation
-      const successModal = document.getElementById('successModal');
-      if (successModal) {
-        document.getElementById('orderSuccessRef').textContent = `Order Reference: ${orderRef}`;
-        document.getElementById('successName').textContent = custName;
-        document.getElementById('successEmail').textContent = custEmail;
-        document.getElementById('successTotal').textContent = formattedTotal;
-        document.getElementById('successMethod').textContent = 'Stripe 256-bit Encrypted Card Payment';
-        successModal.classList.add('active');
-      }
-
-      // Reset cart & form
-      cart = [];
-      updateCartUI();
-      orderForm.reset();
-      if (cardElement) cardElement.clear();
-      if (paySubmitBtn) {
-        paySubmitBtn.disabled = false;
-        paySubmitBtn.textContent = '🔒 Pay Now & Place Order';
-      }
-    });
-  }
 
   // Close success modal
   document.getElementById('closeSuccessBtn')?.addEventListener('click', () => {

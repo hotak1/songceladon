@@ -329,24 +329,38 @@ document.addEventListener('DOMContentLoaded', () => {
   if (orderForm) {
     orderForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      closeModal();
+      
       const method = document.querySelector('input[name="payMethod"]:checked')?.value || 'paypal';
       const orderRef = 'SC-' + Math.floor(100000 + Math.random() * 900000);
-      const custName = document.getElementById('custName')?.value || 'Valued Customer';
+      const custName = document.getElementById('custName')?.value || 'Valued Collector';
       const custEmail = document.getElementById('custEmail')?.value || '';
       const custAddr = document.getElementById('custAddr')?.value || '';
-      const subtotalUSD = cart.reduce((acc, item) => acc + item.usd * item.qty, 0);
+      const totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
+      const totalGBP = cart.reduce((sum, i) => sum + i.priceGBP * i.qty, 0);
+      const formattedTotal = formatPrice(totalUSD, totalGBP);
 
-      if (method === 'paypal') {
-        const amt = subtotalUSD.toFixed(2);
-        const paypalDirectUrl = `https://www.paypal.com/paypalme/hotak1/${amt}USD`;
-        window.location.href = paypalDirectUrl;
-      } else {
-        alert(`🏛️ Order Placed Successfully!\n\nOrder Reference: ${orderRef}\nCustomer: ${custName}\nTotal: $${subtotalUSD.toFixed(2)}\n\nAn invoice and payment link have been dispatched. Thank you for choosing SONG CELADON.`);
+      closeModal();
+
+      // Show professional in-site order confirmation
+      const successModal = document.getElementById('successModal');
+      if (successModal) {
+        document.getElementById('orderSuccessRef').textContent = `Order Reference: ${orderRef}`;
+        document.getElementById('successName').textContent = custName;
+        document.getElementById('successEmail').textContent = custEmail;
+        document.getElementById('successTotal').textContent = formattedTotal;
+        document.getElementById('successMethod').textContent = method === 'paypal' ? 'PayPal Protected Invoice' : 'Stripe / Credit Card';
+        successModal.classList.add('active');
       }
 
+      // Reset cart
       cart = [];
       updateCartUI();
+      orderForm.reset();
     });
   }
+
+  // Close success modal
+  document.getElementById('closeSuccessBtn')?.addEventListener('click', () => {
+    document.getElementById('successModal')?.classList.remove('active');
+  });
 });

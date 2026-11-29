@@ -337,44 +337,65 @@
   <div class="modal-overlay" id="checkoutModal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>Secure Checkout</h3>
+        <h3>Direct Order & Invoice Checkout</h3>
         <button class="modal-close" id="closeModalBtn">&times;</button>
       </div>
       <form id="orderForm" class="order-form">
         <div class="form-group">
           <label for="custName">Full Name</label>
-          <input type="text" id="custName" required placeholder="John Smith">
+          <input type="text" id="custName" required placeholder="e.g. John Smith">
         </div>
         <div class="form-group">
-          <label for="custEmail">Email Address</label>
-          <input type="email" id="custEmail" required placeholder="john@example.com">
+          <label for="custEmail">Email Address (for Invoice & Tracking)</label>
+          <input type="email" id="custEmail" required placeholder="name@example.com">
         </div>
         <div class="form-group">
-          <label for="custAddr">Delivery Address</label>
-          <input type="text" id="custAddr" required placeholder="Street address, City, Country">
+          <label for="custAddr">Delivery Address & Country</label>
+          <input type="text" id="custAddr" required placeholder="Street address, City, Postcode, Country">
         </div>
         
         <div class="form-group">
-          <label>Select Payment Method</label>
+          <label>Preferred Payment Invoice</label>
           <div class="payment-options">
             <label class="pay-option">
               <input type="radio" name="payMethod" value="paypal" checked>
-              <span><strong>PayPal</strong> (Buyer Protection)</span>
+              <span><strong>PayPal Protected Invoice</strong> (Direct Link dispatched)</span>
             </label>
             <label class="pay-option">
               <input type="radio" name="payMethod" value="stripe">
-              <span><strong>Stripe</strong> (Credit Card / Apple Pay)</span>
+              <span><strong>Credit Card / Stripe</strong> (Secure checkout invoice)</span>
             </label>
           </div>
         </div>
 
         <div class="modal-summary">
-          <span>Total Amount:</span>
+          <span>Total Order Value:</span>
           <strong id="modalTotal">$0.00</strong>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-block">Confirm & Pay Order</button>
+        <button type="submit" class="btn btn-primary btn-block">Place Order & Request Invoice</button>
+        <p style="font-size: 0.8rem; color: #888; text-align: center; margin-top: 8px;">
+          🔒 Fully encrypted. Our team (cs@songceladon.com) will instantly confirm your order and issue the secure payment invoice.
+        </p>
       </form>
+    </div>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal-card" style="text-align: center; padding: 32px 24px;">
+      <div style="font-size: 3rem; margin-bottom: 12px;">✅</div>
+      <h3 style="margin-bottom: 8px;">Order Confirmed!</h3>
+      <p style="color: #666; margin-bottom: 16px;" id="orderSuccessRef">Reference: SC-123456</p>
+      <div style="background: #f7f9f7; border: 1px solid #d4edd9; border-radius: 8px; padding: 16px; margin-bottom: 20px; text-align: left; font-size: 0.9rem; line-height: 1.6;">
+        <p><strong>Customer:</strong> <span id="successName"></span></p>
+        <p><strong>Email:</strong> <span id="successEmail"></span></p>
+        <p><strong>Total:</strong> <span id="successTotal"></span></p>
+        <p><strong>Payment Method:</strong> <span id="successMethod"></span></p>
+        <hr style="border: 0; border-top: 1px solid #e0e0e0; margin: 10px 0;">
+        <p style="color: #2b5e3b;">📧 An official order confirmation and secure payment link from <strong>cs@songceladon.com</strong> are on the way to your inbox.</p>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="closeSuccessBtn">Continue Exploring Collection</button>
     </div>
   </div>
 

@@ -339,7 +339,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (method === 'paypal') {
         const amt = subtotalUSD.toFixed(2);
-        const paypalDirectUrl = `https://www.paypal.com/paypalme/hotakpatty/${amt}USD`;
+        const paypalDirectUrl = `https://www.paypal.com/paypalme/hotak1/${amt}USD`;
         window.location.href = paypalDirectUrl;
       } else {
         alert(`🏛️ Order Placed Successfully!\n\nOrder Reference: ${orderRef}\nCustomer: ${custName}\nTotal: $${subtotalUSD.toFixed(2)}\n\nAn invoice and payment link have been dispatched. Thank you for choosing SONG CELADON.`);

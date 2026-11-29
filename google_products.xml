@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Song Celadon - Song Dynasty Longquan &amp; Ru Celadon Art</title>
+    <link>https://songceladon.com</link>
+    <description>Authentic Song dynasty celadon porcelain, master-crafted tea cups, gaiwans, and art vases.</description>
+    
+    <!-- Product 1 -->
+    <item>
+      <g:id>celadon_001</g:id>
+      <g:title>Southern Song Guan Kiln Celadon Mallet Vase (青瓷紙槌瓶)</g:title>
+      <g:description>Exquisite mallet vase featuring a thick, jade-like celadon glaze with iron-wire craquelure. Masterfully fired at 1280°C in the tradition of Southern Song Guan imperial ware.</g:description>
+      <g:link>https://songceladon.com/#catalog</g:link>
+      <g:image_link>https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&amp;fit=crop&amp;w=800&amp;q=80</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>480.00 USD</g:price>
+      <g:brand>Song Celadon</g:brand>
+      <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
+    </item>
+
+    <!-- Product 2 -->
+    <item>
+      <g:id>celadon_002</g:id>
+      <g:title>Longquan Plum Green Celadon Lotus Petal Bowl (蓮瓣碗)</g:title>
+      <g:description>Classic Song lotus relief bowl with lustrous meiziqing (plum green) glaze. Perfect for traditional Gongfu tea ceremony and collector display.</g:description>
+      <g:link>https://songceladon.com/#catalog</g:link>
+      <g:image_link>https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&amp;fit=crop&amp;w=800&amp;q=80</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>195.00 USD</g:price>
+      <g:brand>Song Celadon</g:brand>
+      <g:google_product_category>Home &amp; Garden &gt; Kitchen &amp; Dining &gt; Tableware &gt; Bowls</g:google_product_category>
+    </item>
+
+    <!-- Product 3 -->
+    <item>
+      <g:id>celadon_003</g:id>
+      <g:title>Ru Kiln Sky-Blue Celadon Master Tea Cup (汝窯天青品茗杯)</g:title>
+      <g:description>Treasured tianqing (sky-blue) Ru-style glaze with fine golden-thread ice-crackles that gradually deepen when seasoned with aged tea liquor.</g:description>
+      <g:link>https://songceladon.com/#catalog</g:link>
+      <g:image_link>https://images.unsplash.com/photo-1594911772125-07fc7a2d8d9f?auto=format&amp;fit=crop&amp;w=800&amp;q=80</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>120.00 USD</g:price>
+      <g:brand>Song Celadon</g:brand>
+      <g:google_product_category>Home &amp; Garden &gt; Kitchen &amp; Dining &gt; Tableware &gt; Drinkware &gt; Tea Cups</g:google_product_category>
+    </item>
+
+    <!-- Product 4 -->
+    <item>
+      <g:id>celadon_004</g:id>
+      <g:title>Song Ge Kiln Ice-Crack Glaze Tea Caddy (哥窯百圾碎茶倉)</g:title>
+      <g:description>Airtight brass-lined celadon storage jar adorned with authentic dark-and-gold crackle matrix, ideal for preserving premium oolong and puerh tea.</g:description>
+      <g:link>https://songceladon.com/#catalog</g:link>
+      <g:image_link>https://images.unsplash.com/photo-1563227812-0ea4c22e6cc8?auto=format&amp;fit=crop&amp;w=800&amp;q=80</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>260.00 USD</g:price>
+      <g:brand>Song Celadon</g:brand>
+      <g:google_product_category>Home &amp; Garden &gt; Kitchen &amp; Dining &gt; Food Storage &gt; Canisters</g:google_product_category>
+    </item>
+
+    <!-- Product 5 -->
+    <item>
+      <g:id>celadon_005</g:id>
+      <g:title>Longquan Kinuta Celadon Phoenix-Ear Vase (鳳耳雙耳瓶)</g:title>
+      <g:description>Ceremonial table vase featuring twin stylized phoenix handles and unctuous powdery green glaze, reflecting the height of Southern Song refined taste.</g:description>
+      <g:link>https://songceladon.com/#catalog</g:link>
+      <g:image_link>https://images.unsplash.com/photo-1581783342308-f792dbdd27c5?auto=format&amp;fit=crop&amp;w=800&amp;q=80</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>540.00 USD</g:price>
+      <g:brand>Song Celadon</g:brand>
+      <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
+    </item>
+
+    <!-- Product 6 -->
+    <item>
+      <g:id>celadon_006</g:id>
+      <g:title>Song Celadon Handcrafted Gongfu Gaiwan (青瓷三才蓋碗)</g:title>
+      <g:description>Three-piece ceremonial brewing vessel (lid, bowl, and saucer) engineered with ergonomic flared rim and silky smooth jade celadon touch.</g:description>
+      <g:link>https://songceladon.com/#catalog</g:link>
+      <g:image_link>https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&amp;fit=crop&amp;w=800&amp;q=80</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>165.00 USD</g:price>
+      <g:brand>Song Celadon</g:brand>
+      <g:google_product_category>Home &amp; Garden &gt; Kitchen &amp; Dining &gt; Tableware &gt; Drinkware &gt; Tea Pots</g:google_product_category>
+    </item>
+  </channel>
+</rss>

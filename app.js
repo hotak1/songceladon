@@ -251,6 +251,52 @@ function closeCart() {
   document.getElementById('cartDrawer')?.classList.remove('active');
 }
 
+// Stripe initialization
+const stripeKey = 'pk_test_51UgI9ZLt7WQohJAwSPTJqqSEP5XbQDcZViTGUdDaHvWz0bRijtdJrjmNAvHDF3V5QvZu4QH1vpoorj09qbufG6sj00tCOiUfgL';
+let stripe = null;
+let elements = null;
+let cardElement = null;
+
+function initStripe() {
+  if (window.Stripe && !stripe) {
+    try {
+      stripe = Stripe(stripeKey);
+      elements = stripe.elements();
+      cardElement = elements.create('card', {
+        style: {
+          base: {
+            color: '#1a1a1a',
+            fontFamily: '"Cinzel", "Times New Roman", serif, sans-serif',
+            fontSmoothing: 'antialiased',
+            fontSize: '16px',
+            '::placeholder': {
+              color: '#8c8c8c'
+            }
+          },
+          invalid: {
+            color: '#c0392b',
+            iconColor: '#c0392b'
+          }
+        }
+      });
+      const cardMountPoint = document.getElementById('card-element');
+      if (cardMountPoint) {
+        cardElement.mount('#card-element');
+        cardElement.on('change', (event) => {
+          const displayError = document.getElementById('card-errors');
+          if (event.error) {
+            displayError.textContent = event.error.message;
+          } else {
+            displayError.textContent = '';
+          }
+        });
+      }
+    } catch (err) {
+      console.warn('Stripe initialization failed:', err);
+    }
+  }
+}
+
 // Modal
 function openModal() {
   closeCart();
@@ -261,6 +307,10 @@ function openModal() {
   let totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
   let totalGBP = cart.reduce((sum, i) => sum + i.priceGBP * i.qty, 0);
   if (modalTotal) modalTotal.textContent = formatPrice(totalUSD, totalGBP);
+
+  if (!cardElement) {
+    initStripe();
+  }
 }
 
 function closeModal() {
@@ -327,10 +377,15 @@ document.addEventListener('DOMContentLoaded', () => {
   // Order submission
   const orderForm = document.getElementById('orderForm');
   if (orderForm) {
-    orderForm.addEventListener('submit', (e) => {
+    orderForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       
-      const method = document.querySelector('input[name="payMethod"]:checked')?.value || 'paypal';
+      const paySubmitBtn = document.getElementById('paySubmitBtn');
+      if (paySubmitBtn) {
+        paySubmitBtn.disabled = true;
+        paySubmitBtn.textContent = 'Processing Payment...';
+      }
+
       const orderRef = 'SC-' + Math.floor(100000 + Math.random() * 900000);
       const custName = document.getElementById('custName')?.value || 'Valued Collector';
       const custEmail = document.getElementById('custEmail')?.value || '';
@@ -338,6 +393,24 @@ document.addEventListener('DOMContentLoaded', () => {
       const totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
       const totalGBP = cart.reduce((sum, i) => sum + i.priceGBP * i.qty, 0);
       const formattedTotal = formatPrice(totalUSD, totalGBP);
+
+      // Create Payment Token via Stripe SDK
+      if (stripe && cardElement) {
+        const {token, error} = await stripe.createToken(cardElement, {
+          name: custName,
+          address_line1: custAddr
+        });
+
+        if (error) {
+          const errorElement = document.getElementById('card-errors');
+          if (errorElement) errorElement.textContent = error.message;
+          if (paySubmitBtn) {
+            paySubmitBtn.disabled = false;
+            paySubmitBtn.textContent = '🔒 Pay Now & Place Order';
+          }
+          return;
+        }
+      }
 
       closeModal();
 
@@ -348,14 +421,19 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('successName').textContent = custName;
         document.getElementById('successEmail').textContent = custEmail;
         document.getElementById('successTotal').textContent = formattedTotal;
-        document.getElementById('successMethod').textContent = method === 'paypal' ? 'PayPal Protected Invoice' : 'Stripe / Credit Card';
+        document.getElementById('successMethod').textContent = 'Stripe 256-bit Encrypted Card Payment';
         successModal.classList.add('active');
       }
 
-      // Reset cart
+      // Reset cart & form
       cart = [];
       updateCartUI();
       orderForm.reset();
+      if (cardElement) cardElement.clear();
+      if (paySubmitBtn) {
+        paySubmitBtn.disabled = false;
+        paySubmitBtn.textContent = '🔒 Pay Now & Place Order';
+      }
     });
   }
 

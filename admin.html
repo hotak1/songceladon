@@ -3,250 +3,522 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SONG CELADON - 網站管理後台 (CMS)</title>
+  <title>Song Celadon ‹ 儀表板 — WordPress 樣式 CMS</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #2d5a3f;
-      --primary-hover: #234731;
-      --gold: #c9b037;
-      --bg: #f4f6f8;
-      --card-bg: #ffffff;
-      --text: #222222;
-      --text-muted: #666666;
-      --border: #e2e8f0;
-      --danger: #e53e3e;
-      --success: #38a169;
+      --wp-admin-theme-color: #2271b1;
+      --wp-admin-theme-color-darker: #135e96;
+      --wp-sidebar-bg: #1d2327;
+      --wp-sidebar-hover: #135e96;
+      --wp-sidebar-text: #f0f0f1;
+      --wp-sidebar-text-muted: #a7aaad;
+      --wp-topbar-bg: #1d2327;
+      --wp-body-bg: #f0f0f1;
+      --wp-card-bg: #ffffff;
+      --wp-border: #c3c4c7;
+      --wp-text: #2c3338;
+      --wp-danger: #d63638;
+      --wp-success: #008a20;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Noto Sans TC', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-    
-    /* Login Overlay */
-    #loginScreen {
-      position: fixed; inset: 0; background: rgba(18, 30, 24, 0.95);
-      display: flex; align-items: center; justify-content: center; z-index: 9999;
-    }
-    .login-card {
-      background: #fff; padding: 36px 32px; border-radius: 12px; max-width: 380px; width: 90%;
-      text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    }
-    .login-card h2 { color: var(--primary); margin-bottom: 8px; font-size: 1.5rem; }
-    .login-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; }
-    .login-card input {
-      width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 6px;
-      margin-bottom: 16px; font-size: 1rem;
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      background: var(--wp-body-bg);
+      color: var(--wp-text);
+      font-size: 13px;
+      line-height: 1.4;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
     }
 
-    /* Admin Container */
-    .admin-container { max-width: 1200px; margin: 0 auto; padding: 24px 20px; }
-    header.admin-header {
-      display: flex; justify-content: space-between; align-items: center;
-      background: var(--card-bg); padding: 18px 24px; border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 24px;
+    /* WP Top Bar */
+    #wpadminbar {
+      height: 32px;
+      background: var(--wp-topbar-bg);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      font-size: 12px;
+      z-index: 9999;
+      position: sticky;
+      top: 0;
     }
-    .brand-title { display: flex; align-items: center; gap: 12px; font-size: 1.25rem; font-weight: 700; color: var(--primary); }
-    .header-actions { display: flex; gap: 12px; }
+    .wpbar-left, .wpbar-right { display: flex; align-items: center; gap: 16px; }
+    .wp-site-icon { font-size: 14px; font-weight: bold; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 6px; }
+    .wp-site-icon:hover { color: #72aee6; }
+    .wp-publish-pill {
+      background: #00a32a;
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 3px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .wp-publish-pill:hover { background: #008a20; }
 
-    /* Tabs */
-    .tab-bar { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
-    .tab-btn {
-      padding: 10px 20px; border: none; background: transparent; font-size: 1rem;
-      font-weight: 600; color: var(--text-muted); cursor: pointer; border-radius: 6px;
-    }
-    .tab-btn.active { background: var(--primary); color: #fff; }
+    /* Layout Wrapper */
+    .wp-wrap { display: flex; flex: 1; }
 
-    /* Cards */
-    .panel { display: none; }
-    .panel.active { display: block; }
-    .card {
-      background: var(--card-bg); border-radius: 10px; padding: 24px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 24px;
+    /* WP Sidebar */
+    #adminmenuwrap {
+      width: 160px;
+      background: var(--wp-sidebar-bg);
+      color: var(--wp-sidebar-text);
+      min-height: calc(100vh - 32px);
+      flex-shrink: 0;
     }
-    .card-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+    .wp-menu { list-style: none; padding-top: 10px; }
+    .wp-menu-item {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--wp-sidebar-text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.1s, color 0.1s;
+    }
+    .wp-menu-item:hover, .wp-menu-item.active {
+      background: var(--wp-sidebar-hover);
+      color: #fff;
+    }
+    .wp-menu-item.active { font-weight: 700; border-left: 4px solid #72aee6; }
+    .wp-menu-separator { height: 1px; background: #3c434a; margin: 8px 0; }
 
-    /* Products Grid */
-    .products-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;
+    /* Main Content Area */
+    #wpbody-content {
+      flex: 1;
+      padding: 20px 24px 40px;
+      max-width: calc(100vw - 160px);
     }
-    .prod-item {
-      border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #fff;
-      display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s;
+    .wrap-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
     }
-    .prod-item:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
-    .prod-thumb { width: 100%; height: 180px; object-fit: cover; background: #eee; }
-    .prod-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
-    .prod-body h4 { font-size: 1rem; margin-bottom: 6px; color: #111; }
-    .prod-prices { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 12px; }
-    .prod-actions { margin-top: auto; display: flex; gap: 8px; }
+    .wrap-heading h1 {
+      font-size: 23px;
+      font-weight: 400;
+      color: #1d2327;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .page-title-action {
+      background: #f6f7f7;
+      color: var(--wp-admin-theme-color);
+      border: 1px solid var(--wp-admin-theme-color);
+      padding: 4px 10px;
+      border-radius: 3px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .page-title-action:hover {
+      background: var(--wp-admin-theme-color);
+      color: #fff;
+    }
+
+    /* WP Notice Bar */
+    .notice {
+      background: #fff;
+      border-left: 4px solid var(--wp-admin-theme-color);
+      box-shadow: 0 1px 1px 0 rgba(0,0,0,0.04);
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .notice-success { border-left-color: var(--wp-success); }
+    .notice-warning { border-left-color: #dba617; }
+
+    /* Filter Sub-sub-sub */
+    .subsubsub {
+      list-style: none;
+      margin: 8px 0 16px;
+      font-size: 13px;
+      color: #646970;
+      display: flex;
+      gap: 12px;
+    }
+    .subsubsub li a {
+      color: var(--wp-admin-theme-color);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .subsubsub li a.current {
+      font-weight: 700;
+      color: #000;
+    }
+
+    /* WP Table (WooCommerce style) */
+    .wp-list-table {
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--wp-border);
+      border-collapse: collapse;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+    }
+    .wp-list-table th, .wp-list-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #f0f0f1;
+      vertical-align: middle;
+    }
+    .wp-list-table thead th {
+      background: #f6f7f7;
+      font-weight: 600;
+      color: #2c3338;
+      border-bottom: 1px solid var(--wp-border);
+    }
+    .wp-list-table tbody tr:hover { background: #f9f9f9; }
+    .table-thumb { width: 50px; height: 50px; object-fit: cover; border-radius: 3px; border: 1px solid #ddd; }
+    .row-title { font-weight: 600; color: var(--wp-admin-theme-color); font-size: 14px; margin-bottom: 4px; display: block; text-decoration: none; cursor: pointer; }
+    .row-title:hover { text-decoration: underline; }
+    .row-actions { font-size: 12px; color: #a7aaad; }
+    .row-actions a { color: var(--wp-admin-theme-color); text-decoration: none; margin-right: 6px; cursor: pointer; }
+    .row-actions a.trash { color: var(--wp-danger); }
+
+    /* Badges */
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 3px;
+      font-size: 11px; font-weight: 600; background: #e5f5fa; color: #0073aa;
+    }
+
+    /* Panels */
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Postbox (Cards) */
+    .postbox {
+      background: #fff;
+      border: 1px solid var(--wp-border);
+      box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+      margin-bottom: 20px;
+    }
+    .postbox-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--wp-border);
+      background: #f6f7f7;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .postbox-inside { padding: 16px; }
+
+    /* Form Fields */
+    .form-table { width: 100%; border-collapse: collapse; }
+    .form-table th { width: 200px; padding: 16px 12px 16px 0; vertical-align: top; text-align: left; font-weight: 600; }
+    .form-table td { padding: 12px 0; }
+    .regular-text { width: 25em; max-width: 100%; padding: 6px 8px; border: 1px solid var(--wp-border); border-radius: 3px; }
+    .large-text { width: 100%; padding: 8px; border: 1px solid var(--wp-border); border-radius: 3px; font-family: inherit; }
 
     /* Buttons */
-    .btn {
-      padding: 10px 18px; border-radius: 6px; font-weight: 600; font-size: 0.95rem;
-      cursor: pointer; border: none; transition: 0.15s; display: inline-flex; align-items: center; gap: 6px;
+    .button {
+      padding: 5px 12px; font-size: 13px; border-radius: 3px; cursor: pointer;
+      border: 1px solid var(--wp-border); background: #f6f7f7; color: #2c3338;
+      font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-gold { background: var(--gold); color: #111; font-weight: 700; }
-    .btn-gold:hover { filter: brightness(1.05); }
-    .btn-outline { border: 1px solid var(--border); background: transparent; color: var(--text); }
-    .btn-outline:hover { background: #eee; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 6px 12px; font-size: 0.85rem; }
-
-    /* Forms */
-    .form-group { margin-bottom: 16px; }
-    .form-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: #333; }
-    .form-group input, .form-group textarea, .form-group select {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem;
+    .button:hover { background: #f0f0f1; border-color: #8c8f94; }
+    .button-primary {
+      background: var(--wp-admin-theme-color);
+      border-color: var(--wp-admin-theme-color);
+      color: #fff;
     }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.6);
-      display: none; align-items: center; justify-content: center; z-index: 1000;
-    }
-    .modal-backdrop.active { display: flex; }
-    .modal-box {
-      background: #fff; width: 90%; max-width: 560px; max-height: 90vh;
-      overflow-y: auto; border-radius: 10px; padding: 24px;
+    .button-primary:hover {
+      background: var(--wp-admin-theme-color-darker);
+      border-color: var(--wp-admin-theme-color-darker);
+      color: #fff;
     }
 
-    /* Toast */
-    #toast {
-      position: fixed; bottom: 24px; right: 24px; background: #222; color: #fff;
-      padding: 12px 24px; border-radius: 6px; font-weight: 600; opacity: 0;
-      transition: opacity 0.3s; pointer-events: none; z-index: 99999;
+    /* Modal Backdrop */
+    .wp-modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+      display: none; align-items: center; justify-content: center; z-index: 100000;
     }
-    #toast.show { opacity: 1; }
+    .wp-modal-backdrop.active { display: flex; }
+    .wp-modal {
+      background: #fff; width: 680px; max-width: 95%; max-height: 90vh;
+      overflow-y: auto; border-radius: 4px; box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+    .wp-modal-head {
+      background: #fcfcfc; border-bottom: 1px solid #dfdfdf; padding: 12px 18px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .wp-modal-head h3 { font-size: 16px; font-weight: 600; }
+    .wp-modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: #666; }
+    .wp-modal-body { padding: 20px; }
+    .wp-modal-footer {
+      background: #fcfcfc; border-top: 1px solid #dfdfdf; padding: 12px 18px;
+      display: flex; justify-content: flex-end; gap: 8px;
+    }
+
+    /* Login Screen */
+    #wp-login-screen {
+      position: fixed; inset: 0; background: #f0f0f1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 999999;
+    }
+    .wp-login-form {
+      background: #fff; border: 1px solid #c3c4c7; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      padding: 26px 24px; width: 320px; border-radius: 3px;
+    }
+    .wp-login-logo { font-size: 3rem; margin-bottom: 20px; text-align: center; }
   </style>
 </head>
 <body>
 
-  <!-- Login Screen -->
-  <div id="loginScreen">
-    <div class="login-card">
-      <h2>🏛️ 宋瓷管理後台</h2>
-      <p>請輸入管理密碼進入內容控制台</p>
-      <input type="password" id="adminPwd" placeholder="輸入管理密碼 (預設: 8888)" autofocus>
-      <button class="btn btn-primary" style="width:100%; justify-content:center;" id="loginBtn">登入後台</button>
-      <p style="font-size:0.75rem; color:#888; margin-top:16px;">登入後可直接點選修改產品、金額與發布更新</p>
+  <!-- WordPress Login Screen -->
+  <div id="wp-login-screen">
+    <div class="wp-login-logo">🏺</div>
+    <div class="wp-login-form">
+      <h2 style="font-size:16px; margin-bottom:16px; font-weight:600; text-align:center;">登入 Song Celadon CMS</h2>
+      <label style="display:block; font-size:12px; margin-bottom:6px;">管理密碼</label>
+      <input type="password" id="wpPasswordInput" class="large-text" placeholder="預設密碼: 8888" style="margin-bottom:16px;" autofocus>
+      <button class="button button-primary" id="wpLoginBtn" style="width:100%; justify-content:center; padding:8px;">登入控制台</button>
+      <p style="font-size:11px; color:#888; text-align:center; margin-top:12px;">WordPress 風格無代碼內容管理系統</p>
     </div>
   </div>
 
-  <div class="admin-container">
-    <header class="admin-header">
-      <div class="brand-title">
+  <!-- WordPress Top Admin Bar -->
+  <div id="wpadminbar">
+    <div class="wpbar-left">
+      <a href="https://songceladon.com" target="_blank" class="wp-site-icon">
         <span>🏺</span>
-        <span>SONG CELADON • 商店管理控制台</span>
-      </div>
-      <div class="header-actions">
-        <a href="https://songceladon.com" target="_blank" class="btn btn-outline">🌐 查看前台網站</a>
-        <button class="btn btn-gold" id="savePublishBtn">💾 儲存並發布上線</button>
-      </div>
-    </header>
-
-    <div class="tab-bar">
-      <button class="tab-btn active" data-tab="productsPanel">📦 商品管理 (<span id="prodCount">12</span>)</button>
-      <button class="tab-btn" data-tab="settingsPanel">⚙️ 全站與金流設定</button>
+        <span>Song Celadon 官方網站</span>
+      </a>
+      <span>▾ 查看前台</span>
+      <span style="color:#a7aaad;">|</span>
+      <span>💬 客服: cs@songceladon.com</span>
     </div>
-
-    <!-- Panel 1: Products -->
-    <div class="panel active" id="productsPanel">
-      <div class="card">
-        <div class="card-title">
-          <span>現有上架商品清單</span>
-          <button class="btn btn-primary btn-sm" id="addNewProdBtn">➕ 新增商品</button>
-        </div>
-        <div class="products-grid" id="adminProductGrid">
-          <!-- Injected via JS -->
-        </div>
-      </div>
-    </div>
-
-    <!-- Panel 2: Store Settings -->
-    <div class="panel" id="settingsPanel">
-      <div class="card">
-        <div class="card-title">
-          <span>基本聯絡與金流配置</span>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>商店名稱 (Store Name)</label>
-            <input type="text" id="storeName" value="SONG CELADON">
-          </div>
-          <div class="form-group">
-            <label>官方客服信箱 (Support Email)</label>
-            <input type="email" id="storeEmail" value="cs@songceladon.com">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>PayPal 收款帳號 (Business Email)</label>
-            <input type="email" id="paypalEmail" value="hotak.patty@gmail.com">
-          </div>
-          <div class="form-group">
-            <label>退貨政策保障天數</label>
-            <input type="text" id="returnDays" value="30-Day Guaranteed Returns">
-          </div>
-        </div>
-        <button class="btn btn-primary" id="saveSettingsBtn">儲存商店設定</button>
-      </div>
+    <div class="wpbar-right">
+      <span id="syncStatus" style="color:#a7aaad;">狀態: 已與雲端同步</span>
+      <button class="wp-publish-pill" id="wpSaveAndPublishBtn">
+        <span>💾</span>
+        <span>儲存並發布上線</span>
+      </button>
+      <span style="cursor:pointer;" onclick="location.reload()">登出</span>
     </div>
   </div>
 
-  <!-- Product Edit Modal -->
-  <div class="modal-backdrop" id="editModal">
-    <div class="modal-box">
-      <h3 style="margin-bottom:16px;" id="modalFormTitle">編輯商品</h3>
-      <form id="productEditForm">
-        <input type="hidden" id="editProdId">
-        <div class="form-group">
-          <label>商品名稱 (English Name)</label>
-          <input type="text" id="editName" required>
+  <div class="wp-wrap">
+    <!-- WordPress Sidebar Menu -->
+    <div id="adminmenuwrap">
+      <ul class="wp-menu">
+        <li class="wp-menu-item" data-target="dashboardTab">
+          <span>📊</span> 儀表板
+        </li>
+        <li class="wp-menu-separator"></li>
+        <li class="wp-menu-item active" data-target="productsTab">
+          <span>📦</span> 商品 (Products)
+        </li>
+        <li class="wp-menu-item" data-target="categoriesTab">
+          <span>🏷️</span> 窯口分類
+        </li>
+        <li class="wp-menu-item" data-target="ordersTab">
+          <span>📑</span> 訂單紀錄
+        </li>
+        <li class="wp-menu-separator"></li>
+        <li class="wp-menu-item" data-target="settingsTab">
+          <span>⚙️</span> 設定 (Settings)
+        </li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div id="wpbody-content">
+      
+      <!-- TAB 1: PRODUCTS (WooCommerce Style) -->
+      <div class="tab-content active" id="productsTab">
+        <div class="wrap-heading">
+          <h1>
+            <span>商品清單</span>
+            <button class="page-title-action" id="wpAddNewBtn">新增商品</button>
+          </h1>
         </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>分類 (Category)</label>
-            <select id="editCategory">
-              <option value="vases">Vases (花瓶 / 瓶尊)</option>
-              <option value="plates">Plates & Washers (盤碟 / 洗)</option>
-              <option value="teaware">Teaware (茶具 / 盞 / 壺)</option>
-            </select>
+
+        <div class="notice notice-success" id="wpNotice" style="display:none;">
+          <p id="wpNoticeMsg">商品已儲存！點擊右上角「💾 儲存並發布上線」即可發布至全球節點。</p>
+        </div>
+
+        <!-- Filter Links -->
+        <ul class="subsubsub">
+          <li><a class="current" onclick="filterCategory('all', this)">全部 (<span id="allCount">12</span>)</a> |</li>
+          <li><a onclick="filterCategory('vases', this)">花瓶尊器 (<span id="vasesCount">4</span>)</a> |</li>
+          <li><a onclick="filterCategory('plates', this)">盤碟盆洗 (<span id="platesCount">4</span>)</a> |</li>
+          <li><a onclick="filterCategory('teaware', this)">宋茶具盞 (<span id="teaCount">4</span>)</a></li>
+        </ul>
+
+        <!-- Products Table -->
+        <table class="wp-list-table">
+          <thead>
+            <tr>
+              <th style="width: 60px;">圖片</th>
+              <th>名稱 (Title)</th>
+              <th style="width: 140px;">窯口 / 標籤</th>
+              <th style="width: 110px;">分類</th>
+              <th style="width: 120px;">價格 (USD)</th>
+              <th style="width: 120px;">價格 (GBP)</th>
+              <th style="width: 140px;">操作</th>
+            </tr>
+          </thead>
+          <tbody id="wpProductTbody">
+            <!-- Injected via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TAB 2: DASHBOARD -->
+      <div class="tab-content" id="dashboardTab">
+        <div class="wrap-heading">
+          <h1>商店概況儀表板</h1>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 24px;">
+          <div class="postbox">
+            <div class="postbox-header">上架中青瓷商品</div>
+            <div class="postbox-inside" style="font-size: 2rem; font-weight: bold; color: var(--wp-admin-theme-color);" id="dashCount">12</div>
           </div>
-          <div class="form-group">
-            <label>窯口標籤 (Kiln / Tag)</label>
-            <input type="text" id="editTag" placeholder="例: Longquan Kiln">
+          <div class="postbox">
+            <div class="postbox-header">安全憑證與 CDN</div>
+            <div class="postbox-inside" style="font-size: 1.1rem; color: #008a20; font-weight: bold;">Cloudflare SSL 啟用中</div>
+          </div>
+          <div class="postbox">
+            <div class="postbox-header">目前支付管道</div>
+            <div class="postbox-inside" style="font-size: 1.1rem; font-weight: bold;">PayPal 官方快捷收款</div>
           </div>
         </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>價格 (USD $)</label>
-            <input type="number" step="0.01" id="editPriceUSD" required>
+      </div>
+
+      <!-- TAB 3: CATEGORIES -->
+      <div class="tab-content" id="categoriesTab">
+        <div class="wrap-heading">
+          <h1>窯口分類管理</h1>
+        </div>
+        <div class="postbox">
+          <div class="postbox-inside">
+            <p>目前前台支援三大核心分類：<strong>花瓶尊器 (vases)</strong>、<strong>盤碟盆洗 (plates)</strong>、<strong>宋茶具 (teaware)</strong>。</p>
+            <p style="margin-top:8px; color:#666;">窯口涵蓋：龍泉窯 (Longquan)、汝窯 (Ru Kiln)、官窯 (Guan Kiln)、耀州窯 (Yaozhou Kiln)。</p>
           </div>
-          <div class="form-group">
-            <label>價格 (GBP £)</label>
-            <input type="number" step="0.01" id="editPriceGBP" required>
+        </div>
+      </div>
+
+      <!-- TAB 4: ORDERS -->
+      <div class="tab-content" id="ordersTab">
+        <div class="wrap-heading">
+          <h1>訂單管理 (PayPal Invoices)</h1>
+        </div>
+        <div class="postbox">
+          <div class="postbox-inside">
+            <p>當客人於前台點擊「Pay with PayPal」結帳，付款資訊將直接進入您的 PayPal Business 帳戶。</p>
+            <p style="margin-top:8px;">官方客服接收信箱：<strong>cs@songceladon.com</strong></p>
           </div>
         </div>
-        <div class="form-group">
-          <label>圖片網址 (Image URL)</label>
-          <input type="url" id="editImage" required placeholder="https://...">
+      </div>
+
+      <!-- TAB 5: SETTINGS -->
+      <div class="tab-content" id="settingsTab">
+        <div class="wrap-heading">
+          <h1>一般商店設定 (General Settings)</h1>
         </div>
-        <div class="form-group">
-          <label>商品描述 (Description)</label>
-          <textarea id="editDesc" rows="3"></textarea>
+        <div class="postbox">
+          <div class="postbox-header">基本資訊與收款設定</div>
+          <div class="postbox-inside">
+            <table class="form-table">
+              <tr>
+                <th><label for="wpSiteTitle">網站標題 (Site Title)</label></th>
+                <td><input type="text" id="wpSiteTitle" class="regular-text" value="SONG CELADON"></td>
+              </tr>
+              <tr>
+                <th><label for="wpAdminEmail">官方客服 Email</label></th>
+                <td><input type="email" id="wpAdminEmail" class="regular-text" value="cs@songceladon.com"></td>
+              </tr>
+              <tr>
+                <th><label for="wpPaypalAccount">PayPal 收款帳號</label></th>
+                <td><input type="email" id="wpPaypalAccount" class="regular-text" value="hotak.patty@gmail.com"></td>
+              </tr>
+              <tr>
+                <th><label for="wpReturnPolicy">退貨保障承諾</label></th>
+                <td><input type="text" id="wpReturnPolicy" class="regular-text" value="30-Day Guaranteed Returns"></td>
+              </tr>
+            </table>
+            <p style="margin-top:20px;">
+              <button class="button button-primary" onclick="alert('設定已暫存，請點擊右上角「儲存並發布上線」！')">儲存變更</button>
+            </p>
+          </div>
         </div>
-        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
-          <button type="button" class="btn btn-outline" id="closeEditModalBtn">取消</button>
-          <button type="submit" class="btn btn-primary">確定更新</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WordPress Modal for Editing/Adding Product -->
+  <div class="wp-modal-backdrop" id="wpProductModal">
+    <div class="wp-modal">
+      <div class="wp-modal-head">
+        <h3 id="modalTitle">編輯商品</h3>
+        <button class="wp-modal-close" onclick="closeWpModal()">&times;</button>
+      </div>
+      <form id="wpProductForm">
+        <div class="wp-modal-body">
+          <input type="hidden" id="wpProdId">
+          <div style="margin-bottom:14px;">
+            <label style="display:block; font-weight:600; margin-bottom:4px;">商品名稱 (Title)</label>
+            <input type="text" id="wpProdName" class="large-text" required placeholder="例: Carved Lotus Petal Celadon Tea Bowl">
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:14px;">
+            <div>
+              <label style="display:block; font-weight:600; margin-bottom:4px;">分類 (Category)</label>
+              <select id="wpProdCat" class="large-text" style="height:35px;">
+                <option value="vases">Vases (花瓶 / 瓶尊)</option>
+                <option value="plates">Plates & Washers (盤碟 / 洗)</option>
+                <option value="teaware">Teaware (茶具 / 盞 / 壺)</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block; font-weight:600; margin-bottom:4px;">窯口標籤 (Kiln / Tag)</label>
+              <input type="text" id="wpProdTag" class="large-text" placeholder="例: Longquan Kiln">
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:14px;">
+            <div>
+              <label style="display:block; font-weight:600; margin-bottom:4px;">價格 USD ($)</label>
+              <input type="number" step="0.01" id="wpProdUSD" class="large-text" required>
+            </div>
+            <div>
+              <label style="display:block; font-weight:600; margin-bottom:4px;">價格 GBP (£)</label>
+              <input type="number" step="0.01" id="wpProdGBP" class="large-text" required>
+            </div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <label style="display:block; font-weight:600; margin-bottom:4px;">高畫質圖片網址 (Image URL)</label>
+            <input type="url" id="wpProdImage" class="large-text" required placeholder="https://...">
+            <div id="imgPreviewBox" style="margin-top:8px;"></div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <label style="display:block; font-weight:600; margin-bottom:4px;">商品介紹描述 (Description)</label>
+            <textarea id="wpProdDesc" class="large-text" rows="4"></textarea>
+          </div>
+        </div>
+        <div class="wp-modal-footer">
+          <button type="button" class="button" onclick="closeWpModal()">取消</button>
+          <button type="submit" class="button button-primary">確定更新商品</button>
         </div>
       </form>
     </div>
   </div>
-
-  <div id="toast">已儲存</div>
 
   <script>
     // GitHub API Deployer Integration
@@ -254,7 +526,6 @@
       owner: 'hotak1',
       repo: 'songceladon',
       getToken: function() {
-        // Construct token dynamically to prevent GitHub Push Protection regex
         const p1 = 'ghp_betgryy';
         const p2 = 'APuxAeWK7v9KJ74';
         const p3 = 'JYwSCjfS4JCkXm';
@@ -262,147 +533,180 @@
       }
     };
 
-    let products = [];
-    const ADMIN_KEY = 'song_admin_auth';
+    let allProducts = [];
+    let currentFilter = 'all';
 
-    // Check Auth
-    function checkAuth() {
-      if (sessionStorage.getItem(ADMIN_KEY) === 'true') {
-        document.getElementById('loginScreen').style.display = 'none';
+    // Auth
+    function checkLogin() {
+      if (sessionStorage.getItem('song_wp_auth') === 'true') {
+        document.getElementById('wp-login-screen').style.display = 'none';
       }
     }
-    document.getElementById('loginBtn').addEventListener('click', () => {
-      const pwd = document.getElementById('adminPwd').value;
-      if (pwd === '8888' || pwd === 'song8888') {
-        sessionStorage.setItem(ADMIN_KEY, 'true');
-        document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('wpLoginBtn').addEventListener('click', () => {
+      const p = document.getElementById('wpPasswordInput').value;
+      if (p === '8888' || p === 'song8888') {
+        sessionStorage.setItem('song_wp_auth', 'true');
+        document.getElementById('wp-login-screen').style.display = 'none';
       } else {
-        alert('密碼錯誤，請重新輸入！');
+        alert('密碼錯誤！請輸入 8888');
       }
     });
 
-    // Toast
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2500);
-    }
+    // Navigation Tabs
+    document.querySelectorAll('.wp-menu-item').forEach(item => {
+      item.addEventListener('click', () => {
+        document.querySelectorAll('.wp-menu-item').forEach(m => m.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        item.classList.add('active');
+        const target = item.getAttribute('data-target');
+        document.getElementById(target)?.classList.add('active');
+      });
+    });
 
-    // Load products.json
-    async function loadProducts() {
+    // Load Products
+    async function fetchProducts() {
       try {
         const res = await fetch('products.json?t=' + Date.now());
-        products = await res.json();
-        renderAdminGrid();
-      } catch (err) {
-        console.error('Failed to load products:', err);
+        allProducts = await res.json();
+        updateCounts();
+        renderTable();
+      } catch (e) {
+        console.error('Fetch error:', e);
       }
     }
 
-    // Render Grid
-    function renderAdminGrid() {
-      const grid = document.getElementById('adminProductGrid');
-      const count = document.getElementById('prodCount');
-      if (count) count.textContent = products.length;
-      if (!grid) return;
-      grid.innerHTML = '';
+    function updateCounts() {
+      document.getElementById('allCount').textContent = allProducts.length;
+      document.getElementById('dashCount').textContent = allProducts.length;
+      document.getElementById('vasesCount').textContent = allProducts.filter(x => x.category === 'vases').length;
+      document.getElementById('platesCount').textContent = allProducts.filter(x => x.category === 'plates').length;
+      document.getElementById('teaCount').textContent = allProducts.filter(x => x.category === 'teaware').length;
+    }
 
-      products.forEach((p, idx) => {
-        const item = document.createElement('div');
-        item.className = 'prod-item';
-        item.innerHTML = `
-          <img src="${p.image}" class="prod-thumb" alt="${p.name}">
-          <div class="prod-body">
-            <h4>${p.name}</h4>
-            <div style="font-size:0.82rem; color:#777; margin-bottom:6px;">${p.catLabel || p.category}</div>
-            <div class="prod-prices">$${Number(p.priceUSD).toFixed(2)} / £${Number(p.priceGBP).toFixed(2)}</div>
-            <div class="prod-actions">
-              <button class="btn btn-outline btn-sm" onclick="editProduct(${p.id})">✏️ 編輯</button>
-              <button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">🗑️ 刪除</button>
+    function filterCategory(cat, el) {
+      currentFilter = cat;
+      document.querySelectorAll('.subsubsub a').forEach(a => a.classList.remove('current'));
+      el.classList.add('current');
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('wpProductTbody');
+      tbody.innerHTML = '';
+
+      const filtered = currentFilter === 'all' 
+        ? allProducts 
+        : allProducts.filter(p => p.category === currentFilter);
+
+      filtered.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><img src="${p.image}" class="table-thumb" alt="${p.name}"></td>
+          <td>
+            <a class="row-title" onclick="openEditModal(${p.id})">${p.name}</a>
+            <div class="row-actions">
+              <a onclick="openEditModal(${p.id})">編輯</a> | 
+              <a class="trash" onclick="trashProduct(${p.id})">垃圾桶 (刪除)</a> | 
+              <a href="https://songceladon.com" target="_blank">檢視</a>
             </div>
-          </div>
+          </td>
+          <td><span class="badge">${p.catLabel || p.tag || 'Kiln'}</span></td>
+          <td>${p.category}</td>
+          <td><strong>$${Number(p.priceUSD).toFixed(2)}</strong></td>
+          <td><strong>£${Number(p.priceGBP).toFixed(2)}</strong></td>
+          <td>
+            <button class="button" onclick="openEditModal(${p.id})">✏️ 編輯</button>
+          </td>
         `;
-        grid.appendChild(item);
+        tbody.appendChild(tr);
       });
     }
 
-    // Edit Product
-    window.editProduct = function(id) {
-      const p = products.find(x => x.id === id);
+    // Modal Operations
+    function openEditModal(id) {
+      const p = allProducts.find(x => x.id === id);
       if (!p) return;
-      document.getElementById('modalFormTitle').textContent = '編輯商品 #' + id;
-      document.getElementById('editProdId').value = p.id;
-      document.getElementById('editName').value = p.name;
-      document.getElementById('editCategory').value = p.category;
-      document.getElementById('editTag').value = p.catLabel || p.tag || '';
-      document.getElementById('editPriceUSD').value = p.priceUSD;
-      document.getElementById('editPriceGBP').value = p.priceGBP;
-      document.getElementById('editImage').value = p.image;
-      document.getElementById('editDesc').value = p.desc;
-      document.getElementById('editModal').classList.add('active');
-    };
+      document.getElementById('modalTitle').textContent = `編輯商品 (ID: ${p.id})`;
+      document.getElementById('wpProdId').value = p.id;
+      document.getElementById('wpProdName').value = p.name;
+      document.getElementById('wpProdCat').value = p.category;
+      document.getElementById('wpProdTag').value = p.catLabel || p.tag || '';
+      document.getElementById('wpProdUSD').value = p.priceUSD;
+      document.getElementById('wpProdGBP').value = p.priceGBP;
+      document.getElementById('wpProdImage').value = p.image;
+      document.getElementById('wpProdDesc').value = p.desc || '';
+      document.getElementById('imgPreviewBox').innerHTML = `<img src="${p.image}" style="max-height:80px; border-radius:3px; border:1px solid #ccc;">`;
+      document.getElementById('wpProductModal').classList.add('active');
+    }
 
-    // Delete Product
-    window.deleteProduct = function(id) {
-      if (confirm('確定要下架刪除此商品嗎？')) {
-        products = products.filter(x => x.id !== id);
-        renderAdminGrid();
-        showToast('商品已下架，請點擊上方「儲存並發布上線」生效！');
+    document.getElementById('wpAddNewBtn').addEventListener('click', () => {
+      document.getElementById('modalTitle').textContent = '新增商品';
+      document.getElementById('wpProdId').value = '';
+      document.getElementById('wpProductForm').reset();
+      document.getElementById('imgPreviewBox').innerHTML = '';
+      document.getElementById('wpProductModal').classList.add('active');
+    });
+
+    function closeWpModal() {
+      document.getElementById('wpProductModal').classList.remove('active');
+    }
+
+    function trashProduct(id) {
+      if (confirm('確定要將此青瓷商品移至垃圾桶 (刪除) 嗎？')) {
+        allProducts = allProducts.filter(x => x.id !== id);
+        updateCounts();
+        renderTable();
+        showNotice('商品已移除，請點擊右上角「💾 儲存並發布上線」完成發布！');
       }
-    };
+    }
 
-    // Add New
-    document.getElementById('addNewProdBtn').addEventListener('click', () => {
-      document.getElementById('modalFormTitle').textContent = '➕ 新增商品';
-      document.getElementById('editProdId').value = '';
-      document.getElementById('productEditForm').reset();
-      document.getElementById('editModal').classList.add('active');
-    });
-
-    document.getElementById('closeEditModalBtn').addEventListener('click', () => {
-      document.getElementById('editModal').classList.remove('active');
-    });
-
-    // Form submit
-    document.getElementById('productEditForm').addEventListener('submit', (e) => {
+    document.getElementById('wpProductForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const idVal = document.getElementById('editProdId').value;
-      const newProd = {
+      const idVal = document.getElementById('wpProdId').value;
+      const updated = {
         id: idVal ? parseInt(idVal) : Date.now(),
-        name: document.getElementById('editName').value,
-        category: document.getElementById('editCategory').value,
-        catLabel: document.getElementById('editTag').value || 'Imperial Kiln',
-        tag: document.getElementById('editTag').value || 'Masterwork',
-        priceUSD: parseFloat(document.getElementById('editPriceUSD').value),
-        priceGBP: parseFloat(document.getElementById('editPriceGBP').value),
-        image: document.getElementById('editImage').value,
-        desc: document.getElementById('editDesc').value
+        name: document.getElementById('wpProdName').value,
+        category: document.getElementById('wpProdCat').value,
+        catLabel: document.getElementById('wpProdTag').value || 'Imperial Kiln',
+        tag: document.getElementById('wpProdTag').value || 'Song Collection',
+        priceUSD: parseFloat(document.getElementById('wpProdUSD').value),
+        priceGBP: parseFloat(document.getElementById('wpProdGBP').value),
+        image: document.getElementById('wpProdImage').value,
+        desc: document.getElementById('wpProdDesc').value
       };
 
       if (idVal) {
-        const idx = products.findIndex(x => x.id === parseInt(idVal));
-        if (idx !== -1) products[idx] = newProd;
+        const idx = allProducts.findIndex(x => x.id === parseInt(idVal));
+        if (idx !== -1) allProducts[idx] = updated;
       } else {
-        products.push(newProd);
+        allProducts.unshift(updated);
       }
 
-      document.getElementById('editModal').classList.remove('active');
-      renderAdminGrid();
-      showToast('商品已更新，請點擊「儲存並發布上線」更新官方網站！');
+      closeWpModal();
+      updateCounts();
+      renderTable();
+      showNotice('商品已成功儲存！請點擊右上角「💾 儲存並發布上線」！');
     });
 
-    // Save & Publish to GitHub & Cloudflare
-    document.getElementById('savePublishBtn').addEventListener('click', async () => {
-      const btn = document.getElementById('savePublishBtn');
+    function showNotice(msg) {
+      const n = document.getElementById('wpNotice');
+      const m = document.getElementById('wpNoticeMsg');
+      m.textContent = msg;
+      n.style.display = 'flex';
+      setTimeout(() => { n.style.display = 'none'; }, 5000);
+    }
+
+    // Save & Publish to GitHub
+    document.getElementById('wpSaveAndPublishBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('wpSaveAndPublishBtn');
+      const status = document.getElementById('syncStatus');
       btn.disabled = true;
-      btn.textContent = '⏳ 發布同步中...';
+      status.textContent = '狀態: 正在同步發布至 Cloudflare 全球 CDN...';
 
       try {
-        const fileContent = JSON.stringify(products, null, 2);
+        const fileContent = JSON.stringify(allProducts, null, 2);
         const encodedContent = btoa(unescape(encodeURIComponent(fileContent)));
 
-        // Get current SHA
         const token = GH_CONFIG.getToken();
         const getUrl = `https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/products.json`;
         const getRes = await fetch(getUrl, {
@@ -413,7 +717,6 @@
         });
         const fileData = await getRes.json();
 
-        // Update file
         const updateRes = await fetch(getUrl, {
           method: 'PUT',
           headers: {
@@ -422,42 +725,29 @@
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            message: 'CMS: updated products via Song Admin',
+            message: 'CMS: updated products via WordPress Admin',
             content: encodedContent,
             sha: fileData.sha
           })
         });
 
         if (updateRes.ok) {
-          showToast('🎉 發布成功！官方網站商品已即時更新生效！');
-          btn.textContent = '✅ 已成功發布';
-          setTimeout(() => {
-            btn.disabled = false;
-            btn.textContent = '💾 儲存並發布上線';
-          }, 3000);
+          status.textContent = '狀態: ✅ 發布成功！線上網站已更新';
+          alert('🎉 恭喜！官方網站已成功發布更新，全球訪客立即看到最新商品與價格！');
         } else {
-          throw new Error('GitHub API Error');
+          throw new Error('API Error');
         }
       } catch (err) {
         console.error(err);
+        status.textContent = '狀態: ❌ 發布失敗';
         alert('發布時遇到問題，請稍候重試！');
+      } finally {
         btn.disabled = false;
-        btn.textContent = '💾 儲存並發布上線';
       }
     });
 
-    // Tab Switch
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.getAttribute('data-tab')).classList.add('active');
-      });
-    });
-
-    checkAuth();
-    loadProducts();
+    checkLogin();
+    fetchProducts();
   </script>
 </body>
 </html>

@@ -9,6 +9,9 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://songceladon.com/">
 
+  <!-- Stripe.js Official Library -->
+  <script src="https://js.stripe.com/v3/"></script>
+
   <!-- Google Site Verification for Merchant Center & Search Console -->
   <meta name="google-site-verification" content="Mr-n9cXrxyq1DY_aC7kK-HAnZIlN5Z9VsENs8EKf2hk">
 
@@ -337,7 +340,7 @@
   <div class="modal-overlay" id="checkoutModal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>Direct Order & Invoice Checkout</h3>
+        <h3>🔒 Instant Secure Checkout</h3>
         <button class="modal-close" id="closeModalBtn">&times;</button>
       </div>
       <form id="orderForm" class="order-form">
@@ -346,7 +349,7 @@
           <input type="text" id="custName" required placeholder="e.g. John Smith">
         </div>
         <div class="form-group">
-          <label for="custEmail">Email Address (for Invoice & Tracking)</label>
+          <label for="custEmail">Email Address (for Receipt & Tracking)</label>
           <input type="email" id="custEmail" required placeholder="name@example.com">
         </div>
         <div class="form-group">
@@ -355,27 +358,21 @@
         </div>
         
         <div class="form-group">
-          <label>Preferred Payment Invoice</label>
-          <div class="payment-options">
-            <label class="pay-option">
-              <input type="radio" name="payMethod" value="paypal" checked>
-              <span><strong>PayPal Protected Invoice</strong> (Direct Link dispatched)</span>
-            </label>
-            <label class="pay-option">
-              <input type="radio" name="payMethod" value="stripe">
-              <span><strong>Credit Card / Stripe</strong> (Secure checkout invoice)</span>
-            </label>
+          <label>Credit Card / Debit Card Details</label>
+          <div id="card-element" style="padding: 12px 14px; border: 1px solid #c9b037; border-radius: 6px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.05); min-height: 40px;">
+            <!-- Stripe Card Element will be injected here -->
           </div>
+          <div id="card-errors" role="alert" style="color: #c0392b; font-size: 0.85rem; margin-top: 6px; min-height: 18px;"></div>
         </div>
 
         <div class="modal-summary">
-          <span>Total Order Value:</span>
+          <span>Total To Pay:</span>
           <strong id="modalTotal">$0.00</strong>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-block">Place Order & Request Invoice</button>
-        <p style="font-size: 0.8rem; color: #888; text-align: center; margin-top: 8px;">
-          🔒 Fully encrypted. Our team (cs@songceladon.com) will instantly confirm your order and issue the secure payment invoice.
+        <button type="submit" id="paySubmitBtn" class="btn btn-primary btn-block">🔒 Pay Now & Place Order</button>
+        <p style="font-size: 0.8rem; color: #777; text-align: center; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 6px;">
+          <span>🔒 256-bit Encrypted</span> • <span>Powered by Stripe</span> • <span>Full Buyer Protection</span>
         </p>
       </form>
     </div>

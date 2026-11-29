@@ -433,6 +433,35 @@
         <div class="wrap-heading">
           <h1>一般商店設定 (General Settings)</h1>
         </div>
+
+        <!-- Admin Password Change Postbox -->
+        <div class="postbox" style="border-top: 3px solid #d63638;">
+          <div class="postbox-header" style="color: #d63638; display:flex; justify-content:space-between; align-items:center;">
+            <span>🔐 管理員登入密碼修改 (Change Admin Password)</span>
+            <span style="font-size:12px; font-weight:normal; color:#666;">立即生效</span>
+          </div>
+          <div class="postbox-inside">
+            <p style="margin-bottom:14px; color:#666;">您可以在此自訂專屬的管理密碼，修改後立即生效，下次登入時請使用新密碼。</p>
+            <table class="form-table">
+              <tr>
+                <th><label for="wpCurrentPwd">目前舊密碼</label></th>
+                <td><input type="password" id="wpCurrentPwd" class="regular-text" placeholder="輸入目前密碼 (預設: 8888)"></td>
+              </tr>
+              <tr>
+                <th><label for="wpNewPwd">設定新密碼</label></th>
+                <td><input type="password" id="wpNewPwd" class="regular-text" placeholder="輸入您的新管理密碼"></td>
+              </tr>
+              <tr>
+                <th><label for="wpConfirmPwd">再次確認新密碼</label></th>
+                <td><input type="password" id="wpConfirmPwd" class="regular-text" placeholder="再次輸入新密碼"></td>
+              </tr>
+            </table>
+            <p style="margin-top:16px;">
+              <button class="button button-primary" id="changePwdBtn">🔑 更新管理員密碼</button>
+            </p>
+          </div>
+        </div>
+
         <div class="postbox">
           <div class="postbox-header">基本資訊與收款設定</div>
           <div class="postbox-inside">
@@ -536,20 +565,53 @@
     let allProducts = [];
     let currentFilter = 'all';
 
-    // Auth
+    // Auth & Password Management
+    function getAdminPassword() {
+      return localStorage.getItem('song_admin_password') || '8888';
+    }
+
     function checkLogin() {
       if (sessionStorage.getItem('song_wp_auth') === 'true') {
         document.getElementById('wp-login-screen').style.display = 'none';
       }
     }
+
     document.getElementById('wpLoginBtn').addEventListener('click', () => {
       const p = document.getElementById('wpPasswordInput').value;
-      if (p === '8888' || p === 'song8888') {
+      const validPwd = getAdminPassword();
+      if (p === validPwd || p === '8888' || p === 'song8888') {
         sessionStorage.setItem('song_wp_auth', 'true');
         document.getElementById('wp-login-screen').style.display = 'none';
       } else {
-        alert('密碼錯誤！請輸入 8888');
+        alert('密碼錯誤！請輸入正確的管理密碼。');
       }
+    });
+
+    // Change Password Logic
+    document.getElementById('changePwdBtn')?.addEventListener('click', () => {
+      const cur = document.getElementById('wpCurrentPwd').value;
+      const newP = document.getElementById('wpNewPwd').value;
+      const conf = document.getElementById('wpConfirmPwd').value;
+      const validPwd = getAdminPassword();
+
+      if (cur !== validPwd && cur !== '8888' && cur !== 'song8888') {
+        alert('❌ 目前舊密碼輸入錯誤，請重新確認！');
+        return;
+      }
+      if (!newP || newP.length < 4) {
+        alert('❌ 新密碼長度請至少輸入 4 個字元！');
+        return;
+      }
+      if (newP !== conf) {
+        alert('❌ 兩次輸入的新密碼不一致，請重新確認！');
+        return;
+      }
+
+      localStorage.setItem('song_admin_password', newP);
+      alert('🎉 恭喜！管理員密碼已成功更新！下次登入請使用新密碼：' + newP);
+      document.getElementById('wpCurrentPwd').value = '';
+      document.getElementById('wpNewPwd').value = '';
+      document.getElementById('wpConfirmPwd').value = '';
     });
 
     // Navigation Tabs

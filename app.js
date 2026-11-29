@@ -258,24 +258,30 @@ let elements = null;
 let cardElement = null;
 
 function initStripe() {
-  if (window.Stripe && !stripe) {
+  if (typeof Stripe === 'undefined') {
+    setTimeout(initStripe, 200);
+    return;
+  }
+  if (!stripe) {
     try {
       stripe = Stripe(stripeKey);
       elements = stripe.elements();
       cardElement = elements.create('card', {
+        hidePostalCode: false,
         style: {
           base: {
             color: '#1a1a1a',
-            fontFamily: '"Cinzel", "Times New Roman", serif, sans-serif',
+            fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
             fontSmoothing: 'antialiased',
             fontSize: '16px',
+            lineHeight: '24px',
             '::placeholder': {
-              color: '#8c8c8c'
+              color: '#a0a0a0'
             }
           },
           invalid: {
-            color: '#c0392b',
-            iconColor: '#c0392b'
+            color: '#e74c3c',
+            iconColor: '#e74c3c'
           }
         }
       });
@@ -284,15 +290,13 @@ function initStripe() {
         cardElement.mount('#card-element');
         cardElement.on('change', (event) => {
           const displayError = document.getElementById('card-errors');
-          if (event.error) {
-            displayError.textContent = event.error.message;
-          } else {
-            displayError.textContent = '';
+          if (displayError) {
+            displayError.textContent = event.error ? event.error.message : '';
           }
         });
       }
     } catch (err) {
-      console.warn('Stripe initialization failed:', err);
+      console.error('Stripe initialization failed:', err);
     }
   }
 }
@@ -309,7 +313,7 @@ function openModal() {
   if (modalTotal) modalTotal.textContent = formatPrice(totalUSD, totalGBP);
 
   if (!cardElement) {
-    initStripe();
+    setTimeout(initStripe, 50);
   }
 }
 
@@ -321,6 +325,7 @@ function closeModal() {
 document.addEventListener('DOMContentLoaded', () => {
   renderProducts(PRODUCTS);
   updateCartUI();
+  initStripe();
 
   // Currency select
   const currencySelect = document.getElementById('currencySelect');

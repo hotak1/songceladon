@@ -380,6 +380,30 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
+  // Smooth scroll without adding # to URL
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href').substring(1);
+      if (!targetId) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (window.location.hash) history.replaceState(null, null, window.location.pathname);
+        return;
+      }
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        targetEl.scrollIntoView({ behavior: 'smooth' });
+        if (window.location.hash) history.replaceState(null, null, window.location.pathname);
+      }
+    });
+  });
+
+  // Clean up trailing # if present on load
+  if (window.location.hash === '' && window.location.href.endsWith('#')) {
+    history.replaceState(null, null, window.location.pathname);
+  }
+
   // Close success modal
   document.getElementById('closeSuccessBtn')?.addEventListener('click', () => {
     document.getElementById('successModal')?.classList.remove('active');

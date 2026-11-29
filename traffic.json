@@ -1,0 +1,29 @@
+{
+    "r6h":  {
+                "visits":  133,
+                "count":  639
+            },
+    "countries":  [
+                      {
+                          "country":  null,
+                          "count":  0
+                      }
+                  ],
+    "r24h":  {
+                 "visits":  133,
+                 "count":  639
+             },
+    "r1h":  {
+                "visits":  14,
+                "count":  90
+            },
+    "r30m":  {
+                 "visits":  7,
+                 "count":  54
+             },
+    "r12h":  {
+                 "visits":  133,
+                 "count":  639
+             },
+    "updatedAt":  "2026-11-29T15:06:21Z"
+}

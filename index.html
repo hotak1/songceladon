@@ -9,8 +9,8 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://songceladon.com/">
 
-  <!-- Stripe.js Official Library -->
-  <script src="https://js.stripe.com/v3/"></script>
+  <!-- PayPal Official Smart Buttons SDK -->
+  <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD&components=buttons&enable-funding=venmo,paylater"></script>
 
   <!-- Google Site Verification for Merchant Center & Search Console -->
   <meta name="google-site-verification" content="Mr-n9cXrxyq1DY_aC7kK-HAnZIlN5Z9VsENs8EKf2hk">
@@ -42,7 +42,7 @@
         "image": "https://openaccess-cdn.clevelandart.org/1957.46/1957.46_web.jpg",
         "description": "Specialist online store for authentic Chinese Celadon porcelain, Song Dynasty imperial kiln replicas, teaware, and collectible ceramics.",
         "currenciesAccepted": "USD, GBP",
-        "paymentAccepted": "PayPal, Stripe, Credit Card, Apple Pay",
+        "paymentAccepted": "PayPal",
         "priceRange": "$$$"
       },
       {
@@ -340,7 +340,7 @@
   <div class="modal-overlay" id="checkoutModal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>🔒 Instant Secure Checkout</h3>
+        <h3>🔒 PayPal Express Checkout</h3>
         <button class="modal-close" id="closeModalBtn">&times;</button>
       </div>
       <form id="orderForm" class="order-form">
@@ -349,20 +349,12 @@
           <input type="text" id="custName" required placeholder="e.g. John Smith">
         </div>
         <div class="form-group">
-          <label for="custEmail">Email Address (for Receipt & Tracking)</label>
+          <label for="custEmail">Email Address (for Order Receipt & Tracking)</label>
           <input type="email" id="custEmail" required placeholder="name@example.com">
         </div>
         <div class="form-group">
           <label for="custAddr">Delivery Address & Country</label>
           <input type="text" id="custAddr" required placeholder="Street address, City, Postcode, Country">
-        </div>
-        
-        <div class="form-group">
-          <label>Credit Card / Debit Card Details</label>
-          <div id="card-element" style="padding: 12px 14px; border: 1px solid #c9b037; border-radius: 6px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.05); min-height: 40px;">
-            <!-- Stripe Card Element will be injected here -->
-          </div>
-          <div id="card-errors" role="alert" style="color: #c0392b; font-size: 0.85rem; margin-top: 6px; min-height: 18px;"></div>
         </div>
 
         <div class="modal-summary">
@@ -370,9 +362,13 @@
           <strong id="modalTotal">$0.00</strong>
         </div>
 
-        <button type="submit" id="paySubmitBtn" class="btn btn-primary btn-block">🔒 Pay Now & Place Order</button>
+        <div class="form-group" style="margin-top: 15px;">
+          <label style="margin-bottom: 8px;">Complete Payment via PayPal</label>
+          <div id="paypal-button-container" style="min-height: 45px;"></div>
+        </div>
+
         <p style="font-size: 0.8rem; color: #777; text-align: center; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 6px;">
-          <span>🔒 256-bit Encrypted</span> • <span>Powered by Stripe</span> • <span>Full Buyer Protection</span>
+          <span>🔒 256-bit Encrypted</span> • <span>PayPal Buyer Protection</span>
         </p>
       </form>
     </div>

@@ -267,6 +267,33 @@ function closeModal() {
   document.getElementById('checkoutModal')?.classList.remove('active');
 }
 
+// Clean URL & Section Smooth Scroll
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth' });
+  }
+  if (window.location.hash || window.location.href.includes('#')) {
+    history.replaceState(null, null, window.location.pathname + window.location.search);
+  }
+}
+
+// Immediately strip any hash from URL on load or hashchange
+if (window.location.hash || window.location.href.includes('#')) {
+  const initialHash = window.location.hash.substring(1);
+  history.replaceState(null, null, window.location.pathname + window.location.search);
+  if (initialHash) {
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => scrollToSection(initialHash), 100);
+    });
+  }
+}
+window.addEventListener('hashchange', () => {
+  const h = window.location.hash.substring(1);
+  history.replaceState(null, null, window.location.pathname + window.location.search);
+  if (h) scrollToSection(h);
+});
+
 // Load dynamic products from products.json or fallback
 async function loadDynamicProducts() {
   try {

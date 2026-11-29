@@ -332,9 +332,16 @@ document.addEventListener('DOMContentLoaded', () => {
       closeModal();
       const method = document.querySelector('input[name="payMethod"]:checked')?.value || 'paypal';
       const orderRef = 'SC-' + Math.floor(100000 + Math.random() * 900000);
-      const gatewayName = method === 'paypal' ? 'PayPal' : 'Stripe (Card / Apple Pay)';
+      const gatewayName = method === 'paypal' ? 'PayPal (hotak.patty@gmail.com)' : 'Stripe (Card / Apple Pay)';
 
-      alert(`🏛️ Order Placed Successfully!\n\nOrder Reference: ${orderRef}\nPayment Provider: ${gatewayName}\n\nThank you for ordering genuine Chinese Celadon from SONG CELADON. A confirmation receipt and courier tracking link will be sent to your email.`);
+      if (method === 'paypal') {
+        const subtotalUSD = cart.reduce((acc, item) => acc + item.usd * item.qty, 0);
+        const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=hotak.patty@gmail.com&item_name=Song%20Celadon%20Order%20${orderRef}&amount=${subtotalUSD.toFixed(2)}&currency_code=USD&return=https://songceladon.com/&cancel_return=https://songceladon.com/`;
+        alert(`🏛️ Order Ref: ${orderRef}\n\nRedirecting you to secure PayPal checkout to complete your payment to hotak.patty@gmail.com...`);
+        window.open(paypalUrl, '_blank');
+      } else {
+        alert(`🏛️ Order Placed Successfully!\n\nOrder Reference: ${orderRef}\nPayment Provider: ${gatewayName}\n\nThank you for ordering genuine Chinese Celadon from SONG CELADON. A confirmation receipt has been sent to your email.`);
+      }
 
       cart = [];
       updateCartUI();

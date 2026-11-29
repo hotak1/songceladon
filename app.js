@@ -251,80 +251,6 @@ function closeCart() {
   document.getElementById('cartDrawer')?.classList.remove('active');
 }
 
-// PayPal Smart Buttons Initialization
-let paypalRendered = false;
-
-function initPayPalButtons() {
-  const container = document.getElementById('paypal-button-container');
-  if (!container || paypalRendered || typeof paypal === 'undefined') return;
-
-  container.innerHTML = '';
-  paypal.Buttons({
-    style: {
-      layout: 'vertical',
-      color:  'gold',
-      shape:  'rect',
-      label:  'paypal',
-      height: 44
-    },
-    createOrder: function(data, actions) {
-      const custName = document.getElementById('custName')?.value.trim();
-      const custEmail = document.getElementById('custEmail')?.value.trim();
-      const custAddr = document.getElementById('custAddr')?.value.trim();
-
-      if (!custName || !custEmail || !custAddr) {
-        alert('Please fill in your Name, Email, and Address before paying.');
-        return;
-      }
-
-      const totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
-      const totalGBP = cart.reduce((sum, i) => sum + i.priceGBP * i.qty, 0);
-      const isGBP = currentCurrency === 'GBP';
-      const val = isGBP ? totalGBP.toFixed(2) : totalUSD.toFixed(2);
-      const curr = isGBP ? 'GBP' : 'USD';
-
-      return actions.order.create({
-        purchase_units: [{
-          description: "SONG CELADON - Imperial Chinese Porcelain",
-          amount: {
-            currency_code: curr,
-            value: val
-          }
-        }]
-      });
-    },
-    onApprove: function(data, actions) {
-      return actions.order.capture().then(function(details) {
-        closeModal();
-        const orderRef = 'SC-' + Math.floor(100000 + Math.random() * 900000);
-        const custName = document.getElementById('custName')?.value || details.payer.name.given_name;
-        const custEmail = document.getElementById('custEmail')?.value || details.payer.email_address;
-        const totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
-        const totalGBP = cart.reduce((sum, i) => sum + i.priceGBP * i.qty, 0);
-
-        const successModal = document.getElementById('successModal');
-        if (successModal) {
-          document.getElementById('orderSuccessRef').textContent = `Order Reference: ${orderRef}`;
-          document.getElementById('successName').textContent = custName;
-          document.getElementById('successEmail').textContent = custEmail;
-          document.getElementById('successTotal').textContent = formatPrice(totalUSD, totalGBP);
-          document.getElementById('successMethod').textContent = 'PayPal Verified Payment';
-          successModal.classList.add('active');
-        }
-
-        cart = [];
-        updateCartUI();
-        document.getElementById('orderForm')?.reset();
-      });
-    },
-    onError: function(err) {
-      console.error('PayPal Checkout Error:', err);
-    }
-  }).render('#paypal-button-container');
-
-  paypalRendered = true;
-}
-
 // Modal
 function openModal() {
   closeCart();
@@ -335,8 +261,6 @@ function openModal() {
   let totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
   let totalGBP = cart.reduce((sum, i) => sum + i.priceGBP * i.qty, 0);
   if (modalTotal) modalTotal.textContent = formatPrice(totalUSD, totalGBP);
-
-  setTimeout(initPayPalButtons, 100);
 }
 
 function closeModal() {
@@ -399,6 +323,45 @@ document.addEventListener('DOMContentLoaded', () => {
   // Checkout modal
   document.getElementById('checkoutBtn')?.addEventListener('click', openModal);
   document.getElementById('closeModalBtn')?.addEventListener('click', closeModal);
+
+  // Form submission -> Redirect to PayPal checkout
+  const orderForm = document.getElementById('orderForm');
+  if (orderForm) {
+    orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const custName = document.getElementById('custName')?.value.trim();
+      const custEmail = document.getElementById('custEmail')?.value.trim();
+      const custAddr = document.getElementById('custAddr')?.value.trim();
+
+      if (!custName || !custEmail || !custAddr) {
+        alert('Please fill in your Full Name, Email, and Delivery Address.');
+        return;
+      }
+
+      const totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
+      const totalGBP = cart.reduce((sum, i) => sum + i.priceGBP * i.qty, 0);
+      const isGBP = currentCurrency === 'GBP';
+      const amount = isGBP ? totalGBP.toFixed(2) : totalUSD.toFixed(2);
+      const currency = isGBP ? 'GBP' : 'USD';
+      const itemName = 'SONG CELADON Order (' + cart.map(i => i.name + ' x' + i.qty).join(', ') + ')';
+
+      // Standard PayPal Cart / Buy Now URL
+      const paypalUrl = 'https://www.paypal.com/cgi-bin/webscr?' + 
+        'cmd=_xclick' + 
+        '&business=hotak.patty@gmail.com' + 
+        '&item_name=' + encodeURIComponent(itemName) + 
+        '&amount=' + amount + 
+        '&currency_code=' + currency + 
+        '&no_shipping=0' + 
+        '&no_note=1' + 
+        '&charset=utf-8' + 
+        '&return=' + encodeURIComponent('https://songceladon.com/') + 
+        '&cancel_return=' + encodeURIComponent('https://songceladon.com/');
+
+      window.location.href = paypalUrl;
+    });
+  }
 
   // Close success modal
   document.getElementById('closeSuccessBtn')?.addEventListener('click', () => {

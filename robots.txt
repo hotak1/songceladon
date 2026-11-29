@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://songceladon.com/sitemap.xml

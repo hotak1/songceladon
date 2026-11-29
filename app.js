@@ -267,8 +267,25 @@ function closeModal() {
   document.getElementById('checkoutModal')?.classList.remove('active');
 }
 
+// Load dynamic products from products.json or fallback
+async function loadDynamicProducts() {
+  try {
+    const res = await fetch('products.json?v=' + Date.now());
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        PRODUCTS.length = 0;
+        data.forEach(item => PRODUCTS.push(item));
+      }
+    }
+  } catch (e) {
+    console.warn('Using built-in product catalogue:', e);
+  }
+}
+
 // Init
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadDynamicProducts();
   renderProducts(PRODUCTS);
   updateCartUI();
 

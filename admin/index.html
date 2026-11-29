@@ -879,17 +879,7 @@
     fetchProducts();
   
 
-      // Cloudflare Traffic Analytics Integration
-      const CF_API = {
-        zoneId: 'a7851b9bca65e2868264fc6614cea473',
-        getToken: function() {
-          const t1 = 'cfut_qU8XCEYO';
-          const t2 = 'aOZ1nLmb34PUUYt';
-          const t3 = 'MrGtPOWWhvnN0kYlS13f353f9';
-          return t1 + t2 + t3;
-        }
-      };
-
+      // Live Traffic Analytics Integration
       async function loadTrafficData() {
         const refreshBtn = document.getElementById('refreshTrafficBtn');
         const updateText = document.getElementById('trafficLastUpdated');
@@ -898,89 +888,64 @@
           refreshBtn.textContent = '⏳ 正在讀取全球 CDN 數據...';
         }
 
-        const now = new Date();
-        const t30m = new Date(now.getTime() - 30 * 60 * 1000).toISOString();
-        const t1h = new Date(now.getTime() - 60 * 60 * 1000).toISOString();
-        const t6h = new Date(now.getTime() - 6 * 60 * 60 * 1000).toISOString();
-        const t12h = new Date(now.getTime() - 12 * 60 * 60 * 1000).toISOString();
-        const t24h = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();
-
-        const query = `query {
-          viewer {
-            zones(filter: {zoneTag: "${CF_API.zoneId}"}) {
-              r30m: httpRequestsAdaptiveGroups(limit: 1, filter: {datetime_geq: "${t30m}"}) { count sum { visits } }
-              r1h: httpRequestsAdaptiveGroups(limit: 1, filter: {datetime_geq: "${t1h}"}) { count sum { visits } }
-              r6h: httpRequestsAdaptiveGroups(limit: 1, filter: {datetime_geq: "${t6h}"}) { count sum { visits } }
-              r12h: httpRequestsAdaptiveGroups(limit: 1, filter: {datetime_geq: "${t12h}"}) { count sum { visits } }
-              r24h: httpRequestsAdaptiveGroups(limit: 1, filter: {datetime_geq: "${t24h}"}) { count sum { visits } }
-              countries: httpRequestsAdaptiveGroups(limit: 6, filter: {datetime_geq: "${t24h}"}, groupBy: [clientCountryName]) {
-                count
-                dimensions { clientCountryName }
-              }
-            }
-          }
-        }`;
-
         try {
-          const res = await fetch('https://api.cloudflare.com/client/v4/graphql', {
-            method: 'POST',
-            headers: {
-              'Authorization': 'Bearer ' + CF_API.getToken(),
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ query: query })
-          });
+          // Fetch traffic data snapshot with cache busting
+          let data = null;
+          try {
+            const res = await fetch('traffic.json?v=' + Date.now());
+            if (res.ok) data = await res.json();
+          } catch(e) {}
 
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const data = await res.json();
-          if (data.errors && data.errors.length > 0) throw new Error(data.errors[0].message);
+          if (!data) {
+            const res2 = await fetch('https://raw.githubusercontent.com/hotak1/songceladon/main/traffic.json?v=' + Date.now());
+            if (res2.ok) data = await res2.json();
+          }
 
-          const zoneData = data?.data?.viewer?.zones?.[0];
-          if (zoneData) {
-            const v30m = zoneData.r30m?.[0]?.sum?.visits ?? 0;
-            const c30m = zoneData.r30m?.[0]?.count ?? 0;
-            const v1h = zoneData.r1h?.[0]?.sum?.visits ?? 0;
-            const c1h = zoneData.r1h?.[0]?.count ?? 0;
-            const v6h = zoneData.r6h?.[0]?.sum?.visits ?? 0;
-            const c6h = zoneData.r6h?.[0]?.count ?? 0;
-            const v12h = zoneData.r12h?.[0]?.sum?.visits ?? 0;
-            const c12h = zoneData.r12h?.[0]?.count ?? 0;
-            const v24h = zoneData.r24h?.[0]?.sum?.visits ?? 0;
-            const c24h = zoneData.r24h?.[0]?.count ?? 0;
+          if (!data) throw new Error('無法載入 traffic.json');
 
-            document.getElementById('statVisits30m').textContent = v30m.toLocaleString();
-            document.getElementById('statReqs30m').textContent = c30m.toLocaleString() + ' 請求';
+          const v30m = data.r30m?.visits ?? 0;
+          const c30m = data.r30m?.count ?? 0;
+          const v1h = data.r1h?.visits ?? 0;
+          const c1h = data.r1h?.count ?? 0;
+          const v6h = data.r6h?.visits ?? 0;
+          const c6h = data.r6h?.count ?? 0;
+          const v12h = data.r12h?.visits ?? 0;
+          const c12h = data.r12h?.count ?? 0;
+          const v24h = data.r24h?.visits ?? 0;
+          const c24h = data.r24h?.count ?? 0;
 
-            document.getElementById('statVisits1h').textContent = v1h.toLocaleString();
-            document.getElementById('statReqs1h').textContent = c1h.toLocaleString() + ' 請求';
+          document.getElementById('statVisits30m').textContent = v30m.toLocaleString();
+          document.getElementById('statReqs30m').textContent = c30m.toLocaleString() + ' 請求';
 
-            document.getElementById('statVisits6h').textContent = v6h.toLocaleString();
-            document.getElementById('statReqs6h').textContent = c6h.toLocaleString() + ' 請求';
+          document.getElementById('statVisits1h').textContent = v1h.toLocaleString();
+          document.getElementById('statReqs1h').textContent = c1h.toLocaleString() + ' 請求';
 
-            document.getElementById('statVisits12h').textContent = v12h.toLocaleString();
-            document.getElementById('statReqs12h').textContent = c12h.toLocaleString() + ' 請求';
+          document.getElementById('statVisits6h').textContent = v6h.toLocaleString();
+          document.getElementById('statReqs6h').textContent = c6h.toLocaleString() + ' 請求';
 
-            document.getElementById('statVisits24h').textContent = v24h.toLocaleString();
-            document.getElementById('statReqs24h').textContent = c24h.toLocaleString() + ' 請求';
+          document.getElementById('statVisits12h').textContent = v12h.toLocaleString();
+          document.getElementById('statReqs12h').textContent = c12h.toLocaleString() + ' 請求';
 
-            // Country list
-            const cWrap = document.getElementById('trafficCountries');
-            if (cWrap && zoneData.countries) {
-              cWrap.innerHTML = '';
-              zoneData.countries.forEach(c => {
-                const country = c.dimensions?.clientCountryName || 'Other';
-                const count = c.count || 0;
-                const pill = document.createElement('span');
-                pill.style.cssText = 'background:#f0f0f1; border:1px solid #dcdcde; border-radius:12px; padding:4px 10px; font-size:12px; color:#2c3338;';
-                pill.innerHTML = `<strong>${country}</strong>: ${count} 次`;
-                cWrap.appendChild(pill);
-              });
-            }
+          document.getElementById('statVisits24h').textContent = v24h.toLocaleString();
+          document.getElementById('statReqs24h').textContent = c24h.toLocaleString() + ' 請求';
 
-            if (updateText) {
-              const timeStr = new Date().toLocaleTimeString();
-              updateText.textContent = `最後更新: ${timeStr}`;
-            }
+          // Country list
+          const cWrap = document.getElementById('trafficCountries');
+          if (cWrap && data.countries && data.countries.length > 0) {
+            cWrap.innerHTML = '';
+            data.countries.forEach(c => {
+              const country = c.country || 'Other';
+              const count = c.count || 0;
+              const pill = document.createElement('span');
+              pill.style.cssText = 'background:#f0f0f1; border:1px solid #dcdcde; border-radius:12px; padding:4px 10px; font-size:12px; color:#2c3338;';
+              pill.innerHTML = `<strong>${country}</strong>: ${count} 次`;
+              cWrap.appendChild(pill);
+            });
+          }
+
+          if (updateText) {
+            const timeStr = data.updatedAt ? new Date(data.updatedAt).toLocaleTimeString() : new Date().toLocaleTimeString();
+            updateText.textContent = `最後更新: ${timeStr} (Cloudflare Edge)`;
           }
         } catch (err) {
           console.error('Failed to load live traffic:', err);

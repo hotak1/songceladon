@@ -338,34 +338,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const subtotalUSD = cart.reduce((acc, item) => acc + item.usd * item.qty, 0);
 
       if (method === 'paypal') {
-        const form = document.createElement('form');
-        form.method = 'POST';
-        form.action = 'https://www.paypal.com/cgi-bin/webscr';
-        form.target = '_top';
-
-        const fields = {
-          cmd: '_xclick',
-          business: 'hotak.patty@gmail.com',
-          item_name: `SONG CELADON - Order ${orderRef}`,
-          amount: subtotalUSD.toFixed(2),
-          currency_code: 'USD',
-          no_shipping: '2',
-          no_note: '0',
-          charset: 'utf-8',
-          return: 'https://songceladon.com/',
-          cancel_return: 'https://songceladon.com/'
-        };
-
-        for (const [key, val] of Object.entries(fields)) {
-          const input = document.createElement('input');
-          input.type = 'hidden';
-          input.name = key;
-          input.value = val;
-          form.appendChild(input);
-        }
-
-        document.body.appendChild(form);
-        form.submit();
+        const amt = subtotalUSD.toFixed(2);
+        const paypalDirectUrl = `https://www.paypal.com/paypalme/hotakpatty/${amt}USD`;
+        window.location.href = paypalDirectUrl;
       } else {
         alert(`🏛️ Order Placed Successfully!\n\nOrder Reference: ${orderRef}\nCustomer: ${custName}\nTotal: $${subtotalUSD.toFixed(2)}\n\nAn invoice and payment link have been dispatched. Thank you for choosing SONG CELADON.`);
       }

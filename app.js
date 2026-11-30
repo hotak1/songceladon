@@ -9,7 +9,7 @@ const PRODUCTS = [
     tag: "Song Dynasty Tribute",
     priceUSD: 420.00,
     priceGBP: 330.00,
-    image: "https://songceladon.com/images/p1.jpg",
+    image: "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p1.jpg",
     desc: "Southern Song style quadrilateral ritual form glazed in rich plum-green with wood-ash reduction."
   },
   {
@@ -20,7 +20,7 @@ const PRODUCTS = [
     tag: "Imperial Five Kilns",
     priceUSD: 280.00,
     priceGBP: 220.00,
-    image: "https://songceladon.com/images/p2.jpg",
+    image: "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p2.jpg",
     desc: "Legendary 'rain after rain, the sky clears' sky-blue glaze with natural cicada-wing ice crackle."
   },
   {
@@ -31,7 +31,7 @@ const PRODUCTS = [
     tag: "Song Teaware",
     priceUSD: 165.00,
     priceGBP: 130.00,
-    image: "https://songceladon.com/images/p3.jpg",
+    image: "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p3.jpg",
     desc: "Delicate relief-carved lotus exterior; silky jade surface ideal for loose-leaf Gongfu tea."
   },
   {
@@ -42,7 +42,7 @@ const PRODUCTS = [
     tag: "Master Kiln",
     priceUSD: 390.00,
     priceGBP: 308.00,
-    image: "https://songceladon.com/images/p4.jpg",
+    image: "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p4.jpg",
     desc: "Curved handle and elegant spout with subtle crackle lines, historically used for warming fine rice wine."
   },
   {
@@ -53,7 +53,7 @@ const PRODUCTS = [
     tag: "Palace Reserve",
     priceUSD: 340.00,
     priceGBP: 268.00,
-    image: "https://songceladon.com/images/p5.jpg",
+    image: "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p5.jpg",
     desc: "Dark iron foot rim with iconic layered glaze and 'gold thread and iron wire' crackle lines."
   },
   {
@@ -64,7 +64,7 @@ const PRODUCTS = [
     tag: "Hand Incised",
     priceUSD: 185.00,
     priceGBP: 146.00,
-    image: "https://songceladon.com/images/p6.jpg",
+    image: "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p6.jpg",
     desc: "Crisp intaglio carving under an olive-green glaze typical of northern Song Dynasty craftsmanship."
   },
   {
@@ -75,7 +75,7 @@ const PRODUCTS = [
     tag: "Dragon Seal",
     priceUSD: 295.00,
     priceGBP: 232.00,
-    image: "https://songceladon.com/images/p7.jpg",
+    image: "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p7.jpg",
     desc: "Molded dragon chasing pearl in center medallion under thick unctuous jade glaze."
   },
   {
@@ -86,7 +86,7 @@ const PRODUCTS = [
     tag: "Connoisseur",
     priceUSD: 155.00,
     priceGBP: 122.00,
-    image: "https://songceladon.com/images/p8.jpg",
+    image: "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p8.jpg",
     desc: "Flaring rim and conical foot designed for Song tea whisking ritual; natural reduction jade glaze."
   },
   {
@@ -97,7 +97,7 @@ const PRODUCTS = [
     tag: "Ceremonial",
     priceUSD: 460.00,
     priceGBP: 362.00,
-    image: "https://songceladon.com/images/p9.jpg",
+    image: "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p9.jpg",
     desc: "Double dragon handles biting the rim, capturing the transitional grand ceremonial pottery art."
   },
   {
@@ -108,7 +108,7 @@ const PRODUCTS = [
     tag: "Sculptural",
     priceUSD: 380.00,
     priceGBP: 300.00,
-    image: "https://songceladon.com/images/p10.jpg",
+    image: "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p10.jpg",
     desc: "Hand-sculpted mythological guardian lion crowning the lid, finished in a smooth olive-jade tone."
   },
   {
@@ -119,7 +119,7 @@ const PRODUCTS = [
     tag: "Floral Motif",
     priceUSD: 195.00,
     priceGBP: 154.00,
-    image: "https://songceladon.com/images/p11.jpg",
+    image: "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p11.jpg",
     desc: "Fluid freehand carved peony and scrollwork beneath a translucent sea-foam green glaze."
   },
   {
@@ -130,7 +130,7 @@ const PRODUCTS = [
     tag: "Tea Ceremony",
     priceUSD: 245.00,
     priceGBP: 192.00,
-    image: "https://songceladon.com/images/p12.jpg",
+    image: "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p12.jpg",
     desc: "Balanced ergonomic spout for fair-cup tea serving, showing soft jade luster throughout."
   }
 ];

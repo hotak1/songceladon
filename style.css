@@ -1,20 +1,22 @@
-/* SONG CELADON - Clean, Normal Font, Chinese Celadon eCommerce Theme */
+/* SONG CELADON - Light, Clean & Luxury Celadon eCommerce Theme */
 :root {
-  --primary: #1b3f30;
-  --primary-dark: #10261d;
-  --primary-light: #2c5946;
-  --gold: #bfa15f;
-  --gold-dark: #967a3a;
-  --bg-page: #fbfaf7;
+  --primary: #2d4f40;
+  --primary-dark: #1b3429;
+  --primary-light: #3d6855;
+  --celadon-tint: #eaf1ed;
+  --gold: #c5a059;
+  --gold-dark: #a8833c;
+  --gold-light: #f7eedb;
+  --bg-page: #faf9f6;
   --bg-card: #ffffff;
   --bg-alt: #f4f2eb;
-  --text-main: #1f2923;
-  --text-muted: #5c6b63;
-  --border-light: #e6e2d8;
-  --border-dark: #26382f;
+  --text-main: #1a221e;
+  --text-muted: #5f6e66;
+  --border-light: #eae6dd;
+  --border-dark: #d8d2c4;
   --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --radius: 8px;
-  --shadow: 0 4px 20px rgba(16, 38, 29, 0.08);
+  --shadow: 0 4px 20px rgba(27, 52, 41, 0.06);
 }
 
 * {
@@ -47,6 +49,33 @@ body {
 }
 
 /* Top Bar */
+
+/* Top Promo Announcement Banner */
+.top-promo-banner {
+  background: linear-gradient(90deg, #c5a059 0%, #e0c58e 50%, #c5a059 100%);
+  color: #1a231d;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 9px 16px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.top-promo-banner strong {
+  background: #1a231d;
+  color: #fff9ea;
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-right: 8px;
+  font-size: 0.74rem;
+  letter-spacing: 1px;
+}
+.top-promo-banner a {
+  color: #1a231d;
+  text-decoration: underline;
+  margin-left: 6px;
+}
+
 .top-bar {
   background: var(--primary-dark);
   color: #d8e5de;
@@ -224,9 +253,38 @@ body {
 
 /* Hero */
 .hero {
-  background: linear-gradient(135deg, #183327 0%, #0d1e17 100%);
-  color: #fff;
-  padding: 60px 0;
+  background: linear-gradient(135deg, #fdfcf9 0%, #f4f0e6 55%, #ebf2ec 100%);
+  color: var(--text-main);
+  padding: 72px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.hero .hero-badge {
+  background: rgba(197, 160, 89, 0.15);
+  color: #8c6823;
+  border: 1px solid rgba(197, 160, 89, 0.4);
+}
+.hero .hero-title {
+  color: var(--primary-dark);
+}
+.hero .hero-desc {
+  color: #4a5c53;
+}
+.hero-features {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+.feat-item strong {
+  color: var(--primary-dark);
+}
+.feat-item span {
+  color: #64756c;
+}
+.hero .btn-secondary {
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+.hero .btn-secondary:hover {
+  background: var(--primary);
+  color: #ffffff;
 }
 
 .hero-grid {
@@ -408,8 +466,16 @@ body {
 }
 
 .section-dark {
-  background: #13221a;
-  color: #fff;
+  background: linear-gradient(180deg, #f8f6f0 0%, #eeebe1 100%);
+  color: var(--text-main);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+.section-dark .section-title {
+  color: var(--primary-dark);
+}
+.section-dark .section-desc {
+  color: var(--text-muted);
 }
 
 .section-head {
@@ -1177,7 +1243,34 @@ body {
 
 /* All iPhones (iPhone Pro Max, Plus, Standard, Mini, SE - max-width: 540px) */
 @media (max-width: 540px) {
-  .top-bar {
+  
+/* Top Promo Announcement Banner */
+.top-promo-banner {
+  background: linear-gradient(90deg, #c5a059 0%, #e0c58e 50%, #c5a059 100%);
+  color: #1a231d;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 9px 16px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.top-promo-banner strong {
+  background: #1a231d;
+  color: #fff9ea;
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-right: 8px;
+  font-size: 0.74rem;
+  letter-spacing: 1px;
+}
+.top-promo-banner a {
+  color: #1a231d;
+  text-decoration: underline;
+  margin-left: 6px;
+}
+
+.top-bar {
     padding: 6px 0;
     font-size: 0.75rem;
   }
@@ -1347,5 +1440,75 @@ body {
 
   .footer {
     padding: 44px 0 calc(20px + env(safe-area-inset-bottom));
+  }
+}
+
+
+/* 50% OFF Badge & Strikethrough Pricing */
+.badge-discount {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3);
+  z-index: 2;
+}
+.price-del {
+  text-decoration: line-through;
+  color: #9ca3af;
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin-right: 6px;
+}
+.price-current {
+  color: #b45309;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+.product-card {
+  position: relative;
+}
+.trust-badges-bar {
+  background: #ffffff;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  padding: 18px 0;
+  margin-bottom: 40px;
+}
+.trust-badges-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+.trust-badge-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: left;
+}
+.trust-badge-icon {
+  font-size: 1.8rem;
+}
+.trust-badge-text strong {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--primary-dark);
+}
+.trust-badge-text span {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+@media (max-width: 768px) {
+  .trust-badges-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
   }
 }

@@ -372,7 +372,8 @@
               <th style="width: 110px;">分類</th>
               <th style="width: 120px;">價格 (USD)</th>
               <th style="width: 120px;">價格 (GBP)</th>
-              <th style="width: 140px;">操作</th>
+              <th style="min-width: 200px;">淘寶採購貨源 (Taobao Sourcing)</th>
+              <th style="width: 120px;">操作</th>
             </tr>
           </thead>
           <tbody id="wpProductTbody">
@@ -603,6 +604,23 @@
             <input type="url" id="wpProdImage" class="large-text" required placeholder="https://...">
             <div id="imgPreviewBox" style="margin-top:8px;"></div>
           </div>
+          <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:6px; padding:12px; margin-bottom:14px;">
+            <h4 style="margin:0 0 8px 0; color:#9a3412; font-size:13px;">🛒 淘寶貨源採購配置 (Taobao Supplier)</h4>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:8px;">
+              <div>
+                <label style="display:block; font-weight:600; font-size:12px; margin-bottom:3px;">預估採購成本 (RMB)</label>
+                <input type="text" id="wpProdTbCost" class="large-text" placeholder="例: ¥180 - ¥320">
+              </div>
+              <div>
+                <label style="display:block; font-weight:600; font-size:12px; margin-bottom:3px;">淘寶搜尋關鍵字 / 品名</label>
+                <input type="text" id="wpProdTbKeyword" class="large-text" placeholder="例: 宋代 龍泉青瓷 琮式瓶">
+              </div>
+            </div>
+            <div>
+              <label style="display:block; font-weight:600; font-size:12px; margin-bottom:3px;">淘寶商品/搜尋採購網址 (Taobao URL)</label>
+              <input type="url" id="wpProdTbUrl" class="large-text" placeholder="https://s.taobao.com/...">
+            </div>
+          </div>
           <div style="margin-bottom:14px;">
             <label style="display:block; font-weight:600; margin-bottom:4px;">商品介紹描述 (Description)</label>
             <textarea id="wpProdDesc" class="large-text" rows="4"></textarea>
@@ -744,6 +762,17 @@
           <td><strong>$${Number(p.priceUSD).toFixed(2)}</strong></td>
           <td><strong>£${Number(p.priceGBP).toFixed(2)}</strong></td>
           <td>
+            ${p.taobao ? `
+              <div style="font-size:12px; line-height:1.45;">
+                <div style="color:#d97706; font-weight:700; margin-bottom:2px;">💰 採購底價: ${p.taobao.cost_rmb || '--'}</div>
+                <div style="color:#50575e; font-size:11px; margin-bottom:5px;">🏷️ ${p.taobao.desc || ''}</div>
+                <a href="${p.taobao.search_url}" target="_blank" rel="noopener" class="button" style="font-size:11px; padding:2px 10px; height:auto; line-height:22px; background:#ff5000; color:#fff; border-color:#e04600; text-decoration:none; display:inline-block; border-radius:3px; font-weight:600;">
+                  🛒 前往淘寶採購 ↗
+                </a>
+              </div>
+            ` : '<span style="color:#8c8f94; font-size:12px;">未設置貨源</span>'}
+          </td>
+          <td>
             <button class="button" onclick="openEditModal(${p.id})">✏️ 編輯</button>
           </td>
         `;
@@ -764,6 +793,9 @@
       document.getElementById('wpProdGBP').value = p.priceGBP;
       document.getElementById('wpProdImage').value = p.image;
       document.getElementById('wpProdDesc').value = p.desc || '';
+      document.getElementById('wpProdTbCost').value = (p.taobao && p.taobao.cost_rmb) ? p.taobao.cost_rmb : '';
+      document.getElementById('wpProdTbKeyword').value = (p.taobao && p.taobao.keyword) ? p.taobao.keyword : '';
+      document.getElementById('wpProdTbUrl').value = (p.taobao && p.taobao.search_url) ? p.taobao.search_url : '';
       document.getElementById('imgPreviewBox').innerHTML = `<img src="${p.image}" style="max-height:80px; border-radius:3px; border:1px solid #ccc;">`;
       document.getElementById('wpProductModal').classList.add('active');
     }
@@ -804,9 +836,24 @@
         desc: document.getElementById('wpProdDesc').value
       };
 
+      const tbCost = document.getElementById('wpProdTbCost').value.trim();
+      const tbKw = document.getElementById('wpProdTbKeyword').value.trim();
+      const tbUrl = document.getElementById('wpProdTbUrl').value.trim();
+      if (tbCost || tbKw || tbUrl) {
+        updated.taobao = {
+          cost_rmb: tbCost,
+          keyword: tbKw,
+          search_url: tbUrl || ('https://s.taobao.com/search?q=' + encodeURIComponent(tbKw)),
+          desc: tbKw
+        };
+      }
+
       if (idVal) {
         const idx = allProducts.findIndex(x => x.id === parseInt(idVal));
-        if (idx !== -1) allProducts[idx] = updated;
+        if (idx !== -1) {
+          if (!updated.taobao && allProducts[idx].taobao) updated.taobao = allProducts[idx].taobao;
+          allProducts[idx] = updated;
+        }
       } else {
         allProducts.unshift(updated);
       }

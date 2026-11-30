@@ -1,57 +1,57 @@
 {
-  "updatedAt": "2026-11-29T15:08:39Z",
+  "updatedAt": "2026-11-30T03:28:37Z",
   "r30m": {
-    "visits": 6,
-    "count": 47
+    "visits": 2,
+    "count": 59
   },
   "r1h": {
-    "visits": 11,
-    "count": 77
+    "visits": 2,
+    "count": 60
   },
   "r6h": {
-    "visits": 133,
-    "count": 639
+    "visits": 41,
+    "count": 275
   },
   "r12h": {
-    "visits": 133,
-    "count": 639
+    "visits": 62,
+    "count": 351
   },
   "r24h": {
-    "visits": 133,
-    "count": 639
+    "visits": 198,
+    "count": 1016
   },
   "countries": [
     {
       "country": "US",
-      "count": 281
+      "count": 365
     },
     {
       "country": "HK",
-      "count": 243
+      "count": 331
     },
     {
       "country": "SG",
       "count": 38
     },
     {
+      "country": "BR",
+      "count": 35
+    },
+    {
+      "country": "CA",
+      "count": 31
+    },
+    {
       "country": "TH",
-      "count": 26
+      "count": 28
     },
     {
       "country": "DE",
-      "count": 19
+      "count": 24
     },
     {
       "country": "NL",
-      "count": 12
-    },
-    {
-      "country": "FR",
-      "count": 6
-    },
-    {
-      "country": "UA",
-      "count": 4
+      "count": 21
     }
   ]
 }

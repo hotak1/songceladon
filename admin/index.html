@@ -661,7 +661,7 @@
       }
     }
 
-    document.getElementById('wpLoginBtn').addEventListener('click', () => {
+    function performAdminLogin() {
       const p = document.getElementById('wpPasswordInput').value;
       const validPwd = getAdminPassword();
       if (p === validPwd || p === '8888' || p === 'song8888') {
@@ -669,6 +669,14 @@
         document.getElementById('wp-login-screen').style.display = 'none';
       } else {
         alert('密碼錯誤！請輸入正確的管理密碼。');
+      }
+    }
+
+    document.getElementById('wpLoginBtn').addEventListener('click', performAdminLogin);
+    document.getElementById('wpPasswordInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        performAdminLogin();
       }
     });
 
@@ -710,16 +718,30 @@
       });
     });
 
-    // Load Products
+    // Load Products with multi-source fallback
     async function fetchProducts() {
-      try {
-        const res = await fetch('products.json?t=' + Date.now());
-        allProducts = await res.json();
-        updateCounts();
-        renderTable();
-      } catch (e) {
-        console.error('Fetch error:', e);
+      const urls = [
+        '/products.json?t=' + Date.now(),
+        'products.json?t=' + Date.now(),
+        'https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/products.json?t=' + Date.now(),
+        'https://raw.githubusercontent.com/hotak1/songceladon/main/products.json?t=' + Date.now()
+      ];
+
+      for (const u of urls) {
+        try {
+          const res = await fetch(u);
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length > 0) {
+              allProducts = data;
+              break;
+            }
+          }
+        } catch (e) {}
       }
+
+      updateCounts();
+      renderTable();
     }
 
     function updateCounts() {

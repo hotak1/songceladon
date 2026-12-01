@@ -2480,3 +2480,57 @@ body {
   }
 }
 
+
+
+/* ==========================================================================
+   Header Currency Switcher (GBP / USD)
+   ========================================================================== */
+.currency-switcher-wrap {
+  display: inline-flex;
+  background: #f4ede2;
+  border: 1px solid #d9cdb8;
+  border-radius: 20px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.currency-toggle-btn {
+  background: transparent;
+  border: none;
+  border-radius: 16px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #555;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.currency-toggle-btn span {
+  font-weight: 800;
+}
+
+.currency-toggle-btn:hover {
+  color: #1b3f30;
+}
+
+.currency-toggle-btn.active {
+  background: #1b3f30;
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba(27, 63, 48, 0.25);
+}
+
+@media (max-width: 768px) {
+  .currency-switcher-wrap {
+    padding: 1px;
+  }
+  .currency-toggle-btn {
+    padding: 4px 8px;
+    font-size: 0.72rem;
+  }
+}
+

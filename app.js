@@ -3,6 +3,7 @@
 let PRODUCTS = [];
 let cart = [];
 let currentCurrency = 'GBP'; // 'EUR', 'USD', or 'GBP'
+let currentSettleCurrency = 'GBP'; // 'GBP' or 'USD' for PayPal checkout settlement
 let currentLang = 'en'; // 'en', 'de' (German), 'fr' (French), 'it' (Italian)
 let currentDiscountRate = 0; // 0 or 0.10 for 10% OFF with SONG10
 let currentDiscountCode = '';
@@ -163,6 +164,7 @@ function setCurrency(curr) {
   }
 
   // Sync checkout modal radio buttons
+  currentSettleCurrency = curr;
   const rGBP = document.getElementById('settleGBP');
   const rUSD = document.getElementById('settleUSD');
   if (curr === 'GBP' && rGBP) {
@@ -172,6 +174,7 @@ function setCurrency(curr) {
     rUSD.checked = true;
     updateRadioStyles('USD');
   }
+  updateCheckoutTotal();
 
   // Re-render UI prices
   const heroPrice = document.getElementById('heroPrice');
@@ -188,8 +191,29 @@ function setCurrency(curr) {
 }
 
 function updateCheckoutCurrency(curr) {
-  setCurrency(curr);
+  if (curr !== 'GBP' && curr !== 'USD') curr = 'GBP';
+  currentSettleCurrency = curr;
   updateRadioStyles(curr);
+  updateCheckoutTotal();
+}
+
+function updateCheckoutTotal() {
+  const modalTotal = document.getElementById('modalTotal');
+  if (!modalTotal) return;
+
+  let totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
+  let totalGBP = cart.reduce((sum, i) => sum + (i.priceGBP || i.priceUSD * 0.78) * i.qty, 0);
+
+  if (currentDiscountRate > 0) {
+    totalUSD *= (1 - currentDiscountRate);
+    totalGBP *= (1 - currentDiscountRate);
+  }
+
+  if (currentSettleCurrency === 'USD') {
+    modalTotal.textContent = '$' + totalUSD.toFixed(2);
+  } else {
+    modalTotal.textContent = '£' + totalGBP.toFixed(2);
+  }
 }
 
 function updateRadioStyles(curr) {
@@ -452,17 +476,14 @@ function openModal() {
 
   if (modal) modal.classList.add('active');
 
-  let totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
-  let totalGBP = cart.reduce((sum, i) => sum + (i.priceGBP || i.priceUSD * 0.78) * i.qty, 0);
-  let totalEUR = cart.reduce((sum, i) => sum + (i.priceEUR || i.priceUSD * 0.92) * i.qty, 0);
-
-  if (currentDiscountRate > 0) {
-    totalUSD *= (1 - currentDiscountRate);
-    totalGBP *= (1 - currentDiscountRate);
-    totalEUR *= (1 - currentDiscountRate);
+  const chosenRadio = document.querySelector('input[name="settleCurrency"]:checked');
+  if (chosenRadio) {
+    currentSettleCurrency = chosenRadio.value;
+  } else {
+    currentSettleCurrency = currentCurrency === 'USD' ? 'USD' : 'GBP';
   }
-
-  if (modalTotal) modalTotal.textContent = formatPrice(totalUSD, totalGBP, totalEUR);
+  updateRadioStyles(currentSettleCurrency);
+  updateCheckoutTotal();
 }
 
 function closeModal() {
@@ -594,16 +615,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (cartPromoInput && res.success) cartPromoInput.value = currentDiscountCode;
     updateCartUI();
     // Update modalTotal
-    let totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
-    let totalGBP = cart.reduce((sum, i) => sum + (i.priceGBP || i.priceUSD * 0.78) * i.qty, 0);
-    let totalEUR = cart.reduce((sum, i) => sum + (i.priceEUR || i.priceUSD * 0.92) * i.qty, 0);
-    if (currentDiscountRate > 0) {
-      totalUSD *= (1 - currentDiscountRate);
-      totalGBP *= (1 - currentDiscountRate);
-      totalEUR *= (1 - currentDiscountRate);
-    }
-    const modalTotal = document.getElementById('modalTotal');
-    if (modalTotal) modalTotal.textContent = formatPrice(totalUSD, totalGBP, totalEUR);
+    updateCheckoutTotal();
   });
 
   // Quick View events
@@ -656,9 +668,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
       }
 
-      // Check user chosen settlement currency from radio or currentCurrency
+      // Check user chosen settlement currency from radio or currentSettleCurrency
       const chosenCurrencyRadio = document.querySelector('input[name="settleCurrency"]:checked');
-      const settleCurrency = chosenCurrencyRadio ? chosenCurrencyRadio.value : (currentCurrency === 'USD' ? 'USD' : 'GBP');
+      const settleCurrency = chosenCurrencyRadio ? chosenCurrencyRadio.value : currentSettleCurrency;
 
       let totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
       let totalGBP = cart.reduce((sum, i) => sum + (i.priceGBP || i.priceUSD * 0.78) * i.qty, 0);

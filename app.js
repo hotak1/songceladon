@@ -36,6 +36,13 @@ function preventBackgroundTouchMove(e) {
 function lockBodyScroll() {
   activeModalLockCount++;
   if (activeModalLockCount === 1) {
+    savedScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${savedScrollY}px`;
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+    document.body.style.overflow = 'hidden';
     document.documentElement.classList.add('modal-open');
     document.body.classList.add('modal-open');
     window.addEventListener('wheel', preventBackgroundScroll, { passive: false });
@@ -46,8 +53,15 @@ function lockBodyScroll() {
 function unlockBodyScroll() {
   activeModalLockCount = Math.max(0, activeModalLockCount - 1);
   if (activeModalLockCount === 0) {
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    document.body.style.overflow = '';
     document.documentElement.classList.remove('modal-open');
     document.body.classList.remove('modal-open');
+    window.scrollTo(0, savedScrollY);
     window.removeEventListener('wheel', preventBackgroundScroll);
     window.removeEventListener('touchmove', preventBackgroundTouchMove);
   }

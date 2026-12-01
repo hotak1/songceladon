@@ -2,9 +2,121 @@
 
 let PRODUCTS = [];
 let cart = [];
-let currentCurrency = 'USD'; // 'USD', 'EUR', or 'GBP'
+let currentCurrency = 'EUR'; // 'EUR', 'USD', or 'GBP'
+let currentLang = 'en'; // 'en', 'de' (German), 'fr' (French), 'it' (Italian)
 let currentDiscountRate = 0; // 0 or 0.10 for 10% OFF with SONG10
 let activeQuickViewId = null;
+
+// Translations dictionary for English, German, French, and Italian
+const TRANSLATIONS = {
+  en: {
+    heroTitle: "Timeless Chinese Celadon Porcelain",
+    heroDesc: "Experience the sublime beauty of imperial Song Dynasty celadon. Hand-crafted using traditional 1,310°C high-fire reduction kilns, natural mineral glazes, and heirloom craftsmanship.",
+    heroBadge: "AUTHENTIC SONG DYNASTY HERITAGE · 50% OFF FLASH SALE",
+    navCollection: "Collection",
+    navCert: "Certificate (COA)",
+    navArt: "The Art of Celadon",
+    navReviews: "Collector Reviews",
+    navKilns: "Kiln Heritage",
+    navFaq: "FAQ",
+    topDelivery: "Fast 3–5 Day Air Delivery to Europe, USA & UK · Zero Customs Hassle (DDP Insured)",
+    btnAddToCart: "Add to Cart",
+    btnDetails: "Details",
+    btnCheckout: "Proceed to Secure Checkout",
+    cartTitle: "Your Celadon Cart",
+    shippingNote: "Free worldwide express shipping with 100% damage replacement insurance."
+  },
+  de: {
+    heroTitle: "Zeitloses Kaiserliches Seladon-Porzellan",
+    heroDesc: "Erleben Sie die erhabene Ästhetik der kaiserlichen Song-Dynastie. Meisterhaft gefertigt in traditionellen 1.310°C Reduktionsöfen mit reinen Naturmineralglasuren und ewiger Handwerkskunst.",
+    heroBadge: "ECHTES KULTURERBE DER SONG-DYNASTIE · 50% RABATT AKTION",
+    navCollection: "Kollektion",
+    navCert: "Echtheitszertifikat (COA)",
+    navArt: "Seladon-Kunst",
+    navReviews: "Sammlerbewertungen",
+    navKilns: "Historische Brennöfen",
+    navFaq: "Häufige Fragen",
+    topDelivery: "Schneller 3–5 Tage Expressversand nach Deutschland & Europa · Keine Zollgebühren (DDP versichert)",
+    btnAddToCart: "In den Warenkorb",
+    btnDetails: "Details",
+    btnCheckout: "Zur sicheren Kasse",
+    cartTitle: "Ihr Seladon-Warenkorb",
+    shippingNote: "Kostenloser weltweiter Expressversand mit 100% Transportschutzversicherung."
+  },
+  fr: {
+    heroTitle: "Porcelaine Céladon Impériale Chinoise",
+    heroDesc: "Découvrez la grâce intemporelle du céladon de la dynastie Song. Façonné à la main selon la tradition ancestrale dans des fours à 1 310°C avec émaux minéraux purs et patine de jade.",
+    heroBadge: "HÉRITAGE AUTHENTIQUE DYNASTIE SONG · VENTE FLASH -50%",
+    navCollection: "Collection",
+    navCert: "Certificat d'Authenticité (COA)",
+    navArt: "L'Art du Céladon",
+    navReviews: "Avis des Collectionneurs",
+    navKilns: "Fours Impériaux",
+    navFaq: "Questions Fréquentes",
+    topDelivery: "Livraison Express 3 à 5 Jours en France & Europe · Zéro Frais de Douane (DDP Assuré)",
+    btnAddToCart: "Ajouter au Panier",
+    btnDetails: "Détails",
+    btnCheckout: "Passer à la Caisse Sécurisée",
+    cartTitle: "Votre Panier Céladon",
+    shippingNote: "Livraison express mondiale gratuite avec assurance casse à 100%."
+  },
+  it: {
+    heroTitle: "Porcellana Celadon Imperiale Cinese",
+    heroDesc: "Sperimenta la sublime eleganza del celadon della dinastia Song. Lavorato a mano nei tradizionali forni a riduzione a 1.310°C con smalti minerali naturali e finitura giada.",
+    heroBadge: "AUTENTICA EREDITÀ DINASTIA SONG · SALDI FLASH -50%",
+    navCollection: "Collezione",
+    navCert: "Certificato di Autenticità (COA)",
+    navArt: "L'Arte del Celadon",
+    navReviews: "Recensioni Collezionisti",
+    navKilns: "Forni Storici",
+    navFaq: "Domande Frequenti",
+    topDelivery: "Spedizione Aerea Rapida 3–5 Giorni in Italia ed Europa · Nessuna Spesa Doganale (DDP Assicurato)",
+    btnAddToCart: "Aggiungi al Carrello",
+    btnDetails: "Dettagli",
+    btnCheckout: "Procedi al Checkout Sicuro",
+    cartTitle: "Il Tuo Carrello Celadon",
+    shippingNote: "Spedizione espressa internazionale gratuita con assicurazione danni al 100%."
+  }
+};
+
+function applyLanguage(lang) {
+  if (!TRANSLATIONS[lang]) return;
+  currentLang = lang;
+  const t = TRANSLATIONS[lang];
+
+  const heroTitle = document.querySelector('.hero-title');
+  if (heroTitle) heroTitle.textContent = t.heroTitle;
+
+  const heroDesc = document.querySelector('.hero-desc');
+  if (heroDesc) heroDesc.textContent = t.heroDesc;
+
+  const heroBadge = document.querySelector('.hero-badge');
+  if (heroBadge) heroBadge.textContent = t.heroBadge;
+
+  const topMsg = document.querySelector('.top-bar-msg span:nth-child(2)');
+  if (topMsg) topMsg.textContent = t.topDelivery;
+
+  const navLinks = document.querySelectorAll('#mainNav a');
+  if (navLinks.length >= 6) {
+    navLinks[0].textContent = t.navCollection;
+    navLinks[1].textContent = t.navCert;
+    navLinks[2].textContent = t.navArt;
+    navLinks[3].textContent = t.navReviews;
+    navLinks[4].textContent = t.navKilns;
+    navLinks[5].textContent = t.navFaq;
+  }
+
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  if (checkoutBtn) checkoutBtn.textContent = t.btnCheckout;
+
+  const cartHeaderTitle = document.querySelector('.cart-header h3');
+  if (cartHeaderTitle) cartHeaderTitle.textContent = t.cartTitle;
+
+  const shippingNoteEl = document.querySelector('.shipping-note');
+  if (shippingNoteEl) shippingNoteEl.textContent = t.shippingNote;
+
+  renderProducts(PRODUCTS);
+}
 
 // Currency Formatter
 function formatPrice(usd, gbp, eur) {
@@ -62,8 +174,8 @@ function renderProducts(list) {
             <span class="price-current">${formatPrice(item.priceUSD, item.priceGBP, item.priceEUR)}</span>
           </div>
           <div class="product-card-btns">
-            <button class="btn btn-secondary btn-sm" onclick="openQuickView(${item.id})">Details</button>
-            <button class="btn btn-primary btn-sm" onclick="addToCart(${item.id})">Add to Cart</button>
+            <button class="btn btn-secondary btn-sm" onclick="openQuickView(${item.id})">${TRANSLATIONS[currentLang]?.btnDetails || 'Details'}</button>
+            <button class="btn btn-primary btn-sm" onclick="addToCart(${item.id})">${TRANSLATIONS[currentLang]?.btnAddToCart || 'Add to Cart'}</button>
           </div>
         </div>
       </div>
@@ -326,7 +438,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderProducts(PRODUCTS);
   updateCartUI();
 
-  // Currency select change
+  // Language select change (German, French, Italian, English)
+  const langSelect = document.getElementById('langSelect');
+  if (langSelect) {
+    langSelect.addEventListener('change', (e) => {
+      applyLanguage(e.target.value);
+    });
+  }
+
+  // Currency select change (EUR, USD, GBP)
   const currencySelect = document.getElementById('currencySelect');
   if (currencySelect) {
     currencySelect.addEventListener('change', (e) => {

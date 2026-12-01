@@ -941,6 +941,7 @@ body {
   flex-direction: column;
   transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   padding-bottom: env(safe-area-inset-bottom);
+  overscroll-behavior: contain !important;
 }
 
 .cart-drawer.active {
@@ -1037,6 +1038,12 @@ body {
   margin-bottom: 14px;
 }
 
+/* Body Modal Lock to prevent background scrolling */
+body.modal-open {
+  overflow: hidden !important;
+  touch-action: none !important;
+}
+
 /* Modal */
 .modal-overlay {
   position: fixed;
@@ -1048,6 +1055,7 @@ body {
   justify-content: center;
   padding: 20px;
   z-index: 300;
+  overscroll-behavior: contain !important;
 }
 
 .modal-overlay.active {
@@ -3010,6 +3018,7 @@ textarea {
   max-height: 90dvh !important;
   overflow-y: auto !important;
   -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
   box-sizing: border-box !important;
 }
 

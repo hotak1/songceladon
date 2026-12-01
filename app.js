@@ -8,6 +8,19 @@ let currentLang = 'en'; // 'en', 'de' (German), 'fr' (French), 'it' (Italian)
 let currentDiscountRate = 0; // 0 or 0.10 for 10% OFF with SONG10
 let currentDiscountCode = '';
 let activeQuickViewId = null;
+let activeModalLockCount = 0;
+
+function lockBodyScroll() {
+  activeModalLockCount++;
+  document.body.classList.add('modal-open');
+}
+
+function unlockBodyScroll() {
+  activeModalLockCount = Math.max(0, activeModalLockCount - 1);
+  if (activeModalLockCount === 0) {
+    document.body.classList.remove('modal-open');
+  }
+}
 
 function applyPromo(code) {
   const c = (code || '').trim().toUpperCase();
@@ -333,12 +346,18 @@ function openQuickView(id) {
   document.getElementById('qvStockNotice').textContent = item.stockLeft ? `Only ${item.stockLeft} pieces remaining from this kiln batch.` : 'Small-batch artisan firing.';
 
   const modal = document.getElementById('quickViewModal');
-  if (modal) modal.classList.add('active');
+  if (modal) {
+    modal.classList.add('active');
+    lockBodyScroll();
+  }
 }
 
 function closeQuickView() {
   const modal = document.getElementById('quickViewModal');
-  if (modal) modal.classList.remove('active');
+  if (modal && modal.classList.contains('active')) {
+    modal.classList.remove('active');
+    unlockBodyScroll();
+  }
   activeQuickViewId = null;
 }
 
@@ -436,15 +455,24 @@ function updateCartUI() {
 
 // Open/Close Cart
 function openCart() {
-  document.getElementById('cartOverlay')?.classList.add('active');
-  document.getElementById('cartDrawer')?.classList.add('active');
+  const overlay = document.getElementById('cartOverlay');
+  const drawer = document.getElementById('cartDrawer');
+  if (drawer && !drawer.classList.contains('active')) {
+    lockBodyScroll();
+  }
+  overlay?.classList.add('active');
+  drawer?.classList.add('active');
   const vipBtn = document.getElementById('openVipFloatingBtn');
   if (vipBtn) vipBtn.style.display = 'none';
 }
 
 function closeCart() {
+  const drawer = document.getElementById('cartDrawer');
+  if (drawer && drawer.classList.contains('active')) {
+    unlockBodyScroll();
+  }
   document.getElementById('cartOverlay')?.classList.remove('active');
-  document.getElementById('cartDrawer')?.classList.remove('active');
+  drawer?.classList.remove('active');
   const vipBtn = document.getElementById('openVipFloatingBtn');
   if (vipBtn) vipBtn.style.display = 'flex';
 }
@@ -474,7 +502,10 @@ function openModal() {
     }
   }
 
-  if (modal) modal.classList.add('active');
+  if (modal) {
+    modal.classList.add('active');
+    lockBodyScroll();
+  }
 
   const chosenRadio = document.querySelector('input[name="settleCurrency"]:checked');
   if (chosenRadio) {
@@ -487,7 +518,11 @@ function openModal() {
 }
 
 function closeModal() {
-  document.getElementById('checkoutModal')?.classList.remove('active');
+  const modal = document.getElementById('checkoutModal');
+  if (modal && modal.classList.contains('active')) {
+    modal.classList.remove('active');
+    unlockBodyScroll();
+  }
 }
 
 // Clean URL & Section Smooth Scroll
@@ -618,8 +653,30 @@ document.addEventListener('DOMContentLoaded', async () => {
     updateCheckoutTotal();
   });
 
-  // Quick View events
+  // Quick View events & Backdrop click
   document.getElementById('closeQuickViewBtn')?.addEventListener('click', closeQuickView);
+  document.getElementById('quickViewModal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'quickViewModal') {
+      closeQuickView();
+    }
+  });
+
+  // Checkout Modal Backdrop click
+  document.getElementById('checkoutModal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'checkoutModal') {
+      closeModal();
+    }
+  });
+
+  // Global ESC key to close any active modal
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' || e.keyCode === 27) {
+      closeQuickView();
+      closeModal();
+      closeCart();
+      closeVipModal();
+    }
+  });
   document.getElementById('qvAddToCartBtn')?.addEventListener('click', () => {
     if (activeQuickViewId) {
       addToCart(activeQuickViewId);
@@ -758,15 +815,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 // ==========================================================================
 function openVipModal() {
   const modal = document.getElementById('vipClubModal');
-  if (modal) {
+  if (modal && modal.style.display !== 'flex') {
     modal.style.display = 'flex';
+    lockBodyScroll();
   }
 }
 
 function closeVipModal() {
   const modal = document.getElementById('vipClubModal');
-  if (modal) {
+  if (modal && modal.style.display !== 'none') {
     modal.style.display = 'none';
+    unlockBodyScroll();
   }
   // Remember user closed so it doesn't immediately annoy them
   try {

@@ -47,7 +47,7 @@ function renderProducts(list) {
       <div class="product-content">
         <div class="product-meta">
           <span class="product-cat">${item.catLabel}</span>
-          <span class="product-stock-tag">${item.stockLeft ? `Only ${item.stockLeft} left` : 'Authentic'}</span>
+          <span class="product-stock-tag" style="background:#fcfaf5;color:#8c6a26;border:1px solid #e2d7c5;font-weight:600;">📜 限量典藏編號證書</span>
         </div>
         <h3 class="product-title" onclick="openQuickView(${item.id})">${item.name}</h3>
         <div class="product-rating">

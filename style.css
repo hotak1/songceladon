@@ -4102,3 +4102,236 @@ textarea {
     margin-bottom: 10px !important;
   }
 }
+
+
+/* ==========================================================================
+   ENHANCEMENTS: Single Line Top Banner, Compact Header Buttons & Modal Scroll
+   ========================================================================== */
+
+/* 1. SINGLE-LINE CONCISE TOP DISCOUNT BANNER */
+.top-promo-banner {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  padding: 6px 12px !important;
+  font-size: 0.74rem !important;
+  line-height: 1.35 !important;
+  display: block !important;
+  text-align: center !important;
+  letter-spacing: 0.3px !important;
+  background: linear-gradient(90deg, #152f23 0%, #1f4535 50%, #152f23 100%) !important;
+  color: #faebd0 !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3) !important;
+}
+
+.top-promo-banner strong {
+  background: linear-gradient(135deg, #d4af37 0%, #faebd0 100%) !important;
+  color: #142c24 !important;
+  padding: 1px 6px !important;
+  border-radius: 3px !important;
+  font-size: 0.66rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.5px !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+}
+
+@media (max-width: 480px) {
+  .top-promo-banner {
+    padding: 5px 8px !important;
+    font-size: 0.68rem !important;
+  }
+  .top-promo-banner strong {
+    font-size: 0.62rem !important;
+    padding: 1px 4px !important;
+  }
+}
+
+/* 2. REFINED HEADER BUTTONS (NEXT TO BRAND) - SMALLER & BEAUTIFULLY ALIGNED */
+.header-inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+
+.header-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Compact Currency Switcher */
+.currency-switcher-wrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: #f3efe6 !important;
+  border: 1px solid #d8cebe !important;
+  border-radius: 16px !important;
+  padding: 2px !important;
+  gap: 2px !important;
+}
+
+.currency-toggle-btn {
+  padding: 3px 7px !important;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  border-radius: 12px !important;
+  cursor: pointer !important;
+  border: none !important;
+  transition: all 0.15s ease !important;
+}
+
+.currency-toggle-btn.active {
+  background: #183a2d !important;
+  color: #faebd0 !important;
+  box-shadow: 0 1px 4px rgba(24, 58, 45, 0.25) !important;
+}
+
+/* Compact, Perfectly Proportioned Cart Button */
+.cart-btn {
+  padding: 5px 10px !important;
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.3px !important;
+  border-radius: 16px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  gap: 5px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 2px 6px rgba(20, 44, 36, 0.15) !important;
+}
+
+.cart-btn span:first-child {
+  font-size: 0.74rem !important;
+  line-height: 1 !important;
+}
+
+.cart-badge {
+  background: #faebd0 !important;
+  color: #142c24 !important;
+  padding: 1px 5px !important;
+  font-size: 0.65rem !important;
+  font-weight: 800 !important;
+  border-radius: 10px !important;
+  min-width: 15px !important;
+  text-align: center !important;
+  line-height: 1.2 !important;
+}
+
+/* Compact Menu Toggle */
+.menu-toggle {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  border-radius: 6px !important;
+  border: 1px solid #d4ddd6 !important;
+  background: #f7faf8 !important;
+  padding: 0 !important;
+  display: none !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+}
+
+.menu-toggle span {
+  width: 14px !important;
+  height: 1.8px !important;
+  background: #183a2d !important;
+}
+
+@media (max-width: 1024px) {
+  .menu-toggle {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-right {
+    gap: 4px !important;
+  }
+  .currency-toggle-btn {
+    padding: 2px 5px !important;
+    font-size: 0.64rem !important;
+  }
+  .cart-btn {
+    padding: 4px 8px !important;
+    font-size: 0.70rem !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    gap: 4px !important;
+  }
+  .menu-toggle {
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    min-height: 26px !important;
+  }
+}
+
+/* 3. PRODUCT DETAIL MODAL INTERNAL SCROLL LOCKING */
+/* Background page is completely motionless; only the modal card content scrolls up and down */
+#quickViewModal {
+  position: fixed !important;
+  inset: 0 !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 12px 10px !important;
+  z-index: 5000 !important;
+  background: rgba(14, 28, 22, 0.65) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  overscroll-behavior: contain !important;
+  touch-action: pan-y !important;
+}
+
+#quickViewModal.active {
+  display: flex !important;
+}
+
+#quickViewModal .quick-view-card {
+  max-height: 88vh !important;
+  max-height: 88dvh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  box-sizing: border-box !important;
+  margin: 0 auto !important;
+  padding: 20px 20px 18px !important;
+  border-radius: 14px !important;
+  position: relative !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Custom Sleek Scrollbar for Modal Card */
+#quickViewModal .quick-view-card::-webkit-scrollbar {
+  width: 6px;
+}
+#quickViewModal .quick-view-card::-webkit-scrollbar-track {
+  background: #f7f5f0;
+  border-radius: 4px;
+}
+#quickViewModal .quick-view-card::-webkit-scrollbar-thumb {
+  background: #c5b8a5;
+  border-radius: 4px;
+}
+#quickViewModal .quick-view-card::-webkit-scrollbar-thumb:hover {
+  background: #9d8e78;
+}
+
+/* Product Card Details Buttons (in Collection Grid) */
+.product-card-btns .btn-sm {
+  padding: 6px 10px !important;
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  border-radius: 6px !important;
+  white-space: nowrap !important;
+}

@@ -411,11 +411,15 @@ function updateCartUI() {
 function openCart() {
   document.getElementById('cartOverlay')?.classList.add('active');
   document.getElementById('cartDrawer')?.classList.add('active');
+  const vipBtn = document.getElementById('openVipFloatingBtn');
+  if (vipBtn) vipBtn.style.display = 'none';
 }
 
 function closeCart() {
   document.getElementById('cartOverlay')?.classList.remove('active');
   document.getElementById('cartDrawer')?.classList.remove('active');
+  const vipBtn = document.getElementById('openVipFloatingBtn');
+  if (vipBtn) vipBtn.style.display = 'flex';
 }
 
 // Checkout Modal

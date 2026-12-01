@@ -127,6 +127,9 @@ function applyLanguage(lang) {
   const checkoutBtn = document.getElementById('checkoutBtn');
   if (checkoutBtn) checkoutBtn.textContent = t.btnCheckout;
 
+  const qvAddToCartBtn = document.getElementById('qvAddToCartBtn');
+  if (qvAddToCartBtn) qvAddToCartBtn.textContent = t.btnAddToCart || 'Add to Cart';
+
   const cartHeaderTitle = document.querySelector('.cart-header h3');
   if (cartHeaderTitle) cartHeaderTitle.textContent = t.cartTitle;
 

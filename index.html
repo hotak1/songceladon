@@ -176,7 +176,7 @@
 
   <!-- Top Limited-Time Discount & US/EU Free Shipping Banner -->
   <div class="top-promo-banner">
-    <strong>50% OFF FLASH SALE</strong> Limited-Time Spring Discount | Free Insured Air Courier to United States, United Kingdom &amp; Europe | Code <strong>SONG10</strong> for Extra 10% OFF
+    <strong>SELECT ITEMS 50% OFF</strong> Spring Special Collection | Use Code <strong>SONG10</strong> for Extra 10% OFF at Checkout | Free Insured Global Air Courier
   </div>
   <div class="top-bar">
     <div class="container top-bar-inner" style="justify-content:center; text-align:center;">
@@ -231,7 +231,7 @@
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-info">
-        <span class="hero-badge">AUTHENTIC SONG DYNASTY HERITAGE · 50% OFF FLASH SALE</span>
+        <span class="hero-badge">AUTHENTIC SONG DYNASTY HERITAGE · SELECT EDITIONS 50% OFF</span>
         <h1 class="hero-title">Timeless Chinese Celadon Porcelain</h1>
         <p class="hero-desc">
           Celebrated for over a thousand years for its jade-like translucency and tranquil green hues. Hand-thrown, wood-fired at 1,300°C, and certified by master kiln artisans. Insured air delivery direct to USA, UK &amp; Europe.
@@ -689,7 +689,7 @@
           <div class="qv-price-row">
             <span class="price-del" id="qvOrigPrice">$420.00</span>
             <span class="price-current" id="qvPrice">$210.00</span>
-            <span class="badge-discount">50% OFF</span>
+            <span class="badge-discount" id="qvBadgeDiscount" style="display:none;">50% OFF</span>
           </div>
 
           <p id="qvDesc" class="qv-desc">Description text</p>
@@ -751,7 +751,7 @@
         <span id="cartSubtotal">$0.00</span>
       </div>
       <div class="cart-total-row" id="cartDiscountRow" style="display:none; color:#9e2a2b;">
-        <span>VIP Discount (10%):</span>
+        <span>Promo Discount (Extra 10% OFF):</span>
         <span id="cartDiscount">-$0.00</span>
       </div>
       <div class="cart-total-row" style="font-size:1.25rem; border-top:1px dashed #dcd6c8; padding-top:8px; margin-top:8px;">
@@ -782,6 +782,15 @@
         <div class="form-group">
           <label for="custAddr">Delivery Address &amp; Country</label>
           <input type="text" id="custAddr" required placeholder="Street address, City, Postcode, Country">
+        </div>
+
+        <div class="form-group" style="margin-top:14px;">
+          <label for="modalPromoInput">Discount Code (Extra 10% OFF)</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="modalPromoInput" placeholder="Enter code (e.g. SONG10)" style="flex:1; padding:8px 12px; border:1px solid var(--border-dark); border-radius:4px; font-size:0.9rem; text-transform:uppercase;">
+            <button type="button" id="modalApplyPromoBtn" class="btn btn-secondary" style="padding:8px 16px; font-size:0.85rem;">Apply</button>
+          </div>
+          <div id="modalPromoNotice" style="font-size:0.82rem; margin-top:6px; font-weight:600;"></div>
         </div>
 
         <div class="modal-summary">

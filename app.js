@@ -657,3 +657,124 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Social proof toast deactivated
 });
+
+
+// ==========================================================================
+// VIP Collectors Club & Lead Capture Logic
+// ==========================================================================
+function openVipModal() {
+  const modal = document.getElementById('vipClubModal');
+  if (modal) {
+    modal.style.display = 'flex';
+  }
+}
+
+function closeVipModal() {
+  const modal = document.getElementById('vipClubModal');
+  if (modal) {
+    modal.style.display = 'none';
+  }
+  // Remember user closed so it doesn't immediately annoy them
+  try {
+    sessionStorage.setItem('song_vip_dismissed', 'true');
+  } catch(e) {}
+}
+
+function handleVipSubmit(e) {
+  e.preventDefault();
+  const emailInput = document.getElementById('vipEmailInput');
+  const feedback = document.getElementById('vipFormFeedback');
+  const submitBtn = document.getElementById('vipSubmitBtn');
+  if (!emailInput || !feedback) return false;
+
+  const email = emailInput.value.trim();
+  if (!email || !email.includes('@')) {
+    feedback.style.display = 'block';
+    feedback.style.color = '#d63638';
+    feedback.textContent = 'Please enter a valid email address.';
+    return false;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Unlocking Voucher...';
+
+  // Save subscriber to localStorage list
+  try {
+    const list = JSON.parse(localStorage.getItem('song_vip_subscribers') || '[]');
+    const now = new Date().toISOString();
+    if (!list.some(s => s.email.toLowerCase() === email.toLowerCase())) {
+      list.push({ email, subscribedAt: now, source: 'VIP Club Modal' });
+      localStorage.setItem('song_vip_subscribers', JSON.stringify(list));
+    }
+    localStorage.setItem('song_vip_joined', 'true');
+    // Also store active coupon
+    localStorage.setItem('song_applied_coupon', 'CELADON10');
+  } catch(e) {}
+
+  setTimeout(() => {
+    feedback.style.display = 'block';
+    feedback.style.color = '#008a20';
+    feedback.innerHTML = `
+      <div style="background:#e7f5ea; border:1px solid #c2e5ca; border-radius:6px; padding:12px; margin-top:8px;">
+        <strong style="font-size:14px; color:#008a20; display:block; margin-bottom:4px;">🎉 Welcome to Song Celadon Society!</strong>
+        <p style="margin:0 0 6px 0; color:#2c3338;">Your exclusive 10% voucher code: <strong style="background:#fff; padding:2px 8px; border:1px dashed #008a20; border-radius:4px; letter-spacing:1px; color:#1b3b36;">CELADON10</strong></p>
+        <span style="font-size:11px; color:#646970;">(Code automatically applied to your cart. Connoisseur guide sent to ${email})</span>
+      </div>
+    `;
+    submitBtn.textContent = '✓ Unlocked!';
+    emailInput.disabled = true;
+
+    // Auto-fill coupon in cart if open
+    const couponInput = document.getElementById('couponCodeInput');
+    if (couponInput) couponInput.value = 'CELADON10';
+
+    setTimeout(() => {
+      closeVipModal();
+    }, 4000);
+  }, 600);
+
+  return false;
+}
+
+// Setup Event Listeners for VIP Modal
+document.addEventListener('DOMContentLoaded', () => {
+  const closeBtn = document.getElementById('closeVipModalBtn');
+  if (closeBtn) closeBtn.addEventListener('click', closeVipModal);
+
+  const floatingBtn = document.getElementById('openVipFloatingBtn');
+  if (floatingBtn) floatingBtn.addEventListener('click', openVipModal);
+
+  const backdrop = document.getElementById('vipClubModal');
+  if (backdrop) {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeVipModal();
+    });
+  }
+
+  // Smart timed trigger: show after 15 seconds if first visit and not dismissed
+  try {
+    const isDismissed = sessionStorage.getItem('song_vip_dismissed');
+    const hasJoined = localStorage.getItem('song_vip_joined');
+    if (!isDismissed && !hasJoined) {
+      setTimeout(() => {
+        openVipModal();
+      }, 15000);
+    }
+  } catch(e) {}
+
+  // Smart Exit-Intent trigger: when desktop cursor leaves viewport at top
+  let exitIntentTriggered = false;
+  document.addEventListener('mouseleave', (e) => {
+    if (e.clientY <= 0 && !exitIntentTriggered) {
+      exitIntentTriggered = true;
+      try {
+        const hasJoined = localStorage.getItem('song_vip_joined');
+        const isDismissed = sessionStorage.getItem('song_vip_dismissed');
+        if (!hasJoined && !isDismissed) {
+          openVipModal();
+        }
+      } catch(err) {}
+    }
+  });
+});
+

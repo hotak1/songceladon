@@ -1,170 +1,368 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
   <channel>
-    <title>SONG CELADON - Authentic Chinese Celadon Porcelain &amp; Song Kiln Ceramics Store</title>
+    <title>SONG CELADON - Authentic Chinese Celadon Porcelain &amp; Song Kiln Ceramics</title>
     <link>https://songceladon.com</link>
-    <description>Specialist online store for authentic Chinese Celadon porcelain, Imperial Song Dynasty Longquan celadon, Ru kiln sky-blue teaware, and collectible ceramics.</description>
+    <description>Specialist online gallery for authentic Chinese Celadon porcelain, Imperial Song Dynasty Longquan celadon, Ru kiln sky-blue teaware, and museum-grade ceramics.</description>
     <item>
       <g:id>SC-001</g:id>
-      <g:title>Pair of Cong-Shaped Celadon Vases - Authentic Song Dynasty Celadon</g:title>
-      <g:description>Longquan octagonal Cong-shaped celadon vase with delicate craquelure and jade-like reduction glaze.</g:description>
+      <g:title>Pair of Cong-Shaped Celadon Vases</g:title>
+      <g:description>Longquan octagonal Cong-shaped celadon vase with delicate craquelure and jade-like reduction glaze. Multi-layered Plum-Green (Plum-Green) Jade Finish Height: 22.5 cm | Width: 9.8 cm | Caliber: 7.2 cm Longquan Master Studio Certificate of Provenance Included</g:description>
       <g:link>https://songceladon.com/?product=1</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p1.jpg</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>420.00 USD</g:price>
       <g:sale_price>210.00 USD</g:sale_price>
-      <g:brand>SONG CELADON</g:brand>
+      <g:brand>Song Celadon</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
+      <g:product_type>Antiques &amp; Collectibles &gt; Ceramics &amp; Porcelain &gt; Celadon</g:product_type>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 GBP</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>EU</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 EUR</g:price>
+      </g:shipping>
     </item>
     <item>
       <g:id>SC-002</g:id>
-      <g:title>Ru-Kiln Sky-Blue Brush Washer - Authentic Song Dynasty Celadon</g:title>
-      <g:description>Ru kiln sky-blue glazed brush washer with sesame-spur firing marks and cicada-wing ice crackle.</g:description>
+      <g:title>Ru-Kiln Sky-Blue Brush Washer</g:title>
+      <g:description>Ru kiln sky-blue glazed brush washer with sesame-spur firing marks and cicada-wing ice crackle. Sky-Blue 'Rain After Rain' (Rain Sky-Blue) with Cicada-Wing Crackle Diameter: 13.6 cm | Height: 3.8 cm | Base: 9.2 cm Hand-inspected Sesame-Spur Fired (Sesame-Spur Fired) Tribute Replica</g:description>
       <g:link>https://songceladon.com/?product=2</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p2.jpg</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>320.00 USD</g:price>
       <g:sale_price>160.00 USD</g:sale_price>
-      <g:brand>SONG CELADON</g:brand>
+      <g:brand>Song Celadon</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
+      <g:product_type>Antiques &amp; Collectibles &gt; Ceramics &amp; Porcelain &gt; Celadon</g:product_type>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 GBP</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>EU</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 EUR</g:price>
+      </g:shipping>
     </item>
     <item>
       <g:id>SC-003</g:id>
-      <g:title>Carved Lotus Petal Celadon Tea Bowl - Authentic Song Dynasty Celadon</g:title>
-      <g:description>Longquan hand-carved lotus petal tea bowl with soft plum-green glaze, ideal for tea ceremony.</g:description>
+      <g:title>Carved Lotus Petal Celadon Tea Bowl</g:title>
+      <g:description>Longquan hand-carved lotus petal tea bowl with soft plum-green glaze, ideal for tea ceremony. Soft Powdery Jade Green (Powdery Green) Relief Glaze Diameter: 12.2 cm | Height: 6.5 cm | Capacity: 180 ml Traditional Gongfu Tea Master Grade Ceramic</g:description>
       <g:link>https://songceladon.com/?product=3</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p3.jpg</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>260.00 USD</g:price>
-      <g:brand>SONG CELADON</g:brand>
+      <g:sale_price>260.00 USD</g:sale_price>
+      <g:brand>Song Celadon</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
+      <g:product_type>Antiques &amp; Collectibles &gt; Ceramics &amp; Porcelain &gt; Celadon</g:product_type>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 GBP</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>EU</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 EUR</g:price>
+      </g:shipping>
     </item>
     <item>
       <g:id>SC-004</g:id>
-      <g:title>Southern Song Celadon Wine Ewer - Authentic Song Dynasty Celadon</g:title>
-      <g:description>Southern Song ribbed celadon wine ewer and water pitcher with elegant ergonomic loop handle.</g:description>
+      <g:title>Southern Song Celadon Wine Ewer</g:title>
+      <g:description>Southern Song ribbed celadon wine ewer and water pitcher with elegant ergonomic loop handle. Unctuous Olive &amp; Seafoam Celadon Glaze Height: 19.5 cm | Width: 15.0 cm | Capacity: 450 ml Historical Song Court Wine Vessel Archival Reproduction</g:description>
       <g:link>https://songceladon.com/?product=4</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p4.jpg</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>390.00 USD</g:price>
       <g:sale_price>195.00 USD</g:sale_price>
-      <g:brand>SONG CELADON</g:brand>
+      <g:brand>Song Celadon</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
+      <g:product_type>Antiques &amp; Collectibles &gt; Ceramics &amp; Porcelain &gt; Celadon</g:product_type>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 GBP</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>EU</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 EUR</g:price>
+      </g:shipping>
     </item>
     <item>
       <g:id>SC-005</g:id>
-      <g:title>Imperial Guan-Kiln Shallow Basin - Authentic Song Dynasty Celadon</g:title>
-      <g:description>Imperial Guan kiln shallow dish with purple mouth, iron foot, and dark craquelure matrix.</g:description>
+      <g:title>Imperial Guan-Kiln Shallow Basin</g:title>
+      <g:description>Imperial Guan kiln shallow dish with purple mouth, iron foot, and dark craquelure matrix. Gold Thread &amp; Iron Wire (Gold Thread &amp; Iron Wire) Craquelure Matrix Diameter: 17.5 cm | Height: 4.2 cm Imperial Palace Reserve Replica Certified by Kiln Master</g:description>
       <g:link>https://songceladon.com/?product=5</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p5.jpg</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>340.00 USD</g:price>
       <g:sale_price>170.00 USD</g:sale_price>
-      <g:brand>SONG CELADON</g:brand>
+      <g:brand>Song Celadon</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
+      <g:product_type>Antiques &amp; Collectibles &gt; Ceramics &amp; Porcelain &gt; Celadon</g:product_type>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 GBP</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>EU</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 EUR</g:price>
+      </g:shipping>
     </item>
     <item>
       <g:id>SC-006</g:id>
-      <g:title>Yaozhou Olive Celadon Incised Saucer - Authentic Song Dynasty Celadon</g:title>
-      <g:description>Yaozhou kiln olive-green celadon dish with intricately carved peony and scrolling floral scrolls.</g:description>
+      <g:title>Yaozhou Olive Celadon Incised Saucer</g:title>
+      <g:description>Yaozhou kiln olive-green celadon dish with intricately carved peony and scrolling floral scrolls. Translucent Olive Green with Shadow Relief Effect Diameter: 14.8 cm | Height: 3.2 cm Hand-carved Master Artisan Intaglio Workmanship</g:description>
       <g:link>https://songceladon.com/?product=6</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p6.jpg</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>275.00 USD</g:price>
-      <g:brand>SONG CELADON</g:brand>
+      <g:sale_price>275.00 USD</g:sale_price>
+      <g:brand>Song Celadon</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
+      <g:product_type>Antiques &amp; Collectibles &gt; Ceramics &amp; Porcelain &gt; Celadon</g:product_type>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 GBP</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>EU</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 EUR</g:price>
+      </g:shipping>
     </item>
     <item>
       <g:id>SC-007</g:id>
-      <g:title>Relief Imperial Dragon Celadon Plate - Authentic Song Dynasty Celadon</g:title>
-      <g:description>Longquan celadon wide-rimmed charger featuring relief-molded twin auspicious fish and waves.</g:description>
+      <g:title>Relief Imperial Dragon Celadon Plate</g:title>
+      <g:description>Longquan celadon wide-rimmed charger featuring relief-molded twin auspicious fish and waves. Deep Thick Jade Glaze with Relief Dragon Appliqué Diameter: 21.0 cm | Height: 4.5 cm Imperial Longquan Dragon Seal Kiln Studio</g:description>
       <g:link>https://songceladon.com/?product=7</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p7.jpg</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>310.00 USD</g:price>
-      <g:brand>SONG CELADON</g:brand>
+      <g:sale_price>310.00 USD</g:sale_price>
+      <g:brand>Song Celadon</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
+      <g:product_type>Antiques &amp; Collectibles &gt; Ceramics &amp; Porcelain &gt; Celadon</g:product_type>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 GBP</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>EU</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 EUR</g:price>
+      </g:shipping>
     </item>
     <item>
       <g:id>SC-008</g:id>
-      <g:title>Northern Celadon Deep Conical Tea Bowl - Authentic Song Dynasty Celadon</g:title>
-      <g:description>Song conical tea bowl with subtle carved interior floristics and refined jade finish.</g:description>
+      <g:title>Northern Celadon Deep Conical Tea Bowl</g:title>
+      <g:description>Song conical tea bowl with subtle carved interior floristics and refined jade finish. Subtle Reduction Jade Glaze with Freehand Incised Interior Diameter: 13.0 cm | Height: 5.8 cm | Capacity: 150 ml Authentic Song Tea Whisking Ceremony Standard</g:description>
       <g:link>https://songceladon.com/?product=8</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p8.jpg</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>255.00 USD</g:price>
-      <g:brand>SONG CELADON</g:brand>
+      <g:sale_price>255.00 USD</g:sale_price>
+      <g:brand>Song Celadon</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
+      <g:product_type>Antiques &amp; Collectibles &gt; Ceramics &amp; Porcelain &gt; Celadon</g:product_type>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 GBP</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>EU</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 EUR</g:price>
+      </g:shipping>
     </item>
     <item>
       <g:id>SC-009</g:id>
-      <g:title>Amphora Dragon-Handle Celadon Vase - Authentic Song Dynasty Celadon</g:title>
-      <g:description>Tang and Song style double-dragon amphora vase with applied serpent handles and olive glaze.</g:description>
+      <g:title>Amphora Dragon-Handle Celadon Vase</g:title>
+      <g:description>Tang and Song style double-dragon amphora vase with applied serpent handles and olive glaze. Lustrous Pale Aqua Jade Glaze with Hand-sculpted Dragon Grips Height: 28.5 cm | Width: 14.2 cm | Caliber: 6.8 cm High-tang / Early Song Transition Ritual Amphora</g:description>
       <g:link>https://songceladon.com/?product=9</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p9.jpg</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>480.00 USD</g:price>
       <g:sale_price>240.00 USD</g:sale_price>
-      <g:brand>SONG CELADON</g:brand>
+      <g:brand>Song Celadon</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
+      <g:product_type>Antiques &amp; Collectibles &gt; Ceramics &amp; Porcelain &gt; Celadon</g:product_type>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 GBP</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>EU</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 EUR</g:price>
+      </g:shipping>
     </item>
     <item>
       <g:id>SC-010</g:id>
-      <g:title>Celadon Ewer with Lion-Shaped Finial - Authentic Song Dynasty Celadon</g:title>
-      <g:description>Song lion-finial lidded celadon ewer with relief scrollwork for tea wine presentation.</g:description>
+      <g:title>Celadon Ewer with Lion-Shaped Finial</g:title>
+      <g:description>Song lion-finial lidded celadon ewer with relief scrollwork for tea wine presentation. Smooth Olive-Jade Celadon Glaze Height: 21.0 cm | Width: 16.5 cm | Capacity: 520 ml Mythological Guardian Lion Finial Crowned Lid Replica</g:description>
       <g:link>https://songceladon.com/?product=10</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p10.jpg</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>380.00 USD</g:price>
       <g:sale_price>190.00 USD</g:sale_price>
-      <g:brand>SONG CELADON</g:brand>
+      <g:brand>Song Celadon</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
+      <g:product_type>Antiques &amp; Collectibles &gt; Ceramics &amp; Porcelain &gt; Celadon</g:product_type>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 GBP</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>EU</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 EUR</g:price>
+      </g:shipping>
     </item>
     <item>
       <g:id>SC-011</g:id>
-      <g:title>Incised Scroll Floral Celadon Dish - Authentic Song Dynasty Celadon</g:title>
-      <g:description>Song foliate-rimmed celadon serving plate with carved floral medallions and smooth celadon glaze.</g:description>
+      <g:title>Incised Scroll Floral Celadon Dish</g:title>
+      <g:description>Song foliate-rimmed celadon serving plate with carved floral medallions and smooth celadon glaze. Translucent Sea-foam Green with Freehand Peony Carving Diameter: 16.2 cm | Height: 3.5 cm Hand-carved Floral Motifs by Certified Kiln Potter</g:description>
       <g:link>https://songceladon.com/?product=11</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p11.jpg</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>265.00 USD</g:price>
-      <g:brand>SONG CELADON</g:brand>
+      <g:sale_price>265.00 USD</g:sale_price>
+      <g:brand>Song Celadon</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
+      <g:product_type>Antiques &amp; Collectibles &gt; Ceramics &amp; Porcelain &gt; Celadon</g:product_type>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 GBP</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>EU</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 EUR</g:price>
+      </g:shipping>
     </item>
     <item>
       <g:id>SC-012</g:id>
-      <g:title>Spouted Celadon Ritual Teaware Ewer - Authentic Song Dynasty Celadon</g:title>
-      <g:description>Song celadon pouring pitcher and fairness ewer for traditional Gongfu tea ceremony.</g:description>
+      <g:title>Spouted Celadon Ritual Teaware Ewer</g:title>
+      <g:description>Song celadon pouring pitcher and fairness ewer for traditional Gongfu tea ceremony. Soft Warm Jade Luster (Jade Luster) with Ergonomic Flow Height: 14.5 cm | Width: 13.0 cm | Capacity: 260 ml Gongfu Tea Ceremony Fair Pitcher Studio Certificate</g:description>
       <g:link>https://songceladon.com/?product=12</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p12.jpg</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>290.00 USD</g:price>
-      <g:brand>SONG CELADON</g:brand>
+      <g:sale_price>290.00 USD</g:sale_price>
+      <g:brand>Song Celadon</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
+      <g:product_type>Antiques &amp; Collectibles &gt; Ceramics &amp; Porcelain &gt; Celadon</g:product_type>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>GB</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 GBP</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>EU</g:country>
+        <g:service>Insured Air Express</g:service>
+        <g:price>0.00 EUR</g:price>
+      </g:shipping>
     </item>
   </channel>
 </rss>

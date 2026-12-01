@@ -3594,13 +3594,16 @@ textarea {
   }
 
   .top-promo-banner {
-    padding: 6px 10px !important;
-    font-size: 0.72rem !important;
-    line-height: 1.3 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.25) !important;
+    padding: 8px 12px !important;
+    font-size: 0.74rem !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    word-break: break-word !important;
+    display: block !important;
+    text-align: center !important;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3) !important;
   }
 
   .top-promo-banner strong {
@@ -3762,5 +3765,340 @@ textarea {
     height: 32px !important;
     min-width: 32px !important;
     min-height: 32px !important;
+  }
+}
+
+
+/* ==========================================================================
+   PERFECT FIT FIXES: Top Banner Visibility, Brand Name & Logo, Modal Margins
+   ========================================================================== */
+
+/* 1. TOP PROMOTION BANNER - FULL READABILITY ON ALL DEVICES */
+.top-promo-banner {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  word-break: break-word !important;
+  line-height: 1.45 !important;
+  display: block !important;
+  text-align: center !important;
+}
+
+.top-promo-banner strong {
+  display: inline-block !important;
+  white-space: nowrap !important;
+  margin: 1px 3px !important;
+  vertical-align: middle !important;
+}
+
+@media (max-width: 768px) {
+  .top-promo-banner {
+    padding: 8px 12px !important;
+    font-size: 0.74rem !important;
+    line-height: 1.4 !important;
+  }
+  .top-promo-banner strong {
+    font-size: 0.68rem !important;
+    padding: 2px 6px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .top-promo-banner {
+    padding: 7px 10px !important;
+    font-size: 0.70rem !important;
+    line-height: 1.38 !important;
+  }
+  .top-promo-banner strong {
+    font-size: 0.64rem !important;
+    padding: 1px 5px !important;
+  }
+}
+
+/* 2. BRAND NAME & LOGO - 100% VISIBLE & CRISP ACROSS ALL SCREEN SIZES */
+.brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-shrink: 0 !important;
+  min-width: max-content !important;
+  text-decoration: none !important;
+  z-index: 10 !important;
+}
+
+.brand-logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.brand-logo svg {
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+.brand-text {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.brand-name {
+  display: block !important;
+  visibility: visible !important;
+  color: #142c24 !important;
+  font-family: 'Cinzel', 'Playfair Display', serif !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.1 !important;
+}
+
+.brand-sub {
+  color: #937330 !important;
+  font-family: 'Cinzel', serif !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  line-height: 1.1 !important;
+}
+
+/* iPad & Tablet Brand Layout */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .brand-logo svg {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  .brand-name {
+    font-size: 1.25rem !important;
+    letter-spacing: 1.4px !important;
+  }
+  .brand-sub {
+    display: block !important;
+    font-size: 0.56rem !important;
+    letter-spacing: 1.2px !important;
+  }
+}
+
+/* Mobile iPhone Brand Layout */
+@media (max-width: 600px) {
+  .header-inner {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  
+  .brand {
+    gap: 8px !important;
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
+  }
+
+  .brand-logo svg {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+  }
+
+  .brand-name {
+    font-size: 1.05rem !important;
+    letter-spacing: 0.8px !important;
+  }
+
+  .brand-sub {
+    display: block !important;
+    font-size: 0.50rem !important;
+    letter-spacing: 0.6px !important;
+    opacity: 0.9 !important;
+  }
+
+  .header-right {
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+    gap: 5px !important;
+  }
+}
+
+/* Very Small iPhones (360px - 380px) */
+@media (max-width: 380px) {
+  .brand {
+    gap: 6px !important;
+  }
+  .brand-logo svg {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+  }
+  .brand-name {
+    font-size: 0.92rem !important;
+    letter-spacing: 0.4px !important;
+  }
+  .brand-sub {
+    display: none !important; /* Hide tiny subline only on extreme narrow 360px screens to preserve logo & title */
+  }
+}
+
+/* 3. PRODUCT DETAIL MODAL MARGIN & PADDING OPTIMIZATION */
+/* Remove huge vertical voids when scrolling up and down */
+#quickViewModal.modal-overlay {
+  padding: 12px 10px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+
+#quickViewModal .quick-view-card {
+  margin: 0 auto !important;
+  padding: 20px 20px 18px !important;
+  max-width: 800px !important;
+  width: 96% !important;
+  max-height: 92vh !important;
+  max-height: 92dvh !important;
+  border-radius: 14px !important;
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+/* Close button positioning - stays clean inside modal header */
+#quickViewModal .modal-close {
+  top: 10px !important;
+  right: 10px !important;
+  width: 32px !important;
+  height: 32px !important;
+  font-size: 1.25rem !important;
+  background: rgba(245, 245, 245, 0.95) !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12) !important;
+}
+
+/* Internal margins tightened for clean visual hierarchy */
+#quickViewModal .quick-view-grid {
+  gap: 20px !important;
+  margin: 0 !important;
+}
+
+#quickViewModal .quick-view-details {
+  padding: 0 !important;
+}
+
+#quickViewModal .qv-title {
+  margin-top: 0 !important;
+  margin-bottom: 6px !important;
+  font-size: 1.45rem !important;
+  line-height: 1.25 !important;
+}
+
+#quickViewModal .qv-price-row {
+  margin-bottom: 10px !important;
+  padding-bottom: 8px !important;
+}
+
+#quickViewModal .qv-desc {
+  margin-bottom: 12px !important;
+  font-size: 0.88rem !important;
+  line-height: 1.5 !important;
+}
+
+#quickViewModal .qv-specs-box {
+  margin-bottom: 10px !important;
+  padding: 10px 12px !important;
+}
+
+#quickViewModal .qv-spec-row {
+  margin-bottom: 4px !important;
+  font-size: 0.80rem !important;
+}
+
+#quickViewModal .qv-urgency-notice {
+  margin-bottom: 12px !important;
+  padding: 8px 12px !important;
+  font-size: 0.78rem !important;
+}
+
+#quickViewModal .qv-actions {
+  margin-top: 4px !important;
+  margin-bottom: 0 !important;
+}
+
+/* Mobile Screen Adjustments for Quick View Modal */
+@media (max-width: 768px) {
+  #quickViewModal.modal-overlay {
+    padding: 8px 6px !important;
+    align-items: center !important;
+  }
+
+  #quickViewModal .quick-view-card {
+    padding: 14px 14px 16px !important;
+    margin: 0 auto !important;
+    width: 96% !important;
+    max-height: 94vh !important;
+    max-height: 94dvh !important;
+    border-radius: 12px !important;
+  }
+
+  #quickViewModal .quick-view-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  #quickViewModal .qv-main-img {
+    height: 190px !important;
+    border-radius: 8px !important;
+  }
+
+  #quickViewModal .qv-trust-pills {
+    gap: 6px !important;
+    margin-top: 6px !important;
+  }
+
+  #quickViewModal .qv-trust-pills span {
+    font-size: 0.68rem !important;
+    padding: 3px 8px !important;
+  }
+
+  #quickViewModal .qv-title {
+    font-size: 1.2rem !important;
+    margin-bottom: 4px !important;
+  }
+
+  #quickViewModal .qv-reviews {
+    font-size: 0.78rem !important;
+    margin-bottom: 8px !important;
+  }
+
+  #quickViewModal .qv-price-row {
+    margin-bottom: 8px !important;
+    padding-bottom: 6px !important;
+  }
+
+  #quickViewModal .qv-desc {
+    font-size: 0.82rem !important;
+    line-height: 1.45 !important;
+    margin-bottom: 10px !important;
+  }
+
+  #quickViewModal .qv-specs-box {
+    padding: 8px 10px !important;
+    margin-bottom: 8px !important;
+  }
+
+  #quickViewModal .qv-spec-row {
+    margin-bottom: 3px !important;
+    font-size: 0.76rem !important;
+  }
+
+  #quickViewModal .qv-urgency-notice {
+    padding: 6px 10px !important;
+    font-size: 0.74rem !important;
+    margin-bottom: 10px !important;
   }
 }

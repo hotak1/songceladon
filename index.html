@@ -36,124 +36,709 @@
 
   <!-- Google Rich Snippets & Schema.org JSON-LD -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "OnlineStore",
-        "@id": "https://songceladon.com/#store",
-        "name": "SONG CELADON",
-        "url": "https://songceladon.com/",
-        "logo": "https://songceladon.com/favicon.svg",
-        "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p1.jpg",
-        "description": "Specialist online store for authentic Chinese Celadon porcelain, Song Dynasty imperial kiln replicas, teaware, and collectible ceramics.",
-        "currenciesAccepted": "USD, EUR, GBP",
-        "paymentAccepted": "PayPal",
-        "priceRange": "$$$",
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "228",
-          "bestRating": "5"
-        }
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://songceladon.com/#website",
-        "url": "https://songceladon.com/",
-        "name": "SONG CELADON",
-        "publisher": {
-          "@id": "https://songceladon.com/#store"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How is ceramic breakage prevented during international transit?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Every celadon piece is encased in custom-molded high-density shockproof foam within a reinforced double-corrugated export box. We guarantee 100% damage replacement or immediate full refund if damaged in transit."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are there customs duties for United States, UK or European buyers?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "All shipments to the USA, UK, and EU are shipped DDP (Delivered Duty Paid) with full insurance. There are zero surprise import fees or customs hassle."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are Song Celadon glazes food-safe for daily tea and dining?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Our glazes are 100% natural feldspathic mineral glazes fired at high temperatures (1,280°C to 1,310°C). They are completely lead-free, cadmium-free, and safe for all tea ceremony and hot beverage service."
-            }
-          }
-        ]
-      },
-      {
-        "@type": "ItemList",
-        "name": "Featured Imperial Song Celadon Ceramics",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "item": {
-              "@type": "Product",
-              "name": "Southern Song Cong-Shaped Celadon Vase",
-              "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p1.jpg",
-              "description": "Museum reproduction Southern Song Longquan celadon Cong-shaped ritual vase.",
-              "offers": {
-                "@type": "Offer",
-                "price": "210.00",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "url": "https://songceladon.com/?product=1"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "item": {
-              "@type": "Product",
-              "name": "Imperial Ru Kiln Sky-Blue Crackle Washer",
-              "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p2.jpg",
-              "description": "Fine imperial Ru kiln sky-blue glazed brush washer with delicate ice-crackle glaze.",
-              "offers": {
-                "@type": "Offer",
-                "price": "145.00",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "url": "https://songceladon.com/?product=2"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "item": {
-              "@type": "Product",
-              "name": "Northern Song Hand-Carved Lotus Petal Bowl",
-              "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p3.jpg",
-              "description": "Hand-carved relief lotus petal celadon tea bowl, plum-green glaze.",
-              "offers": {
-                "@type": "Offer",
-                "price": "115.00",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "url": "https://songceladon.com/?product=3"
-              }
-            }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "OnlineStore",
+      "@id": "https://songceladon.com/#store",
+      "name": "SONG CELADON",
+      "url": "https://songceladon.com/",
+      "logo": "https://songceladon.com/favicon.svg",
+      "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p1.jpg",
+      "description": "Specialist online gallery for authentic Chinese Celadon porcelain, Imperial Song Dynasty Longquan celadon, Ru kiln sky-blue teaware, and museum-grade ceramics.",
+      "currenciesAccepted": "USD, EUR, GBP",
+      "paymentAccepted": "PayPal",
+      "priceRange": "$$$",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "228",
+        "bestRating": "5"
       }
-    ]
-  }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://songceladon.com/#website",
+      "url": "https://songceladon.com/",
+      "name": "SONG CELADON",
+      "publisher": {
+        "@id": "https://songceladon.com/#store"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is ceramic breakage prevented during international transit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every celadon piece is encased in custom-molded high-density shockproof foam within a reinforced double-corrugated export box. We guarantee 100% damage replacement or immediate full refund if damaged in transit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there customs duties for United States, UK or European buyers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All shipments to the USA, UK, and EU are shipped DDP (Delivered Duty Paid) with full insurance. There are zero surprise import fees or customs hassle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are Song Celadon glazes food-safe for daily tea and dining?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Our glazes are 100% natural feldspathic mineral glazes fired at high temperatures (1,280°C to 1,310°C). They are completely lead-free, cadmium-free, and safe for all tea ceremony and hot beverage service."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "Featured Imperial Song Celadon Ceramics",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Product",
+            "name": "Pair of Cong-Shaped Celadon Vases",
+            "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p1.jpg",
+            "description": "Longquan octagonal Cong-shaped celadon vase with delicate craquelure and jade-like reduction glaze. Authenticity guaranteed with master studio certificate.",
+            "sku": "SC-001",
+            "brand": {
+              "@type": "Brand",
+              "name": "Song Celadon"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.9",
+              "reviewCount": "18",
+              "bestRating": "5"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "210.00",
+              "priceCurrency": "USD",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition",
+              "url": "https://songceladon.com/?product=1",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0.00",
+                  "currency": "USD"
+                },
+                "deliveryTime": {
+                  "@type": "ShippingDeliveryTime",
+                  "handlingTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 1,
+                    "maxValue": 2,
+                    "unitCode": "d"
+                  },
+                  "transitTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 4,
+                    "maxValue": 8,
+                    "unitCode": "d"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Product",
+            "name": "Ru-Kiln Sky-Blue Brush Washer",
+            "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p2.jpg",
+            "description": "Ru kiln sky-blue glazed brush washer with sesame-spur firing marks and cicada-wing ice crackle. Authenticity guaranteed with master studio certificate.",
+            "sku": "SC-002",
+            "brand": {
+              "@type": "Brand",
+              "name": "Song Celadon"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "5.0",
+              "reviewCount": "24",
+              "bestRating": "5"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "160.00",
+              "priceCurrency": "USD",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition",
+              "url": "https://songceladon.com/?product=2",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0.00",
+                  "currency": "USD"
+                },
+                "deliveryTime": {
+                  "@type": "ShippingDeliveryTime",
+                  "handlingTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 1,
+                    "maxValue": 2,
+                    "unitCode": "d"
+                  },
+                  "transitTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 4,
+                    "maxValue": 8,
+                    "unitCode": "d"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Product",
+            "name": "Carved Lotus Petal Celadon Tea Bowl",
+            "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p3.jpg",
+            "description": "Longquan hand-carved lotus petal tea bowl with soft plum-green glaze, ideal for tea ceremony. Authenticity guaranteed with master studio certificate.",
+            "sku": "SC-003",
+            "brand": {
+              "@type": "Brand",
+              "name": "Song Celadon"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.9",
+              "reviewCount": "31",
+              "bestRating": "5"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "260.00",
+              "priceCurrency": "USD",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition",
+              "url": "https://songceladon.com/?product=3",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0.00",
+                  "currency": "USD"
+                },
+                "deliveryTime": {
+                  "@type": "ShippingDeliveryTime",
+                  "handlingTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 1,
+                    "maxValue": 2,
+                    "unitCode": "d"
+                  },
+                  "transitTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 4,
+                    "maxValue": 8,
+                    "unitCode": "d"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Product",
+            "name": "Southern Song Celadon Wine Ewer",
+            "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p4.jpg",
+            "description": "Southern Song ribbed celadon wine ewer and water pitcher with elegant ergonomic loop handle. Authenticity guaranteed with master studio certificate.",
+            "sku": "SC-004",
+            "brand": {
+              "@type": "Brand",
+              "name": "Song Celadon"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.8",
+              "reviewCount": "12",
+              "bestRating": "5"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "195.00",
+              "priceCurrency": "USD",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition",
+              "url": "https://songceladon.com/?product=4",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0.00",
+                  "currency": "USD"
+                },
+                "deliveryTime": {
+                  "@type": "ShippingDeliveryTime",
+                  "handlingTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 1,
+                    "maxValue": 2,
+                    "unitCode": "d"
+                  },
+                  "transitTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 4,
+                    "maxValue": 8,
+                    "unitCode": "d"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Product",
+            "name": "Imperial Guan-Kiln Shallow Basin",
+            "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p5.jpg",
+            "description": "Imperial Guan kiln shallow dish with purple mouth, iron foot, and dark craquelure matrix. Authenticity guaranteed with master studio certificate.",
+            "sku": "SC-005",
+            "brand": {
+              "@type": "Brand",
+              "name": "Song Celadon"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "5.0",
+              "reviewCount": "19",
+              "bestRating": "5"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "170.00",
+              "priceCurrency": "USD",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition",
+              "url": "https://songceladon.com/?product=5",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0.00",
+                  "currency": "USD"
+                },
+                "deliveryTime": {
+                  "@type": "ShippingDeliveryTime",
+                  "handlingTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 1,
+                    "maxValue": 2,
+                    "unitCode": "d"
+                  },
+                  "transitTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 4,
+                    "maxValue": 8,
+                    "unitCode": "d"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Product",
+            "name": "Yaozhou Olive Celadon Incised Saucer",
+            "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p6.jpg",
+            "description": "Yaozhou kiln olive-green celadon dish with intricately carved peony and scrolling floral scrolls. Authenticity guaranteed with master studio certificate.",
+            "sku": "SC-006",
+            "brand": {
+              "@type": "Brand",
+              "name": "Song Celadon"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.8",
+              "reviewCount": "15",
+              "bestRating": "5"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "275.00",
+              "priceCurrency": "USD",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition",
+              "url": "https://songceladon.com/?product=6",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0.00",
+                  "currency": "USD"
+                },
+                "deliveryTime": {
+                  "@type": "ShippingDeliveryTime",
+                  "handlingTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 1,
+                    "maxValue": 2,
+                    "unitCode": "d"
+                  },
+                  "transitTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 4,
+                    "maxValue": 8,
+                    "unitCode": "d"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Product",
+            "name": "Relief Imperial Dragon Celadon Plate",
+            "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p7.jpg",
+            "description": "Longquan celadon wide-rimmed charger featuring relief-molded twin auspicious fish and waves. Authenticity guaranteed with master studio certificate.",
+            "sku": "SC-007",
+            "brand": {
+              "@type": "Brand",
+              "name": "Song Celadon"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.9",
+              "reviewCount": "21",
+              "bestRating": "5"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "310.00",
+              "priceCurrency": "USD",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition",
+              "url": "https://songceladon.com/?product=7",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0.00",
+                  "currency": "USD"
+                },
+                "deliveryTime": {
+                  "@type": "ShippingDeliveryTime",
+                  "handlingTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 1,
+                    "maxValue": 2,
+                    "unitCode": "d"
+                  },
+                  "transitTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 4,
+                    "maxValue": 8,
+                    "unitCode": "d"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Product",
+            "name": "Northern Celadon Deep Conical Tea Bowl",
+            "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p8.jpg",
+            "description": "Song conical tea bowl with subtle carved interior floristics and refined jade finish. Authenticity guaranteed with master studio certificate.",
+            "sku": "SC-008",
+            "brand": {
+              "@type": "Brand",
+              "name": "Song Celadon"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.9",
+              "reviewCount": "27",
+              "bestRating": "5"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "255.00",
+              "priceCurrency": "USD",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition",
+              "url": "https://songceladon.com/?product=8",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0.00",
+                  "currency": "USD"
+                },
+                "deliveryTime": {
+                  "@type": "ShippingDeliveryTime",
+                  "handlingTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 1,
+                    "maxValue": 2,
+                    "unitCode": "d"
+                  },
+                  "transitTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 4,
+                    "maxValue": 8,
+                    "unitCode": "d"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "Product",
+            "name": "Amphora Dragon-Handle Celadon Vase",
+            "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p9.jpg",
+            "description": "Tang and Song style double-dragon amphora vase with applied serpent handles and olive glaze. Authenticity guaranteed with master studio certificate.",
+            "sku": "SC-009",
+            "brand": {
+              "@type": "Brand",
+              "name": "Song Celadon"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "5.0",
+              "reviewCount": "16",
+              "bestRating": "5"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "240.00",
+              "priceCurrency": "USD",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition",
+              "url": "https://songceladon.com/?product=9",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0.00",
+                  "currency": "USD"
+                },
+                "deliveryTime": {
+                  "@type": "ShippingDeliveryTime",
+                  "handlingTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 1,
+                    "maxValue": 2,
+                    "unitCode": "d"
+                  },
+                  "transitTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 4,
+                    "maxValue": 8,
+                    "unitCode": "d"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Product",
+            "name": "Celadon Ewer with Lion-Shaped Finial",
+            "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p10.jpg",
+            "description": "Song lion-finial lidded celadon ewer with relief scrollwork for tea wine presentation. Authenticity guaranteed with master studio certificate.",
+            "sku": "SC-010",
+            "brand": {
+              "@type": "Brand",
+              "name": "Song Celadon"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.8",
+              "reviewCount": "14",
+              "bestRating": "5"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "190.00",
+              "priceCurrency": "USD",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition",
+              "url": "https://songceladon.com/?product=10",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0.00",
+                  "currency": "USD"
+                },
+                "deliveryTime": {
+                  "@type": "ShippingDeliveryTime",
+                  "handlingTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 1,
+                    "maxValue": 2,
+                    "unitCode": "d"
+                  },
+                  "transitTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 4,
+                    "maxValue": 8,
+                    "unitCode": "d"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "Product",
+            "name": "Incised Scroll Floral Celadon Dish",
+            "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p11.jpg",
+            "description": "Song foliate-rimmed celadon serving plate with carved floral medallions and smooth celadon glaze. Authenticity guaranteed with master studio certificate.",
+            "sku": "SC-011",
+            "brand": {
+              "@type": "Brand",
+              "name": "Song Celadon"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.9",
+              "reviewCount": "22",
+              "bestRating": "5"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "265.00",
+              "priceCurrency": "USD",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition",
+              "url": "https://songceladon.com/?product=11",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0.00",
+                  "currency": "USD"
+                },
+                "deliveryTime": {
+                  "@type": "ShippingDeliveryTime",
+                  "handlingTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 1,
+                    "maxValue": 2,
+                    "unitCode": "d"
+                  },
+                  "transitTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 4,
+                    "maxValue": 8,
+                    "unitCode": "d"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "Product",
+            "name": "Spouted Celadon Ritual Teaware Ewer",
+            "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p12.jpg",
+            "description": "Song celadon pouring pitcher and fairness ewer for traditional Gongfu tea ceremony. Authenticity guaranteed with master studio certificate.",
+            "sku": "SC-012",
+            "brand": {
+              "@type": "Brand",
+              "name": "Song Celadon"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "5.0",
+              "reviewCount": "17",
+              "bestRating": "5"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "290.00",
+              "priceCurrency": "USD",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition",
+              "url": "https://songceladon.com/?product=12",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0.00",
+                  "currency": "USD"
+                },
+                "deliveryTime": {
+                  "@type": "ShippingDeliveryTime",
+                  "handlingTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 1,
+                    "maxValue": 2,
+                    "unitCode": "d"
+                  },
+                  "transitTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 4,
+                    "maxValue": 8,
+                    "unitCode": "d"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 
   <!-- Googlebot Favicon & App Icons -->
@@ -665,6 +1250,59 @@
       </div>
     </div>
   </footer>
+
+  <!-- Floating VIP Club Button -->
+  <button class="vip-floating-pill" id="openVipFloatingBtn" title="Join Collectors Club for Extra 10% Off">
+    <span>💎</span> <span>Collectors Club: Extra 10% Off</span>
+  </button>
+
+
+  <!-- VIP Collector Club & Exit-Intent Email Capture Modal -->
+  <div class="vip-modal-backdrop" id="vipClubModal" style="display:none;">
+    <div class="vip-modal-dialog">
+      <button class="vip-modal-close" id="closeVipModalBtn" aria-label="Close VIP Invitation">&times;</button>
+      <div class="vip-modal-header">
+        <span class="vip-badge">HERITAGE COLLECTORS CLUB</span>
+        <h3 class="vip-title">Join the Song Celadon Society</h3>
+        <p class="vip-subtitle">Privileged access to rare kiln firings &amp; curatorial monographs</p>
+      </div>
+      <div class="vip-modal-body">
+        <div class="vip-perks">
+          <div class="vip-perk-item">
+            <span class="vip-perk-icon">🎁</span>
+            <div>
+              <strong>Instant Extra 10% Off</strong>
+              <p>Exclusive voucher code unlocked immediately for your first acquisition.</p>
+            </div>
+          </div>
+          <div class="vip-perk-item">
+            <span class="vip-perk-icon">📜</span>
+            <div>
+              <strong>Complimentary Celadon Collector's Guide (PDF)</strong>
+              <p>High-resolution connoisseur guide on identifying Song Dynasty glaze patinas.</p>
+            </div>
+          </div>
+          <div class="vip-perk-item">
+            <span class="vip-perk-icon">🏺</span>
+            <div>
+              <strong>Priority Access to Wood-Fired Batches</strong>
+              <p>72-hour private preview before limited-edition studio firings open to the public.</p>
+            </div>
+          </div>
+        </div>
+
+        <form id="vipClubForm" class="vip-form" onsubmit="return handleVipSubmit(event)">
+          <div class="vip-input-wrap">
+            <input type="email" id="vipEmailInput" placeholder="Enter your email address..." required autocomplete="email" />
+            <button type="submit" class="vip-submit-btn" id="vipSubmitBtn">Claim 10% Off</button>
+          </div>
+          <div id="vipFormFeedback" style="display:none; font-size:13px; margin-top:10px; text-align:center;"></div>
+        </form>
+        <p class="vip-disclaimer">We respect your privacy. No spam. One-click unsubscribe anytime.</p>
+      </div>
+    </div>
+  </div>
+
 
   <!-- Product Quick-View Modal -->
   <div class="modal-overlay" id="quickViewModal">

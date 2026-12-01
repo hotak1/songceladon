@@ -9,19 +9,37 @@ let currentDiscountRate = 0; // 0 or 0.10 for 10% OFF with SONG10
 let currentDiscountCode = '';
 let activeQuickViewId = null;
 let activeModalLockCount = 0;
-let savedScrollY = 0;
+
+// Universal modal scroll event preventer to keep background 100% visible and immovable
+function preventBackgroundScroll(e) {
+  // Allow scrolling only inside scrollable modal cards (.quick-view-card, .modal-card, .cart-items)
+  const scrollable = e.target.closest('.quick-view-card, .modal-card, .cart-items, .cart-drawer');
+  if (!scrollable) {
+    e.preventDefault();
+    return;
+  }
+  // When reaching top or bottom of scrollable container, prevent chaining scroll to background window
+  const atTop = scrollable.scrollTop <= 0 && e.deltaY < 0;
+  const atBottom = (scrollable.scrollTop + scrollable.clientHeight >= scrollable.scrollHeight - 1) && e.deltaY > 0;
+  if (atTop || atBottom) {
+    e.preventDefault();
+  }
+}
+
+function preventBackgroundTouchMove(e) {
+  const scrollable = e.target.closest('.quick-view-card, .modal-card, .cart-items, .cart-drawer');
+  if (!scrollable) {
+    e.preventDefault();
+  }
+}
 
 function lockBodyScroll() {
   activeModalLockCount++;
   if (activeModalLockCount === 1) {
-    savedScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
     document.documentElement.classList.add('modal-open');
     document.body.classList.add('modal-open');
-    document.body.style.position = 'fixed';
-    document.body.style.top = `-${savedScrollY}px`;
-    document.body.style.left = '0';
-    document.body.style.right = '0';
-    document.body.style.width = '100%';
+    window.addEventListener('wheel', preventBackgroundScroll, { passive: false });
+    window.addEventListener('touchmove', preventBackgroundTouchMove, { passive: false });
   }
 }
 
@@ -30,12 +48,8 @@ function unlockBodyScroll() {
   if (activeModalLockCount === 0) {
     document.documentElement.classList.remove('modal-open');
     document.body.classList.remove('modal-open');
-    document.body.style.position = '';
-    document.body.style.top = '';
-    document.body.style.left = '';
-    document.body.style.right = '';
-    document.body.style.width = '';
-    window.scrollTo(0, savedScrollY);
+    window.removeEventListener('wheel', preventBackgroundScroll);
+    window.removeEventListener('touchmove', preventBackgroundTouchMove);
   }
 }
 

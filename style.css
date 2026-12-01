@@ -176,20 +176,23 @@ body {
 }
 
 .brand-name {
-  font-family: var(--font-serif);
-  font-size: 1.42rem;
-  font-weight: 700;
-  letter-spacing: 1.8px;
+  font-family: 'Cinzel', 'Playfair Display', var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 2.2px;
   color: var(--primary-dark);
-  line-height: 1.15;
+  line-height: 1.1;
+  text-shadow: 0 1px 1px rgba(0,0,0,0.05);
 }
 
 .brand-sub {
-  font-size: 0.62rem;
-  letter-spacing: 1.4px;
-  color: var(--gold-dark);
-  font-weight: 700;
-  margin-top: 2px;
+  font-family: 'Cinzel', 'Trajan Pro', var(--font-serif);
+  font-size: 0.65rem;
+  letter-spacing: 2.2px;
+  color: #937330;
+  font-weight: 800;
+  margin-top: 3px;
+  text-transform: uppercase;
 }
 
 .nav {

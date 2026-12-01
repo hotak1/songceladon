@@ -9,16 +9,33 @@ let currentDiscountRate = 0; // 0 or 0.10 for 10% OFF with SONG10
 let currentDiscountCode = '';
 let activeQuickViewId = null;
 let activeModalLockCount = 0;
+let savedScrollY = 0;
 
 function lockBodyScroll() {
   activeModalLockCount++;
-  document.body.classList.add('modal-open');
+  if (activeModalLockCount === 1) {
+    savedScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    document.documentElement.classList.add('modal-open');
+    document.body.classList.add('modal-open');
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${savedScrollY}px`;
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+  }
 }
 
 function unlockBodyScroll() {
   activeModalLockCount = Math.max(0, activeModalLockCount - 1);
   if (activeModalLockCount === 0) {
+    document.documentElement.classList.remove('modal-open');
     document.body.classList.remove('modal-open');
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    window.scrollTo(0, savedScrollY);
   }
 }
 
@@ -655,11 +672,21 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Quick View events & Backdrop click
   document.getElementById('closeQuickViewBtn')?.addEventListener('click', closeQuickView);
-  document.getElementById('quickViewModal')?.addEventListener('click', (e) => {
-    if (e.target.id === 'quickViewModal') {
-      closeQuickView();
-    }
-  });
+  const qvModal = document.getElementById('quickViewModal');
+  if (qvModal) {
+    qvModal.addEventListener('click', (e) => {
+      if (e.target.id === 'quickViewModal') {
+        closeQuickView();
+      }
+    });
+    // Stop wheel events on overlay backdrop from ever propagating to the page
+    qvModal.addEventListener('wheel', (e) => {
+      const qvCard = qvModal.querySelector('.quick-view-card');
+      if (!qvCard || !qvCard.contains(e.target)) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+  }
 
   // Checkout Modal Backdrop click
   document.getElementById('checkoutModal')?.addEventListener('click', (e) => {

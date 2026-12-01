@@ -214,6 +214,13 @@ function closeCart() {
 
 // Checkout Modal
 function openModal() {
+  // Track Proceed to Checkout Click
+  try {
+    const clicks = parseInt(localStorage.getItem('song_proceed_checkout_clicks') || '0', 10) + 1;
+    localStorage.setItem('song_proceed_checkout_clicks', clicks.toString());
+    console.log('[Analytics] Proceed to Checkout clicked. Local session count:', clicks);
+  } catch(e) {}
+
   closeCart();
   const modal = document.getElementById('checkoutModal');
   const modalTotal = document.getElementById('modalTotal');

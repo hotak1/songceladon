@@ -171,6 +171,12 @@ function setCurrency(curr) {
   }
 
   // Re-render UI prices
+  const heroPrice = document.getElementById('heroPrice');
+  if (heroPrice) {
+    const origStr = formatPrice(420, 330, 390);
+    const currStr = formatPrice(210, 165, 195);
+    heroPrice.innerHTML = `<span class="price-del">${origStr}</span> <span class="price-current">${currStr}</span>`;
+  }
   renderProducts(PRODUCTS);
   updateCartUI();
   if (activeQuickViewId) {

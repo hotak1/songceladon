@@ -1367,13 +1367,15 @@ body {
     max-width: 190px;
   }
 
-  .currency-box label {
+  .currency-box label,
+  .lang-box label {
     display: none;
   }
 
-  .currency-box select {
-    padding: 3px 8px;
-    font-size: 0.75rem;
+  .currency-box select,
+  .lang-box select {
+    padding: 3px 6px;
+    font-size: 0.72rem;
   }
 
   .header-inner {

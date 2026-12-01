@@ -1327,17 +1327,24 @@
             });
           }
 
+          const localNow = new Date().toLocaleTimeString();
           if (updateText) {
-            const timeStr = data.updatedAt ? new Date(data.updatedAt).toLocaleTimeString() : new Date().toLocaleTimeString();
-            updateText.textContent = `最後更新: ${timeStr} (Cloudflare Edge)`;
+            const timeStr = data.updatedAt ? new Date(data.updatedAt).toLocaleTimeString() : localNow;
+            updateText.innerHTML = `<span style="color:#008a20; font-weight:600;">✓ 已刷新 (${localNow})</span> <span style="color:#888;">| 快照: ${timeStr}</span>`;
+          }
+          if (refreshBtn) {
+            refreshBtn.disabled = false;
+            refreshBtn.innerHTML = '✅ 刷新成功';
+            setTimeout(() => {
+              refreshBtn.innerHTML = '🔄 立即刷新訪客數據';
+            }, 1800);
           }
         } catch (err) {
           console.error('Failed to load live traffic:', err);
-          if (updateText) updateText.textContent = '讀取失敗，請點刷新重試';
-        } finally {
+          if (updateText) updateText.innerHTML = '<span style="color:#d63638;">讀取失敗，請重試</span>';
           if (refreshBtn) {
             refreshBtn.disabled = false;
-            refreshBtn.textContent = '🔄 立即刷新訪客數據';
+            refreshBtn.innerHTML = '🔄 立即刷新訪客數據';
           }
         }
       }

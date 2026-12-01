@@ -956,30 +956,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Smart timed trigger: show after 15 seconds if first visit and not dismissed
+  // Popup message: only appear in the first second (1000ms) when visiting the website
   try {
     const isDismissed = sessionStorage.getItem('song_vip_dismissed');
     const hasJoined = localStorage.getItem('song_vip_joined');
     if (!isDismissed && !hasJoined) {
       setTimeout(() => {
         openVipModal();
-      }, 15000);
+      }, 1000); // Trigger popup at 1 second
     }
   } catch(e) {}
-
-  // Smart Exit-Intent trigger: when desktop cursor leaves viewport at top
-  let exitIntentTriggered = false;
-  document.addEventListener('mouseleave', (e) => {
-    if (e.clientY <= 0 && !exitIntentTriggered) {
-      exitIntentTriggered = true;
-      try {
-        const hasJoined = localStorage.getItem('song_vip_joined');
-        const isDismissed = sessionStorage.getItem('song_vip_dismissed');
-        if (!hasJoined && !isDismissed) {
-          openVipModal();
-        }
-      } catch(err) {}
-    }
-  });
 });
 

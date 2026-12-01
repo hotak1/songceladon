@@ -1038,13 +1038,10 @@ body {
   margin-bottom: 14px;
 }
 
-/* Bulletproof Modal Lock to prevent background scrolling */
+/* Modal Lock to prevent background scrolling while keeping background 100% visible */
 html.modal-open,
 body.modal-open {
   overflow: hidden !important;
-  height: 100% !important;
-  max-height: 100% !important;
-  touch-action: none !important;
   overscroll-behavior: none !important;
 }
 

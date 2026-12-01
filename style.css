@@ -2260,3 +2260,220 @@ body {
     gap: 32px;
   }
 }
+
+
+/* ==========================================================================
+   VIP Collectors Club Modal & Floating Trigger
+   ========================================================================== */
+.vip-floating-pill {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: linear-gradient(135deg, #1b3b36 0%, #2a554e 100%);
+  color: #fff;
+  border: 1px solid #c5a880;
+  border-radius: 30px;
+  padding: 10px 18px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(27, 59, 54, 0.35);
+  cursor: pointer;
+  z-index: 890;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.vip-floating-pill:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(27, 59, 54, 0.45);
+  background: linear-gradient(135deg, #244d47 0%, #34685f 100%);
+}
+
+.vip-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 21, 0.75);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+  animation: vipFadeIn 0.3s ease forwards;
+}
+
+@keyframes vipFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.vip-modal-dialog {
+  background: #ffffff;
+  border: 1px solid #d4c5b2;
+  border-radius: 12px;
+  max-width: 520px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  animation: vipSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes vipSlideUp {
+  from { opacity: 0; transform: translateY(30px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.vip-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  font-size: 26px;
+  line-height: 1;
+  color: #8c8f94;
+  cursor: pointer;
+  z-index: 10;
+  transition: color 0.2s ease;
+}
+.vip-modal-close:hover {
+  color: #1d2327;
+}
+
+.vip-modal-header {
+  background: linear-gradient(135deg, #18332f 0%, #28524b 100%);
+  color: #ffffff;
+  padding: 30px 28px 24px;
+  text-align: center;
+  position: relative;
+}
+.vip-badge {
+  display: inline-block;
+  background: rgba(197, 168, 128, 0.2);
+  border: 1px solid #c5a880;
+  color: #f3e5d0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+.vip-title {
+  font-family: 'Cinzel', 'Playfair Display', serif, Georgia;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 6px 0;
+  letter-spacing: 0.5px;
+}
+.vip-subtitle {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.vip-modal-body {
+  padding: 24px 28px 28px;
+}
+
+.vip-perks {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.vip-perk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.vip-perk-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.vip-perk-item strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #1d2327;
+  margin-bottom: 2px;
+}
+.vip-perk-item p {
+  font-size: 0.8rem;
+  color: #646970;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.vip-form {
+  margin-top: 10px;
+}
+.vip-input-wrap {
+  display: flex;
+  gap: 8px;
+}
+.vip-input-wrap input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1.5px solid #dcdcde;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.vip-input-wrap input:focus {
+  border-color: #2a554e;
+  box-shadow: 0 0 0 3px rgba(42, 85, 78, 0.15);
+}
+.vip-submit-btn {
+  background: #1b3b36;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 20px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.vip-submit-btn:hover {
+  background: #2a554e;
+  transform: translateY(-1px);
+}
+.vip-disclaimer {
+  font-size: 0.72rem;
+  color: #8c8f94;
+  text-align: center;
+  margin: 14px 0 0;
+}
+
+@media (max-width: 600px) {
+  .vip-floating-pill {
+    bottom: 16px;
+    right: 16px;
+    padding: 8px 14px;
+    font-size: 0.78rem;
+  }
+  .vip-modal-dialog {
+    margin: 12px;
+  }
+  .vip-input-wrap {
+    flex-direction: column;
+  }
+  .vip-modal-header {
+    padding: 24px 20px 20px;
+  }
+  .vip-modal-body {
+    padding: 20px;
+  }
+}
+

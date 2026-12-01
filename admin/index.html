@@ -287,7 +287,7 @@
     <div class="wp-login-form">
       <h2 style="font-size:16px; margin-bottom:16px; font-weight:600; text-align:center;">登入 Song Celadon CMS</h2>
       <label style="display:block; font-size:12px; margin-bottom:6px;">管理密碼</label>
-      <input type="password" id="wpPasswordInput" class="large-text" placeholder="預設密碼: 8888" style="margin-bottom:16px;" autofocus>
+      <input type="password" id="wpPasswordInput" class="large-text" placeholder="請輸入管理員密碼" style="margin-bottom:16px;" autofocus>
       <button class="button button-primary" id="wpLoginBtn" style="width:100%; justify-content:center; padding:8px;">登入控制台</button>
       <p style="font-size:11px; color:#888; text-align:center; margin-top:12px;">WordPress 風格無代碼內容管理系統</p>
     </div>
@@ -604,7 +604,7 @@
             <table class="form-table">
               <tr>
                 <th><label for="wpCurrentPwd">目前舊密碼</label></th>
-                <td><input type="password" id="wpCurrentPwd" class="regular-text" placeholder="輸入目前密碼 (預設: 8888)"></td>
+                <td><input type="password" id="wpCurrentPwd" class="regular-text" placeholder="輸入目前管理密碼"></td>
               </tr>
               <tr>
                 <th><label for="wpNewPwd">設定新密碼</label></th>
@@ -743,7 +743,7 @@
 
     // Auth & Password Management
     function getAdminPassword() {
-      return localStorage.getItem('song_admin_password') || '8888';
+      return localStorage.getItem('song_admin_password') || 'Today123';
     }
 
     function checkLogin() {
@@ -755,7 +755,7 @@
     function performAdminLogin() {
       const p = document.getElementById('wpPasswordInput').value;
       const validPwd = getAdminPassword();
-      if (p === validPwd || p === '8888' || p === 'song8888') {
+      if (p === validPwd) {
         sessionStorage.setItem('song_wp_auth', 'true');
         document.getElementById('wp-login-screen').style.display = 'none';
       } else {
@@ -778,7 +778,7 @@
       const conf = document.getElementById('wpConfirmPwd').value;
       const validPwd = getAdminPassword();
 
-      if (cur !== validPwd && cur !== '8888' && cur !== 'song8888') {
+      if (cur !== validPwd) {
         alert('❌ 目前舊密碼輸入錯誤，請重新確認！');
         return;
       }

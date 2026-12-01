@@ -5,7 +5,25 @@ let cart = [];
 let currentCurrency = 'EUR'; // 'EUR', 'USD', or 'GBP'
 let currentLang = 'en'; // 'en', 'de' (German), 'fr' (French), 'it' (Italian)
 let currentDiscountRate = 0; // 0 or 0.10 for 10% OFF with SONG10
+let currentDiscountCode = '';
 let activeQuickViewId = null;
+
+function applyPromo(code) {
+  const c = (code || '').trim().toUpperCase();
+  if (c === 'SONG10' || c === 'CELADON10' || c === 'SPRING50' || c === 'EXTRA10' || c === 'SAVE10') {
+    currentDiscountRate = 0.10;
+    currentDiscountCode = c;
+    return { success: true, message: `✅ Promo code ${c} applied: Extra 10% OFF!` };
+  } else if (!c) {
+    currentDiscountRate = 0;
+    currentDiscountCode = '';
+    return { success: false, message: '' };
+  } else {
+    currentDiscountRate = 0;
+    currentDiscountCode = '';
+    return { success: false, message: '❌ Invalid discount code.' };
+  }
+}
 
 // Translations dictionary for English, German, French, and Italian
 const TRANSLATIONS = {
@@ -151,7 +169,7 @@ function renderProducts(list) {
     const card = document.createElement('div');
     card.className = 'product-card';
     card.innerHTML = `
-      <span class="badge-discount">50% OFF</span>
+      ${item.discountPercent === 50 ? '<span class="badge-discount">50% OFF</span>' : ''}
       <div class="product-thumb-wrap" onclick="openQuickView(${item.id})">
         <img src="${item.image}" alt="${item.name}" class="product-thumb" loading="lazy">
         <span class="quick-view-hover-btn">👁️ Quick View & Specs</span>
@@ -199,11 +217,14 @@ function openQuickView(id) {
   document.getElementById('qvDesc').textContent = item.desc;
   
   document.getElementById('qvPrice').textContent = formatPrice(item.priceUSD, item.priceGBP, item.priceEUR);
-  if (item.origPriceUSD) {
+  const qvBadge = document.getElementById('qvBadgeDiscount');
+  if (item.discountPercent === 50 && item.origPriceUSD) {
     document.getElementById('qvOrigPrice').textContent = formatPrice(item.origPriceUSD, item.origPriceGBP, item.origPriceEUR);
     document.getElementById('qvOrigPrice').style.display = 'inline';
+    if (qvBadge) qvBadge.style.display = 'inline-block';
   } else {
     document.getElementById('qvOrigPrice').style.display = 'none';
+    if (qvBadge) qvBadge.style.display = 'none';
   }
 
   document.getElementById('qvDimensions').textContent = item.dimensions || 'Standard Song Kiln Scale';
@@ -336,6 +357,19 @@ function openModal() {
   closeCart();
   const modal = document.getElementById('checkoutModal');
   const modalTotal = document.getElementById('modalTotal');
+  const modalPromoInput = document.getElementById('modalPromoInput');
+  const modalPromoNotice = document.getElementById('modalPromoNotice');
+
+  if (modalPromoInput) modalPromoInput.value = currentDiscountCode || '';
+  if (modalPromoNotice) {
+    if (currentDiscountRate > 0) {
+      modalPromoNotice.textContent = `✅ Extra 10% OFF applied (${currentDiscountCode})!`;
+      modalPromoNotice.style.color = '#1b3f30';
+    } else {
+      modalPromoNotice.textContent = '';
+    }
+  }
+
   if (modal) modal.classList.add('active');
 
   let totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
@@ -372,7 +406,7 @@ function handleVipSubscribe(e) {
   const input = document.getElementById('vipEmail');
   if (!input || !input.value) return;
 
-  currentDiscountRate = 0.10;
+  applyPromo('SONG10');
   document.getElementById('vipSuccessMsg').style.display = 'block';
   input.disabled = true;
 
@@ -381,7 +415,7 @@ function handleVipSubscribe(e) {
   if (promoInput) promoInput.value = 'SONG10';
   const promoNotice = document.getElementById('promoNotice');
   if (promoNotice) {
-    promoNotice.textContent = '✅ VIP Code SONG10 (10% OFF) Applied!';
+    promoNotice.textContent = '✅ VIP Code SONG10 (Extra 10% OFF) Applied!';
     promoNotice.style.color = '#1b3f30';
   }
 
@@ -480,22 +514,38 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('applyPromoBtn')?.addEventListener('click', () => {
     const input = document.getElementById('promoCodeInput');
     const notice = document.getElementById('promoNotice');
-    const val = input ? input.value.trim().toUpperCase() : '';
-
-    if (val === 'SONG10' || val === 'CELADON10' || val === 'SPRING50') {
-      currentDiscountRate = 0.10;
-      if (notice) {
-        notice.textContent = `✅ Coupon ${val} applied: Extra 10% OFF!`;
-        notice.style.color = '#1b3f30';
-      }
-    } else {
-      currentDiscountRate = 0;
-      if (notice) {
-        notice.textContent = '❌ Invalid discount code.';
-        notice.style.color = '#a33';
-      }
+    const res = applyPromo(input ? input.value : '');
+    if (notice) {
+      notice.textContent = res.message;
+      notice.style.color = res.success ? '#1b3f30' : '#a33';
     }
     updateCartUI();
+  });
+
+  // Promo code in checkout modal
+  document.getElementById('modalApplyPromoBtn')?.addEventListener('click', () => {
+    const input = document.getElementById('modalPromoInput');
+    const notice = document.getElementById('modalPromoNotice');
+    const res = applyPromo(input ? input.value : '');
+    if (notice) {
+      notice.textContent = res.message;
+      notice.style.color = res.success ? '#1b3f30' : '#a33';
+    }
+    // Also sync to cart input
+    const cartPromoInput = document.getElementById('promoCodeInput');
+    if (cartPromoInput && res.success) cartPromoInput.value = currentDiscountCode;
+    updateCartUI();
+    // Update modalTotal
+    let totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
+    let totalGBP = cart.reduce((sum, i) => sum + (i.priceGBP || i.priceUSD * 0.78) * i.qty, 0);
+    let totalEUR = cart.reduce((sum, i) => sum + (i.priceEUR || i.priceUSD * 0.92) * i.qty, 0);
+    if (currentDiscountRate > 0) {
+      totalUSD *= (1 - currentDiscountRate);
+      totalGBP *= (1 - currentDiscountRate);
+      totalEUR *= (1 - currentDiscountRate);
+    }
+    const modalTotal = document.getElementById('modalTotal');
+    if (modalTotal) modalTotal.textContent = formatPrice(totalUSD, totalGBP, totalEUR);
   });
 
   // Quick View events

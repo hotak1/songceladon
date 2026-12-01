@@ -469,11 +469,65 @@
             </div>
           </div>
 
+          <!-- Pie Charts Visual Section (4 Key Dimensions) -->
+          <div style="margin-bottom: 20px;">
+            <div class="wrap-heading" style="margin-bottom:12px;">
+              <h2 style="font-size:16px; font-weight:600; color:#1d2327; margin:0;">📊 多維度圓餅圖分佈分析 (Visual Pie Charts Distribution)</h2>
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+              
+              <!-- Pie 1: Traffic Sources -->
+              <div class="postbox" style="margin-bottom:0;">
+                <div class="postbox-header" style="font-weight:600; font-size:12px; text-align:center;">🎯 獲客流量管道</div>
+                <div class="postbox-inside" style="padding:14px; text-align:center;">
+                  <div id="sourcesPieWrap" style="display:flex; justify-content:center; align-items:center; margin-bottom:12px;">
+                    <svg id="sourcesPieSvg" width="130" height="130" viewBox="0 0 42 42" style="transform: rotate(-90deg); border-radius:50%;"></svg>
+                  </div>
+                  <div id="sourcesPieLegend" style="font-size:11px; text-align:left; display:flex; flex-direction:column; gap:5px;"></div>
+                </div>
+              </div>
+
+              <!-- Pie 2: Device Breakdown -->
+              <div class="postbox" style="margin-bottom:0;">
+                <div class="postbox-header" style="font-weight:600; font-size:12px; text-align:center;">📱 造訪裝置佔比</div>
+                <div class="postbox-inside" style="padding:14px; text-align:center;">
+                  <div id="devicesPieWrap" style="display:flex; justify-content:center; align-items:center; margin-bottom:12px;">
+                    <svg id="devicesPieSvg" width="130" height="130" viewBox="0 0 42 42" style="transform: rotate(-90deg); border-radius:50%;"></svg>
+                  </div>
+                  <div id="devicesPieLegend" style="font-size:11px; text-align:left; display:flex; flex-direction:column; gap:5px;"></div>
+                </div>
+              </div>
+
+              <!-- Pie 3: Category Preferences -->
+              <div class="postbox" style="margin-bottom:0;">
+                <div class="postbox-header" style="font-weight:600; font-size:12px; text-align:center;">🏺 藏家青瓷品類偏好</div>
+                <div class="postbox-inside" style="padding:14px; text-align:center;">
+                  <div id="catPieWrap" style="display:flex; justify-content:center; align-items:center; margin-bottom:12px;">
+                    <svg id="catPieSvg" width="130" height="130" viewBox="0 0 42 42" style="transform: rotate(-90deg); border-radius:50%;"></svg>
+                  </div>
+                  <div id="catPieLegend" style="font-size:11px; text-align:left; display:flex; flex-direction:column; gap:5px;"></div>
+                </div>
+              </div>
+
+              <!-- Pie 4: Checkout Currency Selection -->
+              <div class="postbox" style="margin-bottom:0;">
+                <div class="postbox-header" style="font-weight:600; font-size:12px; text-align:center;">💱 國際結帳貨幣比例</div>
+                <div class="postbox-inside" style="padding:14px; text-align:center;">
+                  <div id="currencyPieWrap" style="display:flex; justify-content:center; align-items:center; margin-bottom:12px;">
+                    <svg id="currencyPieSvg" width="130" height="130" viewBox="0 0 42 42" style="transform: rotate(-90deg); border-radius:50%;"></svg>
+                  </div>
+                  <div id="currencyPieLegend" style="font-size:11px; text-align:left; display:flex; flex-direction:column; gap:5px;"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
           <!-- Extended Marketing & Traffic Analytics Section -->
           <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
             <!-- Traffic Sources Card -->
             <div class="postbox" style="margin-bottom:0;">
-              <div class="postbox-header" style="font-weight:600; font-size:13px;">🎯 訪客來源管道 (Traffic Acquisition Channels)</div>
+              <div class="postbox-header" style="font-weight:600; font-size:13px;">🎯 訪客來源管道細節 (Traffic Acquisition Details)</div>
               <div class="postbox-inside">
                 <div id="trafficSourcesList" style="display:flex; flex-direction:column; gap:12px;">
                   <span style="color:#8c8f94; font-size:12px;">載入中...</span>
@@ -483,7 +537,7 @@
 
             <!-- Device Breakdown Card -->
             <div class="postbox" style="margin-bottom:0;">
-              <div class="postbox-header" style="font-weight:600; font-size:13px;">📱 訪客裝置分佈 (Device Breakdown)</div>
+              <div class="postbox-header" style="font-weight:600; font-size:13px;">📱 訪客裝置數據細節 (Device Breakdown Details)</div>
               <div class="postbox-inside">
                 <div id="trafficDevicesList" style="display:flex; flex-direction:column; gap:12px;">
                   <span style="color:#8c8f94; font-size:12px;">載入中...</span>
@@ -1096,6 +1150,56 @@
 
           document.getElementById('statVisits24h').textContent = v24h.toLocaleString();
           document.getElementById('statReqs24h').textContent = c24h.toLocaleString() + ' 請求';
+
+          // Render Helper for SVG Donut/Pie Charts
+          function renderSvgDonut(svgId, legendId, items) {
+            const svg = document.getElementById(svgId);
+            const legend = document.getElementById(legendId);
+            if (!svg || !legend || !items || items.length === 0) return;
+
+            svg.innerHTML = '';
+            legend.innerHTML = '';
+
+            let cumulative = 0;
+            items.forEach(it => {
+              const pct = it.percentage;
+              const color = it.color || '#2271b1';
+              const label = it.label || it.source || it.device || '';
+              const count = it.count !== undefined ? it.count : '';
+
+              // SVG Circle Dash Segment
+              const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+              circle.setAttribute('cx', '21');
+              circle.setAttribute('cy', '21');
+              circle.setAttribute('r', '15.91549430918954'); // Circumference = 100
+              circle.setAttribute('fill', 'transparent');
+              circle.setAttribute('stroke', color);
+              circle.setAttribute('stroke-width', '7');
+              circle.setAttribute('stroke-dasharray', `${pct} ${100 - pct}`);
+              circle.setAttribute('stroke-dashoffset', `${100 - cumulative}`);
+              svg.appendChild(circle);
+
+              cumulative += pct;
+
+              // Legend Item
+              const legItem = document.createElement('div');
+              legItem.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:6px;';
+              legItem.innerHTML = `
+                <div style="display:flex; align-items:center; gap:5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                  <span style="display:inline-block; width:9px; height:9px; border-radius:50%; background:${color}; flex-shrink:0;"></span>
+                  <span style="color:#2c3338;">${label}</span>
+                </div>
+                <strong style="color:#1d2327;">${pct}%</strong>
+              `;
+              legend.appendChild(legItem);
+            });
+          }
+
+          // Render 4 Pie Charts
+          if (data.sources) renderSvgDonut('sourcesPieSvg', 'sourcesPieLegend', data.sources);
+          if (data.devices) renderSvgDonut('devicesPieSvg', 'devicesPieLegend', data.devices);
+          if (data.categories) renderSvgDonut('catPieSvg', 'catPieLegend', data.categories);
+          if (data.currencies) renderSvgDonut('currencyPieSvg', 'currencyPieLegend', data.currencies);
 
           // Country list
           const cWrap = document.getElementById('trafficCountries');

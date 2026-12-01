@@ -2,7 +2,7 @@
 
 let PRODUCTS = [];
 let cart = [];
-let currentCurrency = 'EUR'; // 'EUR', 'USD', or 'GBP'
+let currentCurrency = 'GBP'; // 'EUR', 'USD', or 'GBP'
 let currentLang = 'en'; // 'en', 'de' (German), 'fr' (French), 'it' (Italian)
 let currentDiscountRate = 0; // 0 or 0.10 for 10% OFF with SONG10
 let currentDiscountCode = '';
@@ -136,17 +136,84 @@ function applyLanguage(lang) {
   renderProducts(PRODUCTS);
 }
 
-// Currency Formatter
+
+// Currency Switcher & PayPal Settlement Handling
+function setCurrency(curr) {
+  if (curr !== 'GBP' && curr !== 'USD') curr = 'GBP';
+  currentCurrency = curr;
+
+  try {
+    localStorage.setItem('song_preferred_currency', curr);
+  } catch(e) {}
+
+  // Update button active classes
+  const btnGBP = document.getElementById('btnCurrencyGBP');
+  const btnUSD = document.getElementById('btnCurrencyUSD');
+  if (btnGBP && btnUSD) {
+    if (curr === 'GBP') {
+      btnGBP.classList.add('active');
+      btnUSD.classList.remove('active');
+    } else {
+      btnUSD.classList.add('active');
+      btnGBP.classList.remove('active');
+    }
+  }
+
+  // Sync checkout modal radio buttons
+  const rGBP = document.getElementById('settleGBP');
+  const rUSD = document.getElementById('settleUSD');
+  if (curr === 'GBP' && rGBP) {
+    rGBP.checked = true;
+    updateRadioStyles('GBP');
+  } else if (curr === 'USD' && rUSD) {
+    rUSD.checked = true;
+    updateRadioStyles('USD');
+  }
+
+  // Re-render UI prices
+  renderProducts(PRODUCTS);
+  updateCartUI();
+  if (activeQuickViewId) {
+    openQuickView(activeQuickViewId);
+  }
+}
+
+function updateCheckoutCurrency(curr) {
+  setCurrency(curr);
+  updateRadioStyles(curr);
+}
+
+function updateRadioStyles(curr) {
+  const rGBP = document.getElementById('settleGBP');
+  const rUSD = document.getElementById('settleUSD');
+  if (rGBP && rGBP.parentElement) {
+    if (curr === 'GBP') {
+      rGBP.parentElement.style.borderColor = '#2a554e';
+      rGBP.parentElement.style.color = '#1b3f30';
+    } else {
+      rGBP.parentElement.style.borderColor = '#dcdcde';
+      rGBP.parentElement.style.color = '#555';
+    }
+  }
+  if (rUSD && rUSD.parentElement) {
+    if (curr === 'USD') {
+      rUSD.parentElement.style.borderColor = '#2a554e';
+      rUSD.parentElement.style.color = '#1b3f30';
+    } else {
+      rUSD.parentElement.style.borderColor = '#dcdcde';
+      rUSD.parentElement.style.color = '#555';
+    }
+  }
+}
+
+// Currency Formatter (Defaults to GBP, toggleable to USD)
 function formatPrice(usd, gbp, eur) {
-  if (currentCurrency === 'GBP') {
-    const val = gbp !== undefined ? Number(gbp) : (Number(usd) * 0.78);
-    return '£' + val.toFixed(2);
+  if (currentCurrency === 'USD') {
+    return '$' + Number(usd).toFixed(2);
   }
-  if (currentCurrency === 'EUR') {
-    const val = eur !== undefined ? Number(eur) : (Number(usd) * 0.92);
-    return '€' + val.toFixed(2);
-  }
-  return '$' + Number(usd).toFixed(2);
+  // Default to GBP
+  const val = gbp !== undefined ? Number(gbp) : (Number(usd) * 0.78);
+  return '£' + val.toFixed(2);
 }
 
 function getNumericPrice(usd, gbp, eur) {
@@ -576,25 +643,27 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
       }
 
+      // Check user chosen settlement currency from radio or currentCurrency
+      const chosenCurrencyRadio = document.querySelector('input[name="settleCurrency"]:checked');
+      const settleCurrency = chosenCurrencyRadio ? chosenCurrencyRadio.value : (currentCurrency === 'USD' ? 'USD' : 'GBP');
+
       let totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
       let totalGBP = cart.reduce((sum, i) => sum + (i.priceGBP || i.priceUSD * 0.78) * i.qty, 0);
-      let totalEUR = cart.reduce((sum, i) => sum + (i.priceEUR || i.priceUSD * 0.92) * i.qty, 0);
 
       if (currentDiscountRate > 0) {
         totalUSD *= (1 - currentDiscountRate);
         totalGBP *= (1 - currentDiscountRate);
-        totalEUR *= (1 - currentDiscountRate);
       }
 
-      let amount = totalUSD.toFixed(2);
-      let currency = 'USD';
+      let amount = totalGBP.toFixed(2);
+      let currency = 'GBP';
 
-      if (currentCurrency === 'GBP') {
+      if (settleCurrency === 'USD') {
+        amount = totalUSD.toFixed(2);
+        currency = 'USD';
+      } else {
         amount = totalGBP.toFixed(2);
         currency = 'GBP';
-      } else if (currentCurrency === 'EUR') {
-        amount = totalEUR.toFixed(2);
-        currency = 'EUR';
       }
 
       const itemName = 'SONG CELADON Order: ' + cart.map(i => i.name + ' x' + i.qty).join(', ');
@@ -738,6 +807,17 @@ function handleVipSubmit(e) {
 
 // Setup Event Listeners for VIP Modal
 document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const savedCurr = localStorage.getItem('song_preferred_currency');
+    if (savedCurr === 'USD' || savedCurr === 'GBP') {
+      currentCurrency = savedCurr;
+    } else {
+      currentCurrency = 'GBP'; // Default currency
+    }
+  } catch(e) {
+    currentCurrency = 'GBP';
+  }
+  setCurrency(currentCurrency);
   const closeBtn = document.getElementById('closeVipModalBtn');
   if (closeBtn) closeBtn.addEventListener('click', closeVipModal);
 

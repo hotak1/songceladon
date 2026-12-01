@@ -907,7 +907,7 @@ body {
   background: rgba(22, 42, 33, 0.4);
   backdrop-filter: blur(2px);
   display: none;
-  z-index: 200;
+  z-index: 1000;
 }
 
 .cart-overlay.active {
@@ -924,7 +924,7 @@ body {
   height: 100dvh;
   background: #ffffff;
   box-shadow: -5px 0 25px rgba(0, 0, 0, 0.12);
-  z-index: 201;
+  z-index: 1001;
   display: flex;
   flex-direction: column;
   transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2282,7 +2282,7 @@ body {
 .vip-floating-pill {
   position: fixed;
   bottom: 24px;
-  right: 24px;
+  left: 24px; /* Placed on the bottom-left so it NEVER covers the cart or checkout button on the right */
   background: linear-gradient(135deg, #1b3b36 0%, #2a554e 100%);
   color: #fff;
   border: 1px solid #c5a880;
@@ -2295,7 +2295,7 @@ body {
   gap: 8px;
   box-shadow: 0 8px 24px rgba(27, 59, 54, 0.35);
   cursor: pointer;
-  z-index: 890;
+  z-index: 90; /* Kept below cart drawer & checkout modal layers */
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .vip-floating-pill:hover {

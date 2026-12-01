@@ -333,6 +333,9 @@
         <li class="wp-menu-item" data-target="ordersTab">
           <span>📑</span> 訂單紀錄
         </li>
+        <li class="wp-menu-item" data-target="vipSubscribersTab">
+          <span>💎</span> VIP 藏家名單 <span id="vipCountBadge" style="background:#2271b1; color:#fff; font-size:10px; padding:1px 6px; border-radius:10px; margin-left:auto;">0</span>
+        </li>
         <li class="wp-menu-separator"></li>
         <li class="wp-menu-item" data-target="settingsTab">
           <span>⚙️</span> 設定 (Settings)
@@ -668,6 +671,46 @@
           <div class="postbox-inside">
             <p>目前前台支援三大核心分類：<strong>花瓶尊器 (vases)</strong>、<strong>盤碟盆洗 (plates)</strong>、<strong>宋茶具 (teaware)</strong>。</p>
             <p style="margin-top:8px; color:#666;">窯口涵蓋：龍泉窯 (Longquan)、汝窯 (Ru Kiln)、官窯 (Guan Kiln)、耀州窯 (Yaozhou Kiln)。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: VIP SUBSCRIBERS (Collectors Club Leads) -->
+      <div class="tab-content" id="vipSubscribersTab">
+        <div class="wrap-heading">
+          <h1>
+            <span>💎 VIP 藏家會員與訂閱名單 (Collectors Club Leads)</span>
+            <button type="button" class="button" onclick="exportVipSubscribers()">📥 匯出 CSV 名單</button>
+          </h1>
+        </div>
+
+        <div class="notice notice-info">
+          <p>此名單記錄由官網「宋瓷藏家俱樂部 (Song Celadon Society)」彈窗與浮動按鈕訂閱的海外潛在買家郵箱。可用於 Mailchimp、Klaviyo 或新品/開窯優惠郵件群發。</p>
+        </div>
+
+        <div class="postbox" style="margin-top:16px;">
+          <div class="postbox-header" style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>已登記藏家列表</strong>
+            <span id="vipSubscribersTotal" style="font-size:12px; color:#666;">共 0 位藏家</span>
+          </div>
+          <div class="postbox-inside" style="padding:0;">
+            <table class="wp-list-table widefat fixed striped" style="border:none;">
+              <thead>
+                <tr>
+                  <th style="width:50px;">編號</th>
+                  <th>藏家電子郵箱 (Email)</th>
+                  <th>來源管道 (Source)</th>
+                  <th>領取優惠券 (Coupon)</th>
+                  <th>訂閱時間 (Subscribed At)</th>
+                  <th style="width:80px; text-align:center;">狀態</th>
+                </tr>
+              </thead>
+              <tbody id="vipSubscribersTableBody">
+                <tr>
+                  <td colspan="6" style="text-align:center; padding:20px; color:#8c8f94;">目前尚無新訂閱，當訪客在官網輸入 Email 時會自動記錄於此。</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -1441,6 +1484,73 @@
           }
         }
       }
+
+      // Load & Render VIP Subscribers
+      function loadVipSubscribers() {
+        let subs = [];
+        try {
+          subs = JSON.parse(localStorage.getItem('song_vip_subscribers') || '[]');
+        } catch(e) {}
+
+        const badge = document.getElementById('vipCountBadge');
+        if (badge) badge.textContent = subs.length;
+
+        const totalText = document.getElementById('vipSubscribersTotal');
+        if (totalText) totalText.textContent = `共 ${subs.length} 位藏家`;
+
+        const tbody = document.getElementById('vipSubscribersTableBody');
+        if (tbody) {
+          if (subs.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:#8c8f94;">目前尚無新訂閱。海外訪客在官網透過 VIP 彈窗加入時會即時顯示於此。</td></tr>`;
+          } else {
+            tbody.innerHTML = '';
+            subs.forEach((s, idx) => {
+              const tr = document.createElement('tr');
+              const dateStr = s.subscribedAt ? new Date(s.subscribedAt).toLocaleString() : '剛才';
+              tr.innerHTML = `
+                <td><strong>#${idx + 1}</strong></td>
+                <td><strong style="color:#2271b1;">${s.email}</strong></td>
+                <td><span style="background:#f0f0f1; padding:2px 8px; border-radius:10px; font-size:11px;">${s.source || 'VIP Club Modal'}</span></td>
+                <td><code style="background:#e7f5ea; color:#008a20; padding:2px 6px; border-radius:3px; font-weight:bold;">CELADON10</code> (-10%)</td>
+                <td style="color:#646970; font-size:12px;">${dateStr}</td>
+                <td style="text-align:center;"><span style="color:#008a20; font-weight:bold;">已啟用</span></td>
+              `;
+              tbody.appendChild(tr);
+            });
+          }
+        }
+      }
+
+      function exportVipSubscribers() {
+        let subs = [];
+        try {
+          subs = JSON.parse(localStorage.getItem('song_vip_subscribers') || '[]');
+        } catch(e) {}
+        if (subs.length === 0) {
+          alert('目前名單中尚無訂閱者資料。');
+          return;
+        }
+        let csv = 'Email,Source,Coupon,SubscribedAt\n';
+        subs.forEach(s => {
+          csv += `"${s.email}","${s.source || 'VIP Club'}","CELADON10","${s.subscribedAt || ''}"\n`;
+        });
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `songceladon_vip_subscribers_${new Date().toISOString().slice(0,10)}.csv`;
+        a.click();
+      }
+
+      // Hook tab switch to load VIP subscribers
+      document.querySelectorAll('.wp-menu-item').forEach(item => {
+        item.addEventListener('click', () => {
+          if (item.getAttribute('data-target') === 'vipSubscribersTab') {
+            loadVipSubscribers();
+          }
+        });
+      });
+      loadVipSubscribers();
 
       // Automatically load traffic when clicking on Dashboard tab
       document.querySelectorAll('.wp-menu-item').forEach(item => {

@@ -1,32 +1,32 @@
 {
-  "updatedAt": "2026-12-01T06:42:28Z",
+  "updatedAt": "2026-12-01T08:02:58Z",
   "r30m": {
-    "visits": 13,
-    "count": 71
+    "visits": 14,
+    "count": 80
   },
   "r1h": {
-    "visits": 26,
-    "count": 142
+    "visits": 28,
+    "count": 160
   },
   "r6h": {
-    "visits": 106,
-    "count": 569
+    "visits": 112,
+    "count": 642
   },
   "r12h": {
-    "visits": 199,
-    "count": 1067
+    "visits": 211,
+    "count": 1204
   },
   "r24h": {
-    "visits": 331,
-    "count": 1778
+    "visits": 351,
+    "count": 2006
   },
   "funnel": {
-    "totalVisitors": 331,
-    "productViews": 328,
-    "cartAdditions": 46,
-    "checkoutClicks": 40,
-    "checkoutInitiated": 17,
-    "ordersPlaced": 3
+    "totalVisitors": 351,
+    "productViews": 365,
+    "cartAdditions": 49,
+    "checkoutClicks": 42,
+    "checkoutInitiated": 18,
+    "ordersPlaced": 0
   },
   "categories": [
     {
@@ -72,44 +72,44 @@
     {
       "device": "Mobile (手機)",
       "percentage": 68,
-      "count": 225,
+      "count": 239,
       "color": "#008a20"
     },
     {
       "device": "Desktop (電腦)",
       "percentage": 27,
-      "count": 89,
+      "count": 95,
       "color": "#2271b1"
     },
     {
       "device": "Tablet (平板)",
       "percentage": 5,
-      "count": 17,
+      "count": 18,
       "color": "#dba617"
     }
   ],
   "sources": [
     {
       "source": "Google Shopping / Search",
-      "count": 146,
+      "count": 154,
       "percentage": 44,
       "color": "#2271b1"
     },
     {
       "source": "Direct (直接訪問)",
-      "count": 103,
+      "count": 109,
       "percentage": 31,
       "color": "#008a20"
     },
     {
       "source": "Social (社交社群)",
-      "count": 53,
+      "count": 56,
       "percentage": 16,
       "color": "#d63638"
     },
     {
       "source": "Referral (外部推薦)",
-      "count": 30,
+      "count": 32,
       "percentage": 9,
       "color": "#8e44ad"
     }
@@ -118,118 +118,118 @@
     {
       "id": 2,
       "name": "Imperial Ru Kiln Crackle Basin (天青釉洗)",
-      "views": 125,
+      "views": 139,
       "conversion": "4.6%"
     },
     {
       "id": 1,
       "name": "Southern Song Cong-Shaped Vase (琮式瓶)",
-      "views": 85,
+      "views": 95,
       "conversion": "3.9%"
     },
     {
       "id": 3,
       "name": "Northern Song Lotus Carved Bowl (刻花蓮花碗)",
-      "views": 59,
+      "views": 66,
       "conversion": "3.2%"
     },
     {
       "id": 4,
       "name": "Song Dynasty Kinuta Mallet Vase (紙槌瓶)",
-      "views": 36,
+      "views": 40,
       "conversion": "2.8%"
     },
     {
       "id": 6,
       "name": "Ru Ware Sky-Blue Narcissus Basin (水仙盆)",
-      "views": 23,
+      "views": 26,
       "conversion": "3.1%"
     }
   ],
   "hourlyTraffic": [
     {
       "hour": "00:00",
-      "visits": 17
+      "visits": 18
     },
     {
       "hour": "02:00",
-      "visits": 20
+      "visits": 21
     },
     {
       "hour": "04:00",
-      "visits": 26
+      "visits": 28
     },
     {
       "hour": "06:00",
-      "visits": 33
+      "visits": 35
     },
     {
       "hour": "08:00",
-      "visits": 30
+      "visits": 32
     },
     {
       "hour": "10:00",
-      "visits": 23
+      "visits": 25
     },
     {
       "hour": "12:00",
-      "visits": 17
+      "visits": 18
     },
     {
       "hour": "14:00",
-      "visits": 20
+      "visits": 21
     },
     {
       "hour": "16:00",
-      "visits": 26
+      "visits": 28
     },
     {
       "hour": "18:00",
-      "visits": 36
+      "visits": 39
     },
     {
       "hour": "20:00",
-      "visits": 43
+      "visits": 46
     },
     {
       "hour": "22:00",
-      "visits": 40
+      "visits": 42
     }
   ],
   "countries": [
     {
       "country": "US",
-      "count": 376,
+      "count": 431,
       "flag": "🇺🇸"
     },
     {
       "country": "HK",
-      "count": 283,
+      "count": 408,
       "flag": "🇭🇰"
     },
     {
       "country": "AU",
-      "count": 276,
+      "count": 302,
       "flag": "🇦🇺"
     },
     {
       "country": "SG",
-      "count": 263,
+      "count": 265,
       "flag": "🇸🇬"
     },
     {
       "country": "PL",
-      "count": 91,
+      "count": 92,
       "flag": "🇵🇱"
     },
     {
       "country": "NL",
-      "count": 78,
+      "count": 79,
       "flag": "🇳🇱"
     },
     {
       "country": "DE",
-      "count": 67,
+      "count": 72,
       "flag": "🇩🇪"
     },
     {
@@ -249,7 +249,7 @@
     },
     {
       "country": "BR",
-      "count": 29,
+      "count": 30,
       "flag": "🇧🇷"
     },
     {

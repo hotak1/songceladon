@@ -451,19 +451,37 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       const itemName = 'SONG CELADON Order: ' + cart.map(i => i.name + ' x' + i.qty).join(', ');
 
-      const paypalUrl = 'https://www.paypal.com/cgi-bin/webscr?' + 
-        'cmd=_xclick' + 
-        '&business=hotak.patty@gmail.com' + 
-        '&item_name=' + encodeURIComponent(itemName) + 
-        '&amount=' + amount + 
-        '&currency_code=' + currency + 
-        '&no_shipping=0' + 
-        '&no_note=1' + 
-        '&charset=utf-8' + 
-        '&return=' + encodeURIComponent('https://songceladon.com/') + 
-        '&cancel_return=' + encodeURIComponent('https://songceladon.com/');
+      // Create and submit standard PayPal Payments Standard POST form (safest & most reliable across all devices)
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = 'https://www.paypal.com/cgi-bin/webscr';
+      form.target = '_top';
 
-      window.location.href = paypalUrl;
+      const fields = {
+        cmd: '_xclick',
+        business: 'hotak.patty@gmail.com',
+        item_name: itemName,
+        amount: amount,
+        currency_code: currency,
+        no_shipping: '0',
+        no_note: '1',
+        charset: 'utf-8',
+        return: 'https://songceladon.com/',
+        cancel_return: 'https://songceladon.com/'
+      };
+
+      for (const key in fields) {
+        if (fields.hasOwnProperty(key)) {
+          const hiddenField = document.createElement('input');
+          hiddenField.type = 'hidden';
+          hiddenField.name = key;
+          hiddenField.value = fields[key];
+          form.appendChild(hiddenField);
+        }
+      }
+
+      document.body.appendChild(form);
+      form.submit();
     });
   }
 

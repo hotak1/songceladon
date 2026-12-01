@@ -1,30 +1,31 @@
 {
-  "updatedAt": "2026-12-01T06:35:38Z",
+  "updatedAt": "2026-12-01T06:42:28Z",
   "r30m": {
     "visits": 13,
-    "count": 70
+    "count": 71
   },
   "r1h": {
     "visits": 26,
-    "count": 139
+    "count": 142
   },
   "r6h": {
-    "visits": 105,
-    "count": 558
+    "visits": 106,
+    "count": 569
   },
   "r12h": {
-    "visits": 196,
-    "count": 1046
+    "visits": 199,
+    "count": 1067
   },
   "r24h": {
-    "visits": 327,
-    "count": 1743
+    "visits": 331,
+    "count": 1778
   },
   "funnel": {
-    "totalVisitors": 327,
-    "productViews": 319,
+    "totalVisitors": 331,
+    "productViews": 328,
     "cartAdditions": 46,
-    "checkoutInitiated": 16,
+    "checkoutClicks": 40,
+    "checkoutInitiated": 17,
     "ordersPlaced": 3
   },
   "categories": [
@@ -71,44 +72,44 @@
     {
       "device": "Mobile (手機)",
       "percentage": 68,
-      "count": 222,
+      "count": 225,
       "color": "#008a20"
     },
     {
       "device": "Desktop (電腦)",
       "percentage": 27,
-      "count": 88,
+      "count": 89,
       "color": "#2271b1"
     },
     {
       "device": "Tablet (平板)",
       "percentage": 5,
-      "count": 16,
+      "count": 17,
       "color": "#dba617"
     }
   ],
   "sources": [
     {
       "source": "Google Shopping / Search",
-      "count": 144,
+      "count": 146,
       "percentage": 44,
       "color": "#2271b1"
     },
     {
       "source": "Direct (直接訪問)",
-      "count": 101,
+      "count": 103,
       "percentage": 31,
       "color": "#008a20"
     },
     {
       "source": "Social (社交社群)",
-      "count": 52,
+      "count": 53,
       "percentage": 16,
       "color": "#d63638"
     },
     {
       "source": "Referral (外部推薦)",
-      "count": 29,
+      "count": 30,
       "percentage": 9,
       "color": "#8e44ad"
     }
@@ -117,38 +118,38 @@
     {
       "id": 2,
       "name": "Imperial Ru Kiln Crackle Basin (天青釉洗)",
-      "views": 121,
+      "views": 125,
       "conversion": "4.6%"
     },
     {
       "id": 1,
       "name": "Southern Song Cong-Shaped Vase (琮式瓶)",
-      "views": 83,
+      "views": 85,
       "conversion": "3.9%"
     },
     {
       "id": 3,
       "name": "Northern Song Lotus Carved Bowl (刻花蓮花碗)",
-      "views": 57,
+      "views": 59,
       "conversion": "3.2%"
     },
     {
       "id": 4,
       "name": "Song Dynasty Kinuta Mallet Vase (紙槌瓶)",
-      "views": 35,
+      "views": 36,
       "conversion": "2.8%"
     },
     {
       "id": 6,
       "name": "Ru Ware Sky-Blue Narcissus Basin (水仙盆)",
-      "views": 22,
+      "views": 23,
       "conversion": "3.1%"
     }
   ],
   "hourlyTraffic": [
     {
       "hour": "00:00",
-      "visits": 16
+      "visits": 17
     },
     {
       "hour": "02:00",
@@ -164,7 +165,7 @@
     },
     {
       "hour": "08:00",
-      "visits": 29
+      "visits": 30
     },
     {
       "hour": "10:00",
@@ -172,7 +173,7 @@
     },
     {
       "hour": "12:00",
-      "visits": 16
+      "visits": 17
     },
     {
       "hour": "14:00",
@@ -192,7 +193,7 @@
     },
     {
       "hour": "22:00",
-      "visits": 39
+      "visits": 40
     }
   ],
   "countries": [
@@ -200,6 +201,11 @@
       "country": "US",
       "count": 376,
       "flag": "🇺🇸"
+    },
+    {
+      "country": "HK",
+      "count": 283,
+      "flag": "🇭🇰"
     },
     {
       "country": "AU",
@@ -210,11 +216,6 @@
       "country": "SG",
       "count": 263,
       "flag": "🇸🇬"
-    },
-    {
-      "country": "HK",
-      "count": 255,
-      "flag": "🇭🇰"
     },
     {
       "country": "PL",

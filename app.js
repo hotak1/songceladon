@@ -10,15 +10,33 @@ let currentDiscountCode = '';
 let activeQuickViewId = null;
 let activeModalLockCount = 0;
 
-// Universal modal scroll event preventer to keep background 100% visible and immovable
+// Modal wheel scroll handler: card content scrolls smoothly; page background never moves
+function handleModalWheel(e) {
+  const card = e.currentTarget.querySelector('.quick-view-card, .modal-card, .vip-modal-dialog');
+  if (!card) {
+    e.preventDefault();
+    return;
+  }
+  
+  if (card.contains(e.target)) {
+    const delta = e.deltaY;
+    const up = delta < 0;
+    const maxScroll = card.scrollHeight - card.clientHeight;
+
+    if ((up && card.scrollTop <= 0) || (!up && card.scrollTop >= maxScroll - 1)) {
+      e.preventDefault(); // Stop boundary bounce from chaining to background
+    }
+  } else {
+    e.preventDefault(); // Clicked/hovered on backdrop
+  }
+}
+
 function preventBackgroundScroll(e) {
-  // Allow scrolling only inside scrollable modal cards (.quick-view-card, .modal-card, .cart-items)
-  const scrollable = e.target.closest('.quick-view-card, .modal-card, .cart-items, .cart-drawer');
+  const scrollable = e.target.closest('.quick-view-card, .modal-card, .cart-items, .cart-drawer, .vip-modal-dialog');
   if (!scrollable) {
     e.preventDefault();
     return;
   }
-  // When reaching top or bottom of scrollable container, prevent chaining scroll to background window
   const atTop = scrollable.scrollTop <= 0 && e.deltaY < 0;
   const atBottom = (scrollable.scrollTop + scrollable.clientHeight >= scrollable.scrollHeight - 1) && e.deltaY > 0;
   if (atTop || atBottom) {
@@ -27,7 +45,7 @@ function preventBackgroundScroll(e) {
 }
 
 function preventBackgroundTouchMove(e) {
-  const scrollable = e.target.closest('.quick-view-card, .modal-card, .cart-items, .cart-drawer');
+  const scrollable = e.target.closest('.quick-view-card, .modal-card, .cart-items, .cart-drawer, .vip-modal-dialog');
   if (!scrollable) {
     e.preventDefault();
   }
@@ -37,6 +55,7 @@ function lockBodyScroll() {
   activeModalLockCount++;
   if (activeModalLockCount === 1) {
     savedScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.position = 'fixed';
     document.body.style.top = `-${savedScrollY}px`;
     document.body.style.left = '0';
@@ -53,6 +72,7 @@ function lockBodyScroll() {
 function unlockBodyScroll() {
   activeModalLockCount = Math.max(0, activeModalLockCount - 1);
   if (activeModalLockCount === 0) {
+    document.documentElement.style.overflow = '';
     document.body.style.position = '';
     document.body.style.top = '';
     document.body.style.left = '';
@@ -707,13 +727,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         closeQuickView();
       }
     });
-    // Stop wheel events on overlay backdrop from ever propagating to the page
-    qvModal.addEventListener('wheel', (e) => {
-      const qvCard = qvModal.querySelector('.quick-view-card');
-      if (!qvCard || !qvCard.contains(e.target)) {
-        e.preventDefault();
-      }
-    }, { passive: false });
+    // Seamless modal content scroll with zero background bleed-through
+    qvModal.addEventListener('wheel', handleModalWheel, { passive: false });
   }
 
   // Checkout Modal Backdrop click

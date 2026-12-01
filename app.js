@@ -1,284 +1,32 @@
-// SONG CELADON - Modern Chinese Celadon eCommerce Store Engine
+// SONG CELADON - High-Converting Celadon eCommerce Engine
 
-const PRODUCTS = [
-  {
-    "id": 1,
-    "name": "Pair of Cong-Shaped Celadon Vases",
-    "category": "vases",
-    "catLabel": "Longquan Kiln",
-    "tag": "Song Dynasty Tribute",
-    "priceUSD": 210,
-    "priceGBP": 165,
-    "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p1.jpg",
-    "desc": "Southern Song style quadrilateral ritual form glazed in rich plum-green with wood-ash reduction.",
-    "taobao": {
-      "keyword": "宋代 龍泉青瓷 琮式瓶 仿古擺件 開片",
-      "cost_rmb": "¥180 - ¥320",
-      "desc": "龍泉窯八方琮式瓶、開片汝青釉高檔仿古花器",
-      "search_url": "https://s.taobao.com/search?q=%E5%AE%8B%E4%BB%A3%20%E9%BE%8D%E6%B3%89%E9%9D%92%E7%93%B7%20%E7%90%AE%E5%BC%8F%E7%93%B6%20%E4%BB%BF%E5%8F%A4%E6%93%BA%E4%BB%B6%20%E9%96%8B%E7%89%87"
-    },
-    "origPriceUSD": 420,
-    "origPriceGBP": 330,
-    "priceEUR": 195,
-    "origPriceEUR": 390,
-    "discountPercent": 50
-  },
-  {
-    "id": 2,
-    "name": "Ru-Kiln Sky-Blue Brush Washer",
-    "category": "plates",
-    "catLabel": "Ru Kiln Tribute",
-    "tag": "Imperial Five Kilns",
-    "priceUSD": 140,
-    "priceGBP": 110,
-    "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p2.jpg",
-    "desc": "Legendary 'rain after rain, the sky clears' sky-blue glaze with natural cicada-wing ice crackle.",
-    "taobao": {
-      "keyword": "宋代 汝窯 天青釉 洗 筆洗 支釘燒 開片 瓷器",
-      "cost_rmb": "¥120 - ¥240",
-      "desc": "汝窯天青釉筆洗、底部芝麻支釘燒開片筆舔",
-      "search_url": "https://s.taobao.com/search?q=%E5%AE%8B%E4%BB%A3%20%E6%B1%9D%E7%AA%AF%20%E5%A4%A9%E9%9D%92%E9%87%89%20%E6%B4%97%20%E7%AD%86%E6%B4%97%20%E6%94%AF%E9%87%98%E7%87%92%20%E9%96%8B%E7%89%87%20%E7%93%B7%E5%99%A8"
-    },
-    "origPriceUSD": 280,
-    "origPriceGBP": 220,
-    "priceEUR": 130,
-    "origPriceEUR": 260,
-    "discountPercent": 50
-  },
-  {
-    "id": 3,
-    "name": "Carved Lotus Petal Celadon Tea Bowl",
-    "category": "teaware",
-    "catLabel": "Longquan Kiln",
-    "tag": "Song Teaware",
-    "priceUSD": 82,
-    "priceGBP": 65,
-    "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p3.jpg",
-    "desc": "Delicate relief-carved lotus exterior; silky jade surface ideal for loose-leaf Gongfu tea.",
-    "taobao": {
-      "keyword": "龍泉青瓷 刻花 蓮瓣碗 斗笠盞 茶盞 功夫茶具",
-      "cost_rmb": "¥65 - ¥140",
-      "desc": "龍泉窯刻花蓮瓣碗、梅子青/粉青斗笠茶盞",
-      "search_url": "https://s.taobao.com/search?q=%E9%BE%8D%E6%B3%89%E9%9D%92%E7%93%B7%20%E5%88%BB%E8%8A%B1%20%E8%93%AE%E7%93%A3%E7%A2%97%20%E6%96%97%E7%AC%A0%E7%9B%9E%20%E8%8C%B6%E7%9B%9E%20%E5%8A%9F%E5%A4%AB%E8%8C%B6%E5%85%B7"
-    },
-    "origPriceUSD": 165,
-    "origPriceGBP": 130,
-    "priceEUR": 76,
-    "origPriceEUR": 152,
-    "discountPercent": 50
-  },
-  {
-    "id": 4,
-    "name": "Southern Song Celadon Wine Ewer",
-    "category": "vases",
-    "catLabel": "Southern Song",
-    "tag": "Master Kiln",
-    "priceUSD": 195,
-    "priceGBP": 154,
-    "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p4.jpg",
-    "desc": "Curved handle and elegant spout with subtle crackle lines, historically used for warming fine rice wine.",
-    "taobao": {
-      "keyword": "宋代 龍泉青瓷 執壺 溫酒壺 水注 茶道擺件",
-      "cost_rmb": "¥180 - ¥350",
-      "desc": "南宋龍泉青瓷執壺、瓜棱溫酒壺執柄水注",
-      "search_url": "https://s.taobao.com/search?q=%E5%AE%8B%E4%BB%A3%20%E9%BE%8D%E6%B3%89%E9%9D%92%E7%93%B7%20%E5%9F%B7%E5%A3%BA%20%E6%BA%AB%E9%85%92%E5%A3%BA%20%E6%B0%B4%E6%B3%A8%20%E8%8C%B6%E9%81%93%E6%93%BA%E4%BB%B6"
-    },
-    "origPriceUSD": 390,
-    "origPriceGBP": 308,
-    "priceEUR": 180,
-    "origPriceEUR": 360,
-    "discountPercent": 50
-  },
-  {
-    "id": 5,
-    "name": "Imperial Guan-Kiln Shallow Basin",
-    "category": "plates",
-    "catLabel": "Guan Kiln Tribute",
-    "tag": "Palace Reserve",
-    "priceUSD": 170,
-    "priceGBP": 134,
-    "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p5.jpg",
-    "desc": "Dark iron foot rim with iconic layered glaze and 'gold thread and iron wire' crackle lines.",
-    "taobao": {
-      "keyword": "宋代 官窯 淺盤 葵口洗 鐵足紫口 冰裂開片 盤",
-      "cost_rmb": "¥150 - ¥280",
-      "desc": "宋代官窯葵口淺盤、紫口鐵足冰裂紋水盤果洗",
-      "search_url": "https://s.taobao.com/search?q=%E5%AE%8B%E4%BB%A3%20%E5%AE%98%E7%AA%AF%20%E6%B7%BA%E7%9B%A4%20%E8%91%B5%E5%8F%A3%E6%B4%97%20%E9%90%B5%E8%B6%B3%E7%B4%AB%E5%8F%A3%20%E5%86%B0%E8%A3%82%E9%96%8B%E7%89%87%20%E7%9B%A4"
-    },
-    "origPriceUSD": 340,
-    "origPriceGBP": 268,
-    "priceEUR": 158,
-    "origPriceEUR": 316,
-    "discountPercent": 50
-  },
-  {
-    "id": 6,
-    "name": "Yaozhou Olive Celadon Incised Saucer",
-    "category": "plates",
-    "catLabel": "Yaozhou Northern Celadon",
-    "tag": "Hand Incised",
-    "priceUSD": 92,
-    "priceGBP": 73,
-    "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p6.jpg",
-    "desc": "Crisp intaglio carving under an olive-green glaze typical of northern Song Dynasty craftsmanship.",
-    "taobao": {
-      "keyword": "耀州窯 橄欖綠 刻花 纏枝紋 碟 瓷盤 仿古茶盤",
-      "cost_rmb": "¥85 - ¥180",
-      "desc": "耀州窯橄欖綠刻花盤、纏枝牡丹青瓷小碟",
-      "search_url": "https://s.taobao.com/search?q=%E8%80%80%E5%B7%9E%E7%AA%AF%20%E6%A9%84%E6%AC%96%E7%B6%A0%20%E5%88%BB%E8%8A%B1%20%E7%BA%8F%E6%9E%9D%E7%B4%8B%20%E7%A2%9F%20%E7%93%B7%E7%9B%A4%20%E4%BB%BF%E5%8F%A4%E8%8C%B6%E7%9B%A4"
-    },
-    "origPriceUSD": 185,
-    "origPriceGBP": 146,
-    "priceEUR": 85,
-    "origPriceEUR": 170,
-    "discountPercent": 50
-  },
-  {
-    "id": 7,
-    "name": "Relief Imperial Dragon Celadon Plate",
-    "category": "plates",
-    "catLabel": "Longquan Imperial",
-    "tag": "Dragon Seal",
-    "priceUSD": 148,
-    "priceGBP": 116,
-    "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p7.jpg",
-    "desc": "Molded dragon chasing pearl in center medallion under thick unctuous jade glaze.",
-    "taobao": {
-      "keyword": "龍泉窯 貼花 雙魚龍紋 盤 青瓷大盤 仿古擺件",
-      "cost_rmb": "¥140 - ¥260",
-      "desc": "龍泉青瓷雙魚龍紋折沿盤、浮雕貼花大果盤",
-      "search_url": "https://s.taobao.com/search?q=%E9%BE%8D%E6%B3%89%E7%AA%AF%20%E8%B2%BC%E8%8A%B1%20%E9%9B%99%E9%AD%9A%E9%BE%8D%E7%B4%8B%20%E7%9B%A4%20%E9%9D%92%E7%93%B7%E5%A4%A7%E7%9B%A4%20%E4%BB%BF%E5%8F%A4%E6%93%BA%E4%BB%B6"
-    },
-    "origPriceUSD": 295,
-    "origPriceGBP": 232,
-    "priceEUR": 136,
-    "origPriceEUR": 272,
-    "discountPercent": 50
-  },
-  {
-    "id": 8,
-    "name": "Northern Celadon Deep Conical Tea Bowl",
-    "category": "teaware",
-    "catLabel": "Yaozhou Kiln",
-    "tag": "Connoisseur",
-    "priceUSD": 78,
-    "priceGBP": 61,
-    "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p8.jpg",
-    "desc": "Flaring rim and conical foot designed for Song tea whisking ritual; natural reduction jade glaze.",
-    "taobao": {
-      "keyword": "北宋 耀州窯 龍泉 斗笠茶碗 刻花盞 功夫茶杯",
-      "cost_rmb": "¥55 - ¥120",
-      "desc": "宋代斗笠盞茶碗、暗刻花紋主人單杯品茗杯",
-      "search_url": "https://s.taobao.com/search?q=%E5%8C%97%E5%AE%8B%20%E8%80%80%E5%B7%9E%E7%AA%AF%20%E9%BE%8D%E6%B3%89%20%E6%96%97%E7%AC%A0%E8%8C%B6%E7%A2%97%20%E5%88%BB%E8%8A%B1%E7%9B%9E%20%E5%8A%9F%E5%A4%AB%E8%8C%B6%E6%9D%AF"
-    },
-    "origPriceUSD": 155,
-    "origPriceGBP": 122,
-    "priceEUR": 72,
-    "origPriceEUR": 144,
-    "discountPercent": 50
-  },
-  {
-    "id": 9,
-    "name": "Amphora Dragon-Handle Celadon Vase",
-    "category": "vases",
-    "catLabel": "Early Celestial Celadon",
-    "tag": "Ceremonial",
-    "priceUSD": 230,
-    "priceGBP": 181,
-    "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p9.jpg",
-    "desc": "Double dragon handles biting the rim, capturing the transitional grand ceremonial pottery art.",
-    "taobao": {
-      "keyword": "唐宋 雙龍耳瓶 龍泉青瓷 傳瓶 雙龍尊 仿古擺件",
-      "cost_rmb": "¥220 - ¥420",
-      "desc": "唐宋雙龍耳傳瓶、青瓷貼塑雙龍尊大花器",
-      "search_url": "https://s.taobao.com/search?q=%E5%94%90%E5%AE%8B%20%E9%9B%99%E9%BE%8D%E8%80%B3%E7%93%B6%20%E9%BE%8D%E6%B3%89%E9%9D%92%E7%93%B7%20%E5%82%B3%E7%93%B6%20%E9%9B%99%E9%BE%8D%E5%B0%8A%20%E4%BB%BF%E5%8F%A4%E6%93%BA%E4%BB%B6"
-    },
-    "origPriceUSD": 460,
-    "origPriceGBP": 362,
-    "priceEUR": 212,
-    "origPriceEUR": 425,
-    "discountPercent": 50
-  },
-  {
-    "id": 10,
-    "name": "Celadon Ewer with Lion-Shaped Finial",
-    "category": "vases",
-    "catLabel": "Northern Kiln",
-    "tag": "Sculptural",
-    "priceUSD": 190,
-    "priceGBP": 150,
-    "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p10.jpg",
-    "desc": "Hand-sculpted mythological guardian lion crowning the lid, finished in a smooth olive-jade tone.",
-    "taobao": {
-      "keyword": "宋代 影青 龍泉 獅鈕執壺 帶蓋酒壺 溫酒具 水注",
-      "cost_rmb": "¥190 - ¥360",
-      "desc": "宋代青瓷獅鈕蓋執壺、仿古茶酒注子擺件",
-      "search_url": "https://s.taobao.com/search?q=%E5%AE%8B%E4%BB%A3%20%E5%BD%B1%E9%9D%92%20%E9%BE%8D%E6%B3%89%20%E7%8D%85%E9%88%95%E5%9F%B7%E5%A3%BA%20%E5%B8%B6%E8%93%8B%E9%85%92%E5%A3%BA%20%E6%BA%AB%E9%85%92%E5%85%B7%20%E6%B0%B4%E6%B3%A8"
-    },
-    "origPriceUSD": 380,
-    "origPriceGBP": 300,
-    "priceEUR": 175,
-    "origPriceEUR": 350,
-    "discountPercent": 50
-  },
-  {
-    "id": 11,
-    "name": "Incised Scroll Floral Celadon Dish",
-    "category": "plates",
-    "catLabel": "Southern Kiln",
-    "tag": "Floral Motif",
-    "priceUSD": 98,
-    "priceGBP": 77,
-    "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p11.jpg",
-    "desc": "Fluid freehand carved peony and scrollwork beneath a translucent sea-foam green glaze.",
-    "taobao": {
-      "keyword": "宋代 龍泉窯 刻花 纏枝蓮紋 盤子 復古果盤 茶點盤",
-      "cost_rmb": "¥75 - ¥150",
-      "desc": "宋式龍泉刻花纏枝花口盤、茶點碟仿古盤",
-      "search_url": "https://s.taobao.com/search?q=%E5%AE%8B%E4%BB%A3%20%E9%BE%8D%E6%B3%89%E7%AA%AF%20%E5%88%BB%E8%8A%B1%20%E7%BA%8F%E6%9E%9D%E8%93%AE%E7%B4%8B%20%E7%9B%A4%E5%AD%90%20%E5%BE%A9%E5%8F%A4%E6%9E%9C%E7%9B%A4%20%E8%8C%B6%E9%BB%9E%E7%9B%A4"
-    },
-    "origPriceUSD": 195,
-    "origPriceGBP": 154,
-    "priceEUR": 90,
-    "origPriceEUR": 180,
-    "discountPercent": 50
-  },
-  {
-    "id": 12,
-    "name": "Spouted Celadon Ritual Teaware Ewer",
-    "category": "teaware",
-    "catLabel": "Longquan Kiln",
-    "tag": "Tea Ceremony",
-    "priceUSD": 122,
-    "priceGBP": 96,
-    "image": "https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p12.jpg",
-    "desc": "Balanced ergonomic spout for fair-cup tea serving, showing soft jade luster throughout.",
-    "taobao": {
-      "keyword": "宋代 執壺 公道杯 龍泉青瓷 倒流壺 分茶器",
-      "cost_rmb": "¥95 - ¥190",
-      "desc": "宋式龍泉青瓷出水執壺、茶道公道杯溫酒小水注",
-      "search_url": "https://s.taobao.com/search?q=%E5%AE%8B%E4%BB%A3%20%E5%9F%B7%E5%A3%BA%20%E5%85%AC%E9%81%93%E6%9D%AF%20%E9%BE%8D%E6%B3%89%E9%9D%92%E7%93%B7%20%E5%80%92%E6%B5%81%E5%A3%BA%20%E5%88%86%E8%8C%B6%E5%99%A8"
-    },
-    "origPriceUSD": 245,
-    "origPriceGBP": 192,
-    "priceEUR": 112,
-    "origPriceEUR": 225,
-    "discountPercent": 50
-  }
-];
-
+let PRODUCTS = [];
 let cart = [];
-let currentCurrency = 'USD'; // 'USD' or 'GBP'
+let currentCurrency = 'USD'; // 'USD', 'EUR', or 'GBP'
+let currentDiscountRate = 0; // 0 or 0.10 for 10% OFF with SONG10
+let activeQuickViewId = null;
 
-// Format Price
+// Currency Formatter
 function formatPrice(usd, gbp, eur) {
   if (currentCurrency === 'GBP') {
-    return '£' + (gbp !== undefined ? Number(gbp).toFixed(2) : (Number(usd) * 0.78).toFixed(2));
+    const val = gbp !== undefined ? Number(gbp) : (Number(usd) * 0.78);
+    return '£' + val.toFixed(2);
   }
   if (currentCurrency === 'EUR') {
-    return '€' + (eur !== undefined ? Number(eur).toFixed(2) : (Number(usd) * 0.92).toFixed(2));
+    const val = eur !== undefined ? Number(eur) : (Number(usd) * 0.92);
+    return '€' + val.toFixed(2);
   }
   return '$' + Number(usd).toFixed(2);
+}
+
+function getNumericPrice(usd, gbp, eur) {
+  if (currentCurrency === 'GBP') {
+    return gbp !== undefined ? Number(gbp) : (Number(usd) * 0.78);
+  }
+  if (currentCurrency === 'EUR') {
+    return eur !== undefined ? Number(eur) : (Number(usd) * 0.92);
+  }
+  return Number(usd);
 }
 
 // Render Products
@@ -292,25 +40,73 @@ function renderProducts(list) {
     card.className = 'product-card';
     card.innerHTML = `
       <span class="badge-discount">50% OFF</span>
-      <img src="${item.image}" alt="${item.name}" class="product-thumb" loading="lazy">
+      <div class="product-thumb-wrap" onclick="openQuickView(${item.id})">
+        <img src="${item.image}" alt="${item.name}" class="product-thumb" loading="lazy">
+        <span class="quick-view-hover-btn">👁️ Quick View & Specs</span>
+      </div>
       <div class="product-content">
         <div class="product-meta">
           <span class="product-cat">${item.catLabel}</span>
-          <span class="product-tag">${item.tag}</span>
+          <span class="product-stock-tag">${item.stockLeft ? `Only ${item.stockLeft} left` : 'Authentic'}</span>
         </div>
-        <h3 class="product-title">${item.name}</h3>
+        <h3 class="product-title" onclick="openQuickView(${item.id})">${item.name}</h3>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="rating-val">${item.rating || '4.9'}</span>
+          <span class="rating-count">(${item.reviews || '20'})</span>
+        </div>
         <p class="product-desc">${item.desc}</p>
         <div class="product-footer">
           <div class="product-price-box">
             ${item.origPriceUSD ? `<span class="price-del">${formatPrice(item.origPriceUSD, item.origPriceGBP, item.origPriceEUR)}</span>` : ''}
             <span class="price-current">${formatPrice(item.priceUSD, item.priceGBP, item.priceEUR)}</span>
           </div>
-          <button class="btn btn-primary btn-sm" onclick="addToCart(${item.id})">Add to Cart</button>
+          <div class="product-card-btns">
+            <button class="btn btn-secondary btn-sm" onclick="openQuickView(${item.id})">Details</button>
+            <button class="btn btn-primary btn-sm" onclick="addToCart(${item.id})">Add to Cart</button>
+          </div>
         </div>
       </div>
     `;
     grid.appendChild(card);
   });
+}
+
+// Quick View Modal
+function openQuickView(id) {
+  const item = PRODUCTS.find(p => p.id === id);
+  if (!item) return;
+  activeQuickViewId = id;
+
+  document.getElementById('qvImage').src = item.image;
+  document.getElementById('qvImage').alt = item.name;
+  document.getElementById('qvCat').textContent = item.catLabel || 'Imperial Song Kiln';
+  document.getElementById('qvTag').textContent = item.tag || 'Tribute Ware';
+  document.getElementById('qvTitle').textContent = item.name;
+  document.getElementById('qvRatingRow').textContent = `★★★★★ ${item.rating || '4.9'} (${item.reviews || '24'} collector reviews)`;
+  document.getElementById('qvDesc').textContent = item.desc;
+  
+  document.getElementById('qvPrice').textContent = formatPrice(item.priceUSD, item.priceGBP, item.priceEUR);
+  if (item.origPriceUSD) {
+    document.getElementById('qvOrigPrice').textContent = formatPrice(item.origPriceUSD, item.origPriceGBP, item.origPriceEUR);
+    document.getElementById('qvOrigPrice').style.display = 'inline';
+  } else {
+    document.getElementById('qvOrigPrice').style.display = 'none';
+  }
+
+  document.getElementById('qvDimensions').textContent = item.dimensions || 'Standard Song Kiln Scale';
+  document.getElementById('qvFiring').textContent = item.firing || '1,300°C Wood-fired Reduction Dragon Kiln';
+  document.getElementById('qvGlaze').textContent = item.glaze || 'Natural Feldspathic Iron-Reduction Celadon';
+  document.getElementById('qvStockNotice').textContent = item.stockLeft ? `Only ${item.stockLeft} pieces remaining from this kiln batch.` : 'Small-batch artisan firing.';
+
+  const modal = document.getElementById('quickViewModal');
+  if (modal) modal.classList.add('active');
+}
+
+function closeQuickView() {
+  const modal = document.getElementById('quickViewModal');
+  if (modal) modal.classList.remove('active');
+  activeQuickViewId = null;
 }
 
 // Add to Cart
@@ -340,6 +136,9 @@ function updateCartUI() {
   const countBadge = document.getElementById('cartCount');
   const itemsContainer = document.getElementById('cartItems');
   const subtotalEl = document.getElementById('cartSubtotal');
+  const discountRow = document.getElementById('cartDiscountRow');
+  const discountEl = document.getElementById('cartDiscount');
+  const finalTotalEl = document.getElementById('cartFinalTotal');
   const checkoutBtn = document.getElementById('checkoutBtn');
 
   const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
@@ -349,22 +148,24 @@ function updateCartUI() {
 
   if (cart.length === 0) {
     itemsContainer.innerHTML = '<p class="cart-empty">Your celadon cart is currently empty.</p>';
-    if (subtotalEl) subtotalEl.textContent = formatPrice(0, 0);
+    if (subtotalEl) subtotalEl.textContent = formatPrice(0, 0, 0);
+    if (discountRow) discountRow.style.display = 'none';
+    if (finalTotalEl) finalTotalEl.textContent = formatPrice(0, 0, 0);
     if (checkoutBtn) checkoutBtn.disabled = true;
     return;
   }
 
-  let totalUSD = 0;
-  let totalGBP = 0;
-  let totalEUR = 0;
+  let subtotalUSD = 0;
+  let subtotalGBP = 0;
+  let subtotalEUR = 0;
 
   itemsContainer.innerHTML = cart.map(item => {
     const itemTotalUSD = item.priceUSD * item.qty;
     const itemTotalGBP = (item.priceGBP || item.priceUSD * 0.78) * item.qty;
     const itemTotalEUR = (item.priceEUR || item.priceUSD * 0.92) * item.qty;
-    totalUSD += itemTotalUSD;
-    totalGBP += itemTotalGBP;
-    totalEUR += itemTotalEUR;
+    subtotalUSD += itemTotalUSD;
+    subtotalGBP += itemTotalGBP;
+    subtotalEUR += itemTotalEUR;
 
     return `
       <div class="cart-item">
@@ -378,7 +179,25 @@ function updateCartUI() {
     `;
   }).join('');
 
-  if (subtotalEl) subtotalEl.textContent = formatPrice(totalUSD, totalGBP, totalEUR);
+  if (subtotalEl) subtotalEl.textContent = formatPrice(subtotalUSD, subtotalGBP, subtotalEUR);
+
+  // Discount calculation
+  if (currentDiscountRate > 0) {
+    const discUSD = subtotalUSD * currentDiscountRate;
+    const discGBP = subtotalGBP * currentDiscountRate;
+    const discEUR = subtotalEUR * currentDiscountRate;
+    const finalUSD = subtotalUSD - discUSD;
+    const finalGBP = subtotalGBP - discGBP;
+    const finalEUR = subtotalEUR - discEUR;
+
+    if (discountRow) discountRow.style.display = 'flex';
+    if (discountEl) discountEl.textContent = '-' + formatPrice(discUSD, discGBP, discEUR);
+    if (finalTotalEl) finalTotalEl.textContent = formatPrice(finalUSD, finalGBP, finalEUR);
+  } else {
+    if (discountRow) discountRow.style.display = 'none';
+    if (finalTotalEl) finalTotalEl.textContent = formatPrice(subtotalUSD, subtotalGBP, subtotalEUR);
+  }
+
   if (checkoutBtn) checkoutBtn.disabled = false;
 }
 
@@ -393,7 +212,7 @@ function closeCart() {
   document.getElementById('cartDrawer')?.classList.remove('active');
 }
 
-// Modal
+// Checkout Modal
 function openModal() {
   closeCart();
   const modal = document.getElementById('checkoutModal');
@@ -401,8 +220,16 @@ function openModal() {
   if (modal) modal.classList.add('active');
 
   let totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
-  let totalGBP = cart.reduce((sum, i) => sum + i.priceGBP * i.qty, 0);
-  if (modalTotal) modalTotal.textContent = formatPrice(totalUSD, totalGBP);
+  let totalGBP = cart.reduce((sum, i) => sum + (i.priceGBP || i.priceUSD * 0.78) * i.qty, 0);
+  let totalEUR = cart.reduce((sum, i) => sum + (i.priceEUR || i.priceUSD * 0.92) * i.qty, 0);
+
+  if (currentDiscountRate > 0) {
+    totalUSD *= (1 - currentDiscountRate);
+    totalGBP *= (1 - currentDiscountRate);
+    totalEUR *= (1 - currentDiscountRate);
+  }
+
+  if (modalTotal) modalTotal.textContent = formatPrice(totalUSD, totalGBP, totalEUR);
 }
 
 function closeModal() {
@@ -420,21 +247,55 @@ function scrollToSection(id) {
   }
 }
 
-// Immediately strip any hash from URL on load or hashchange
-if (window.location.hash || window.location.href.includes('#')) {
-  const initialHash = window.location.hash.substring(1);
-  history.replaceState(null, null, window.location.pathname + window.location.search);
-  if (initialHash) {
-    window.addEventListener('DOMContentLoaded', () => {
-      setTimeout(() => scrollToSection(initialHash), 100);
-    });
+// Handle VIP Email Subscribe
+function handleVipSubscribe(e) {
+  e.preventDefault();
+  const input = document.getElementById('vipEmail');
+  if (!input || !input.value) return;
+
+  currentDiscountRate = 0.10;
+  document.getElementById('vipSuccessMsg').style.display = 'block';
+  input.disabled = true;
+
+  // Auto-apply promo inside cart
+  const promoInput = document.getElementById('promoCodeInput');
+  if (promoInput) promoInput.value = 'SONG10';
+  const promoNotice = document.getElementById('promoNotice');
+  if (promoNotice) {
+    promoNotice.textContent = '✅ VIP Code SONG10 (10% OFF) Applied!';
+    promoNotice.style.color = '#1b3f30';
   }
+
+  updateCartUI();
 }
-window.addEventListener('hashchange', () => {
-  const h = window.location.hash.substring(1);
-  history.replaceState(null, null, window.location.pathname + window.location.search);
-  if (h) scrollToSection(h);
-});
+
+// Social Proof Toast Notification
+const RECENT_ORDERS = [
+  { name: 'Arthur L. from Brussels, Belgium', item: 'Pair of Cong-Shaped Celadon Vases' },
+  { name: 'Julian V. from Zurich, Switzerland', item: 'Ru-Kiln Sky-Blue Brush Washer' },
+  { name: 'Dr. Edward S. from London, UK', item: 'Imperial Guan-Kiln Shallow Basin' },
+  { name: 'Claire D. from Paris, France', item: 'Carved Lotus Petal Celadon Tea Bowl' },
+  { name: 'Eleanor M. from New York, USA', item: 'Southern Song Celadon Wine Ewer' }
+];
+let toastTimer = null;
+
+function showNextSocialProof() {
+  const toast = document.getElementById('socialProofToast');
+  if (!toast) return;
+
+  const order = RECENT_ORDERS[Math.floor(Math.random() * RECENT_ORDERS.length)];
+  document.getElementById('socialProofName').textContent = order.name;
+  document.getElementById('socialProofItem').textContent = 'Acquired ' + order.item;
+
+  toast.classList.add('show');
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 6000);
+}
+
+function closeToast() {
+  document.getElementById('socialProofToast')?.classList.remove('show');
+}
 
 // Load dynamic products from products.json or fallback
 async function loadDynamicProducts() {
@@ -443,22 +304,22 @@ async function loadDynamicProducts() {
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data) && data.length > 0) {
-        PRODUCTS.length = 0;
-        data.forEach(item => PRODUCTS.push(item));
+        PRODUCTS = data;
+        return;
       }
     }
   } catch (e) {
-    console.warn('Using built-in product catalogue:', e);
+    console.warn('Could not load products.json, using fallback:', e);
   }
 }
 
-// Init
+// Initialize on DOM Ready
 document.addEventListener('DOMContentLoaded', async () => {
   await loadDynamicProducts();
   renderProducts(PRODUCTS);
   updateCartUI();
 
-  // Currency select
+  // Currency select change
   const currencySelect = document.getElementById('currencySelect');
   if (currencySelect) {
     currencySelect.addEventListener('change', (e) => {
@@ -469,6 +330,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
       renderProducts(PRODUCTS);
       updateCartUI();
+      if (activeQuickViewId) openQuickView(activeQuickViewId);
     });
   }
 
@@ -487,12 +349,46 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   });
 
-  // Cart events
+  // Promo code in cart
+  document.getElementById('applyPromoBtn')?.addEventListener('click', () => {
+    const input = document.getElementById('promoCodeInput');
+    const notice = document.getElementById('promoNotice');
+    const val = input ? input.value.trim().toUpperCase() : '';
+
+    if (val === 'SONG10' || val === 'CELADON10' || val === 'SPRING50') {
+      currentDiscountRate = 0.10;
+      if (notice) {
+        notice.textContent = `✅ Coupon ${val} applied: Extra 10% OFF!`;
+        notice.style.color = '#1b3f30';
+      }
+    } else {
+      currentDiscountRate = 0;
+      if (notice) {
+        notice.textContent = '❌ Invalid discount code.';
+        notice.style.color = '#a33';
+      }
+    }
+    updateCartUI();
+  });
+
+  // Quick View events
+  document.getElementById('closeQuickViewBtn')?.addEventListener('click', closeQuickView);
+  document.getElementById('qvAddToCartBtn')?.addEventListener('click', () => {
+    if (activeQuickViewId) {
+      addToCart(activeQuickViewId);
+      closeQuickView();
+    }
+  });
+
+  // Cart drawer open/close
   document.getElementById('openCartBtn')?.addEventListener('click', openCart);
   document.getElementById('closeCartBtn')?.addEventListener('click', closeCart);
-  document.getElementById('cartOverlay')?.addEventListener('click', closeCart);
+  document.getElementById('cartOverlay')?.addEventListener('click', () => {
+    closeCart();
+    closeQuickView();
+  });
 
-  // Mobile menu
+  // Mobile menu toggle
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');
   if (menuToggle && mainNav) {
@@ -510,7 +406,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('checkoutBtn')?.addEventListener('click', openModal);
   document.getElementById('closeModalBtn')?.addEventListener('click', closeModal);
 
-  // Form submission -> Redirect to PayPal checkout
+  // Form submission -> Redirect to PayPal checkout with CORRECT Currency (USD, EUR, GBP)
   const orderForm = document.getElementById('orderForm');
   if (orderForm) {
     orderForm.addEventListener('submit', (e) => {
@@ -525,14 +421,29 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
       }
 
-      const totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
-      const totalGBP = cart.reduce((sum, i) => sum + i.priceGBP * i.qty, 0);
-      const isGBP = currentCurrency === 'GBP';
-      const amount = isGBP ? totalGBP.toFixed(2) : totalUSD.toFixed(2);
-      const currency = isGBP ? 'GBP' : 'USD';
-      const itemName = 'SONG CELADON Order (' + cart.map(i => i.name + ' x' + i.qty).join(', ') + ')';
+      let totalUSD = cart.reduce((sum, i) => sum + i.priceUSD * i.qty, 0);
+      let totalGBP = cart.reduce((sum, i) => sum + (i.priceGBP || i.priceUSD * 0.78) * i.qty, 0);
+      let totalEUR = cart.reduce((sum, i) => sum + (i.priceEUR || i.priceUSD * 0.92) * i.qty, 0);
 
-      // Standard PayPal Cart / Buy Now URL
+      if (currentDiscountRate > 0) {
+        totalUSD *= (1 - currentDiscountRate);
+        totalGBP *= (1 - currentDiscountRate);
+        totalEUR *= (1 - currentDiscountRate);
+      }
+
+      let amount = totalUSD.toFixed(2);
+      let currency = 'USD';
+
+      if (currentCurrency === 'GBP') {
+        amount = totalGBP.toFixed(2);
+        currency = 'GBP';
+      } else if (currentCurrency === 'EUR') {
+        amount = totalEUR.toFixed(2);
+        currency = 'EUR';
+      }
+
+      const itemName = 'SONG CELADON Order: ' + cart.map(i => i.name + ' x' + i.qty).join(', ');
+
       const paypalUrl = 'https://www.paypal.com/cgi-bin/webscr?' + 
         'cmd=_xclick' + 
         '&business=hotak.patty@gmail.com' + 
@@ -549,32 +460,31 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  // Smooth scroll without adding # to URL
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href').substring(1);
-      if (!targetId) {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        if (window.location.hash) history.replaceState(null, null, window.location.pathname);
-        return;
-      }
-      const targetEl = document.getElementById(targetId);
-      if (targetEl) {
-        e.preventDefault();
-        targetEl.scrollIntoView({ behavior: 'smooth' });
-        if (window.location.hash) history.replaceState(null, null, window.location.pathname);
+  // FAQ Accordion
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const parent = btn.parentElement;
+      const isOpen = parent.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+      if (!isOpen) {
+        parent.classList.add('active');
       }
     });
   });
 
-  // Clean up trailing # if present on load
-  if (window.location.hash === '' && window.location.href.endsWith('#')) {
-    history.replaceState(null, null, window.location.pathname);
+  // URL deep-link support: ?product=1..12
+  const params = new URLSearchParams(window.location.search);
+  const prodParam = params.get('product');
+  if (prodParam) {
+    const pId = parseInt(prodParam);
+    if (pId) {
+      setTimeout(() => openQuickView(pId), 300);
+    }
   }
 
-  // Close success modal
-  document.getElementById('closeSuccessBtn')?.addEventListener('click', () => {
-    document.getElementById('successModal')?.classList.remove('active');
-  });
+  // Social Proof Toast interval (starts after 7s, runs every 24s)
+  setTimeout(() => {
+    showNextSocialProof();
+    setInterval(showNextSocialProof, 24000);
+  }, 7000);
 });

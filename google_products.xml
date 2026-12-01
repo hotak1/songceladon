@@ -4,12 +4,10 @@
     <title>SONG CELADON - Authentic Chinese Celadon Porcelain &amp; Song Kiln Ceramics Store</title>
     <link>https://songceladon.com</link>
     <description>Specialist online store for authentic Chinese Celadon porcelain, Imperial Song Dynasty Longquan celadon, Ru kiln sky-blue teaware, and collectible ceramics.</description>
-
-    <!-- Product 1 -->
     <item>
       <g:id>SC-001</g:id>
-      <g:title>Pair of Cong-Shaped Celadon Vases - Southern Song Longquan Kiln Porcelain</g:title>
-      <g:description>Southern Song style quadrilateral ritual form glazed in rich plum-green with wood-ash reduction. Handcrafted in Longquan tradition with artisan provenance certificate.</g:description>
+      <g:title>Pair of Cong-Shaped Celadon Vases - Authentic Song Dynasty Celadon</g:title>
+      <g:description>Longquan octagonal Cong-shaped celadon vase with delicate craquelure and jade-like reduction glaze.</g:description>
       <g:link>https://songceladon.com/?product=1</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p1.jpg</g:image_link>
       <g:condition>new</g:condition>
@@ -19,55 +17,38 @@
       <g:brand>SONG CELADON</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
-      <g:shipping>
-        <g:country>US</g:country>
-        <g:service>Insured Air Express</g:service>
-        <g:price>0.00 USD</g:price>
-      </g:shipping>
-      <g:shipping>
-        <g:country>GB</g:country>
-        <g:service>Insured Air Express</g:service>
-        <g:price>0.00 USD</g:price>
-      </g:shipping>
     </item>
-
-    <!-- Product 2 -->
     <item>
       <g:id>SC-002</g:id>
-      <g:title>Ru-Kiln Sky-Blue Brush Washer - Imperial Song Dynasty Celadon Ceramic</g:title>
-      <g:description>Legendary 'rain after rain, the sky clears' sky-blue glaze with natural cicada-wing ice crackle. Authentic sesame-spur fired Ru kiln tribute ceramic dish.</g:description>
+      <g:title>Ru-Kiln Sky-Blue Brush Washer - Authentic Song Dynasty Celadon</g:title>
+      <g:description>Ru kiln sky-blue glazed brush washer with sesame-spur firing marks and cicada-wing ice crackle.</g:description>
       <g:link>https://songceladon.com/?product=2</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p2.jpg</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
-      <g:price>280.00 USD</g:price>
-      <g:sale_price>140.00 USD</g:sale_price>
+      <g:price>320.00 USD</g:price>
+      <g:sale_price>160.00 USD</g:sale_price>
       <g:brand>SONG CELADON</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Decorative Plates</g:google_product_category>
+      <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
     </item>
-
-    <!-- Product 3 -->
     <item>
       <g:id>SC-003</g:id>
-      <g:title>Carved Lotus Petal Celadon Tea Bowl - Longquan Jade Glaze Teaware</g:title>
-      <g:description>Delicate relief-carved lotus exterior with silky jade-like plum-green surface ideal for loose-leaf Gongfu tea ceremony and collector display.</g:description>
+      <g:title>Carved Lotus Petal Celadon Tea Bowl - Authentic Song Dynasty Celadon</g:title>
+      <g:description>Longquan hand-carved lotus petal tea bowl with soft plum-green glaze, ideal for tea ceremony.</g:description>
       <g:link>https://songceladon.com/?product=3</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p3.jpg</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
-      <g:price>165.00 USD</g:price>
-      <g:sale_price>82.00 USD</g:sale_price>
+      <g:price>260.00 USD</g:price>
       <g:brand>SONG CELADON</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:google_product_category>Home &amp; Garden &gt; Kitchen &amp; Dining &gt; Tableware &gt; Drinkware &gt; Tea Cups</g:google_product_category>
+      <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
     </item>
-
-    <!-- Product 4 -->
     <item>
       <g:id>SC-004</g:id>
-      <g:title>Southern Song Celadon Wine Ewer &amp; Ceremonial Teapot</g:title>
-      <g:description>Curved handle and elegant spout with subtle crackle lines, historically crafted in Southern Song Longquan celadon style for fine tea and rice wine.</g:description>
+      <g:title>Southern Song Celadon Wine Ewer - Authentic Song Dynasty Celadon</g:title>
+      <g:description>Southern Song ribbed celadon wine ewer and water pitcher with elegant ergonomic loop handle.</g:description>
       <g:link>https://songceladon.com/?product=4</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p4.jpg</g:image_link>
       <g:condition>new</g:condition>
@@ -78,12 +59,10 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
     </item>
-
-    <!-- Product 5 -->
     <item>
       <g:id>SC-005</g:id>
-      <g:title>Imperial Guan-Kiln Shallow Basin - Gold Thread &amp; Iron Wire Crackle Dish</g:title>
-      <g:description>Dark iron foot rim with iconic layered glaze and 'gold thread and iron wire' crackle lines. Palace reserve Guan Kiln tribute porcelain.</g:description>
+      <g:title>Imperial Guan-Kiln Shallow Basin - Authentic Song Dynasty Celadon</g:title>
+      <g:description>Imperial Guan kiln shallow dish with purple mouth, iron foot, and dark craquelure matrix.</g:description>
       <g:link>https://songceladon.com/?product=5</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p5.jpg</g:image_link>
       <g:condition>new</g:condition>
@@ -92,78 +71,65 @@
       <g:sale_price>170.00 USD</g:sale_price>
       <g:brand>SONG CELADON</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Decorative Plates</g:google_product_category>
+      <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
     </item>
-
-    <!-- Product 6 -->
     <item>
       <g:id>SC-006</g:id>
-      <g:title>Yaozhou Olive Celadon Incised Saucer - Northern Song Carved Dish</g:title>
-      <g:description>Crisp intaglio floral carving under an olive-green glaze typical of Northern Song Dynasty Yaozhou kiln craftsmanship.</g:description>
+      <g:title>Yaozhou Olive Celadon Incised Saucer - Authentic Song Dynasty Celadon</g:title>
+      <g:description>Yaozhou kiln olive-green celadon dish with intricately carved peony and scrolling floral scrolls.</g:description>
       <g:link>https://songceladon.com/?product=6</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p6.jpg</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
-      <g:price>185.00 USD</g:price>
-      <g:sale_price>92.00 USD</g:sale_price>
-      <g:brand>SONG CELADON</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Decorative Plates</g:google_product_category>
-    </item>
-
-    <!-- Product 7 -->
-    <item>
-      <g:id>SC-007</g:id>
-      <g:title>Relief Imperial Dragon Celadon Plate - Longquan Porcelain Charger</g:title>
-      <g:description>Molded imperial dragon chasing pearl in center medallion under thick unctuous Longquan jade-green glaze.</g:description>
-      <g:link>https://songceladon.com/?product=7</g:link>
-      <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p7.jpg</g:image_link>
-      <g:condition>new</g:condition>
-      <g:availability>in_stock</g:availability>
-      <g:price>295.00 USD</g:price>
-      <g:sale_price>148.00 USD</g:sale_price>
-      <g:brand>SONG CELADON</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Decorative Plates</g:google_product_category>
-    </item>
-
-    <!-- Product 8 -->
-    <item>
-      <g:id>SC-008</g:id>
-      <g:title>Northern Celadon Deep Conical Tea Bowl - Song Whisking Chawan</g:title>
-      <g:description>Flaring rim and conical foot designed for Song tea whisking ritual; natural iron-reduction jade glaze with hand-incised interior details.</g:description>
-      <g:link>https://songceladon.com/?product=8</g:link>
-      <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p8.jpg</g:image_link>
-      <g:condition>new</g:condition>
-      <g:availability>in_stock</g:availability>
-      <g:price>155.00 USD</g:price>
-      <g:sale_price>78.00 USD</g:sale_price>
-      <g:brand>SONG CELADON</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:google_product_category>Home &amp; Garden &gt; Kitchen &amp; Dining &gt; Tableware &gt; Drinkware &gt; Tea Cups</g:google_product_category>
-    </item>
-
-    <!-- Product 9 -->
-    <item>
-      <g:id>SC-009</g:id>
-      <g:title>Amphora Dragon-Handle Celadon Vase - Ceremonial Chinese Porcelain</g:title>
-      <g:description>Double dragon handles biting the rim, capturing the grand ceremonial Tang-Song transitional celadon pottery art.</g:description>
-      <g:link>https://songceladon.com/?product=9</g:link>
-      <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p9.jpg</g:image_link>
-      <g:condition>new</g:condition>
-      <g:availability>in_stock</g:availability>
-      <g:price>460.00 USD</g:price>
-      <g:sale_price>230.00 USD</g:sale_price>
+      <g:price>275.00 USD</g:price>
       <g:brand>SONG CELADON</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
     </item>
-
-    <!-- Product 10 -->
+    <item>
+      <g:id>SC-007</g:id>
+      <g:title>Relief Imperial Dragon Celadon Plate - Authentic Song Dynasty Celadon</g:title>
+      <g:description>Longquan celadon wide-rimmed charger featuring relief-molded twin auspicious fish and waves.</g:description>
+      <g:link>https://songceladon.com/?product=7</g:link>
+      <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p7.jpg</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>310.00 USD</g:price>
+      <g:brand>SONG CELADON</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
+    </item>
+    <item>
+      <g:id>SC-008</g:id>
+      <g:title>Northern Celadon Deep Conical Tea Bowl - Authentic Song Dynasty Celadon</g:title>
+      <g:description>Song conical tea bowl with subtle carved interior floristics and refined jade finish.</g:description>
+      <g:link>https://songceladon.com/?product=8</g:link>
+      <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p8.jpg</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>255.00 USD</g:price>
+      <g:brand>SONG CELADON</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
+    </item>
+    <item>
+      <g:id>SC-009</g:id>
+      <g:title>Amphora Dragon-Handle Celadon Vase - Authentic Song Dynasty Celadon</g:title>
+      <g:description>Tang and Song style double-dragon amphora vase with applied serpent handles and olive glaze.</g:description>
+      <g:link>https://songceladon.com/?product=9</g:link>
+      <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p9.jpg</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>480.00 USD</g:price>
+      <g:sale_price>240.00 USD</g:sale_price>
+      <g:brand>SONG CELADON</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
+    </item>
     <item>
       <g:id>SC-010</g:id>
-      <g:title>Celadon Ewer with Lion-Shaped Finial - Sculptural Song Vessel</g:title>
-      <g:description>Hand-sculpted mythological guardian lion crowning the lid, finished in a smooth olive-jade celadon tone.</g:description>
+      <g:title>Celadon Ewer with Lion-Shaped Finial - Authentic Song Dynasty Celadon</g:title>
+      <g:description>Song lion-finial lidded celadon ewer with relief scrollwork for tea wine presentation.</g:description>
       <g:link>https://songceladon.com/?product=10</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p10.jpg</g:image_link>
       <g:condition>new</g:condition>
@@ -174,37 +140,31 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
     </item>
-
-    <!-- Product 11 -->
     <item>
       <g:id>SC-011</g:id>
-      <g:title>Incised Scroll Floral Celadon Dish - Longquan Sea-Foam Green Plate</g:title>
-      <g:description>Fluid freehand carved peony and scrollwork beneath a translucent sea-foam green celadon glaze.</g:description>
+      <g:title>Incised Scroll Floral Celadon Dish - Authentic Song Dynasty Celadon</g:title>
+      <g:description>Song foliate-rimmed celadon serving plate with carved floral medallions and smooth celadon glaze.</g:description>
       <g:link>https://songceladon.com/?product=11</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p11.jpg</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
-      <g:price>195.00 USD</g:price>
-      <g:sale_price>98.00 USD</g:sale_price>
+      <g:price>265.00 USD</g:price>
       <g:brand>SONG CELADON</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Decorative Plates</g:google_product_category>
+      <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
     </item>
-
-    <!-- Product 12 -->
     <item>
       <g:id>SC-012</g:id>
-      <g:title>Spouted Celadon Ritual Teaware Ewer - Longquan Gongfu Cha Pitcher</g:title>
-      <g:description>Balanced ergonomic spout for fair-cup tea serving, showing soft jade luster throughout. Ideal for Gongfu tea ceremony.</g:description>
+      <g:title>Spouted Celadon Ritual Teaware Ewer - Authentic Song Dynasty Celadon</g:title>
+      <g:description>Song celadon pouring pitcher and fairness ewer for traditional Gongfu tea ceremony.</g:description>
       <g:link>https://songceladon.com/?product=12</g:link>
       <g:image_link>https://cdn.jsdelivr.net/gh/hotak1/songceladon@main/images/p12.jpg</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
-      <g:price>245.00 USD</g:price>
-      <g:sale_price>122.00 USD</g:sale_price>
+      <g:price>290.00 USD</g:price>
       <g:brand>SONG CELADON</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:google_product_category>Home &amp; Garden &gt; Kitchen &amp; Dining &gt; Tableware &gt; Drinkware &gt; Tea Pots</g:google_product_category>
+      <g:google_product_category>Home &amp; Garden &gt; Decor &gt; Vases</g:google_product_category>
     </item>
   </channel>
 </rss>

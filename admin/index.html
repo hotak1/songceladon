@@ -466,13 +466,41 @@
                 </div>
               </div>
 
-              <!-- Country Distribution Box -->
+              <!-- Country Distribution Box & Visual Pie Chart -->
               <div style="margin-top:20px; padding-top:16px; border-top:1px solid #f0f0f1;">
-                <div style="font-size:13px; font-weight:600; color:#1d2327; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
-                  <span>📍 最近訪客國家與地區分佈 (Top Visitor Locations)</span>
+                <div style="font-size:14px; font-weight:600; color:#1d2327; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between;">
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <span>📍 最近訪客國家與地區分佈 (Top Visitor Locations)</span>
+                    <span style="background:#e7f5ea; color:#008a20; font-size:11px; padding:2px 8px; border-radius:10px; font-weight:600;">全球 Cloudflare 邊緣即時分佈</span>
+                  </div>
+                  <span style="font-size:12px; color:#646970;">圓餅圖佔比與訪客人數明細</span>
                 </div>
-                <div id="trafficCountries" style="display:flex; flex-wrap:wrap; gap:8px;">
-                  <span style="color:#8c8f94; font-size:12px;">載入中...</span>
+
+                <div style="display:grid; grid-template-columns: 280px 1fr; gap:20px; background:#fbfbfb; border:1px solid #e2e4e7; border-radius:8px; padding:16px;">
+                  <!-- Left: Interactive Donut Pie Chart -->
+                  <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background:#fff; border:1px solid #e5e5e5; border-radius:6px; padding:14px;">
+                    <div style="font-size:12px; font-weight:600; color:#50575e; margin-bottom:10px;">🌍 訪客地區圓餅圖 (Country Pie Chart)</div>
+                    <div style="position:relative; width:150px; height:150px; display:flex; align-items:center; justify-content:center;">
+                      <svg id="countryPieSvg" width="150" height="150" viewBox="0 0 42 42" style="transform: rotate(-90deg); border-radius:50%;"></svg>
+                      <div id="countryPieCenterText" style="position:absolute; text-align:center; pointer-events:none;">
+                        <span style="font-size:11px; color:#8c8f94; display:block;">TOP 1</span>
+                        <strong id="countryPieTopLabel" style="font-size:14px; color:#1d2327;">--</strong>
+                      </div>
+                    </div>
+                    <div id="countryPieLegend" style="margin-top:12px; width:100%; font-size:11px; display:flex; flex-direction:column; gap:5px;"></div>
+                  </div>
+
+                  <!-- Right: Country Pills & Detail List -->
+                  <div style="display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                      <div style="font-size:12px; font-weight:600; color:#50575e; margin-bottom:8px;">📌 國家/地區訪客標籤 (Visitor Locations Breakdown)</div>
+                      <div id="trafficCountries" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+                        <span style="color:#8c8f94; font-size:12px;">載入中...</span>
+                      </div>
+                    </div>
+                    <!-- Detailed Country Progress Bars -->
+                    <div id="countryDetailBars" style="background:#fff; border:1px solid #e5e5e5; border-radius:6px; padding:10px 14px; display:flex; flex-direction:column; gap:7px;"></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1217,19 +1245,84 @@
           if (data.categories) renderSvgDonut('catPieSvg', 'catPieLegend', data.categories);
           if (data.currencies) renderSvgDonut('currencyPieSvg', 'currencyPieLegend', data.currencies);
 
-          // Country list
+          // Country list & Country Pie Chart
           const cWrap = document.getElementById('trafficCountries');
-          if (cWrap && data.countries && data.countries.length > 0) {
-            cWrap.innerHTML = '';
-            data.countries.forEach(c => {
-              const country = c.country || 'Other';
-              const count = c.count || 0;
-              const flag = c.flag || '🌐';
-              const pill = document.createElement('span');
-              pill.style.cssText = 'background:#f0f0f1; border:1px solid #dcdcde; border-radius:12px; padding:4px 10px; font-size:12px; color:#2c3338; display:inline-flex; align-items:center; gap:4px;';
-              pill.innerHTML = `<span>${flag}</span> <strong>${country}</strong>: ${count} 訪客`;
-              cWrap.appendChild(pill);
+          if (data.countries && data.countries.length > 0) {
+            if (cWrap) {
+              cWrap.innerHTML = '';
+              data.countries.forEach(c => {
+                const country = c.country || 'Other';
+                const count = c.count || 0;
+                const flag = c.flag || '🌐';
+                const pill = document.createElement('span');
+                pill.style.cssText = 'background:#fff; border:1px solid #c3c4c7; border-radius:14px; padding:4px 11px; font-size:12px; color:#2c3338; display:inline-flex; align-items:center; gap:5px; box-shadow:0 1px 2px rgba(0,0,0,0.04);';
+                pill.innerHTML = `<span>${flag}</span> <strong>${country}</strong>: <span style="color:#2271b1; font-weight:600;">${count.toLocaleString()}</span> 訪客`;
+                cWrap.appendChild(pill);
+              });
+            }
+
+            // Calculate Country Percentages for Pie Chart
+            const countryColors = ['#2271b1', '#008a20', '#d63638', '#e67e22', '#72aee6', '#8e44ad', '#dba617', '#1abc9c', '#9b59b6', '#34495e', '#bdc3c7'];
+            const totalCountryVisits = data.countries.reduce((acc, cur) => acc + (cur.count || 0), 0) || 1;
+            
+            // Top 5 Countries + Other for Clean Pie Chart
+            let pieCountryItems = [];
+            let cumulativePct = 0;
+            const topCountries = data.countries.slice(0, 5);
+            const otherCountries = data.countries.slice(5);
+            
+            topCountries.forEach((c, idx) => {
+              const pct = Math.round(((c.count || 0) / totalCountryVisits) * 100);
+              cumulativePct += pct;
+              pieCountryItems.push({
+                label: `${c.flag || '🌐'} ${c.country}`,
+                count: c.count,
+                percentage: pct,
+                color: countryColors[idx % countryColors.length]
+              });
             });
+
+            if (otherCountries.length > 0) {
+              const otherCount = otherCountries.reduce((acc, cur) => acc + (cur.count || 0), 0);
+              const otherPct = Math.max(0, 100 - cumulativePct);
+              pieCountryItems.push({
+                label: `🌐 其他地區 (${otherCountries.length}國)`,
+                count: otherCount,
+                percentage: otherPct,
+                color: '#8c8f94'
+              });
+            }
+
+            // Update Top 1 label in pie center
+            const topLbl = document.getElementById('countryPieTopLabel');
+            if (topLbl && data.countries[0]) {
+              topLbl.textContent = `${data.countries[0].flag || ''} ${data.countries[0].country}`;
+            }
+
+            // Render Donut SVG & Legend
+            renderSvgDonut('countryPieSvg', 'countryPieLegend', pieCountryItems);
+
+            // Render Detailed Horizontal Progress Bars (Top 4)
+            const detailBars = document.getElementById('countryDetailBars');
+            if (detailBars) {
+              detailBars.innerHTML = '';
+              data.countries.slice(0, 4).forEach((c, idx) => {
+                const pct = Math.round(((c.count || 0) / totalCountryVisits) * 100);
+                const color = countryColors[idx % countryColors.length];
+                const barRow = document.createElement('div');
+                barRow.style.cssText = 'display:flex; flex-direction:column; gap:2px; font-size:11px;';
+                barRow.innerHTML = `
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span><strong>${c.flag || '🌐'} ${c.country}</strong> (${c.count.toLocaleString()} 訪客)</span>
+                    <strong style="color:${color};">${pct}%</strong>
+                  </div>
+                  <div style="width:100%; height:6px; background:#f0f0f1; border-radius:3px; overflow:hidden;">
+                    <div style="width:${pct}%; height:100%; background:${color}; border-radius:3px;"></div>
+                  </div>
+                `;
+                detailBars.appendChild(barRow);
+              });
+            }
           }
 
           // Traffic Sources

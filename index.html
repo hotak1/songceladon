@@ -175,13 +175,24 @@
         <span class="top-tag">DIRECT KILN-TO-DOOR</span>
         <span>Fast 3–5 Day Air Delivery to USA &amp; Europe · Zero Customs Hassle (DDP Insured)</span>
       </div>
-      <div class="currency-box">
-        <label for="currencySelect">Currency:</label>
-        <select id="currencySelect">
-          <option value="USD" selected>USD ($)</option>
-          <option value="EUR">EUR (€)</option>
-          <option value="GBP">GBP (£)</option>
-        </select>
+      <div class="top-bar-controls" style="display:flex; align-items:center; gap:16px;">
+        <div class="lang-box" style="display:flex; align-items:center; gap:6px;">
+          <label for="langSelect" style="font-weight:600; color:var(--primary-dark);">🌍 Language:</label>
+          <select id="langSelect" style="background:#fff; border:1px solid var(--border-dark); border-radius:4px; padding:3px 8px; font-size:0.82rem; color:var(--text-main); cursor:pointer;">
+            <option value="en" selected>English (UK/US)</option>
+            <option value="de">Deutsch (German 🇩🇪)</option>
+            <option value="fr">Français (French 🇫🇷)</option>
+            <option value="it">Italiano (Italian 🇮🇹)</option>
+          </select>
+        </div>
+        <div class="currency-box">
+          <label for="currencySelect" style="font-weight:600; color:var(--primary-dark);">Currency:</label>
+          <select id="currencySelect" style="background:#fff; border:1px solid var(--border-dark); border-radius:4px; padding:3px 8px; font-size:0.82rem; color:var(--text-main); cursor:pointer;">
+            <option value="EUR" selected>EUR (€)</option>
+            <option value="USD">USD ($)</option>
+            <option value="GBP">GBP (£)</option>
+          </select>
+        </div>
       </div>
     </div>
   </div>
@@ -264,8 +275,8 @@
           <p class="hero-card-desc">Hand-glazed in plum-green celadon with gentle reduction wood firing. Ritual quadrilateral form.</p>
           <div class="hero-card-foot">
             <div id="heroPrice">
-              <span class="price-del">$420.00</span>
-              <span class="price-current">$210.00</span>
+              <span class="price-del">€390.00</span>
+              <span class="price-current">€195.00</span>
             </div>
             <div style="display:flex; gap:8px;">
               <button class="btn btn-secondary btn-sm" onclick="openQuickView(1)">Details</button>

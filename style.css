@@ -197,7 +197,9 @@ body {
 
 .nav {
   display: flex;
-  gap: 30px;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: nowrap;
 }
 
 .nav a {
@@ -216,6 +218,7 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .cart-btn {
@@ -578,6 +581,14 @@ body {
   display: flex;
   flex-direction: column;
   flex: 1;
+  justify-content: space-between;
+}
+
+.product-price-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
 }
 
 .product-meta {
@@ -1198,7 +1209,7 @@ body {
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1120px) {
   .nav {
     display: none;
   }
@@ -2534,3 +2545,51 @@ body {
   }
 }
 
+
+
+/* Additional Layout Alignment & Polishing */
+.header-inner {
+  gap: 16px;
+}
+
+.brand {
+  flex-shrink: 0;
+}
+
+.cart-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.product-card-btns {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #f0ece2;
+  padding-top: 14px;
+  margin-top: auto;
+}
+
+@media (max-width: 540px) {
+  .header-inner {
+    gap: 8px;
+  }
+  .header-right {
+    gap: 6px;
+  }
+  .currency-toggle-btn {
+    padding: 3px 6px;
+    font-size: 0.7rem;
+  }
+  .cart-btn {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+}

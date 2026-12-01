@@ -422,30 +422,8 @@ function handleVipSubscribe(e) {
   updateCartUI();
 }
 
-// Social Proof Toast Notification
-const RECENT_ORDERS = [
-  { name: 'Arthur L. from Brussels, Belgium', item: 'Pair of Cong-Shaped Celadon Vases' },
-  { name: 'Julian V. from Zurich, Switzerland', item: 'Ru-Kiln Sky-Blue Brush Washer' },
-  { name: 'Dr. Edward S. from London, UK', item: 'Imperial Guan-Kiln Shallow Basin' },
-  { name: 'Claire D. from Paris, France', item: 'Carved Lotus Petal Celadon Tea Bowl' },
-  { name: 'Eleanor M. from New York, USA', item: 'Southern Song Celadon Wine Ewer' }
-];
-let toastTimer = null;
-
-function showNextSocialProof() {
-  const toast = document.getElementById('socialProofToast');
-  if (!toast) return;
-
-  const order = RECENT_ORDERS[Math.floor(Math.random() * RECENT_ORDERS.length)];
-  document.getElementById('socialProofName').textContent = order.name;
-  document.getElementById('socialProofItem').textContent = 'Acquired ' + order.item;
-
-  toast.classList.add('show');
-  setTimeout(() => {
-    toast.classList.remove('show');
-  }, 6000);
-}
-
+// Social Proof Toast (Disabled - Only real orders when verified)
+function showNextSocialProof() {}
 function closeToast() {
   document.getElementById('socialProofToast')?.classList.remove('show');
 }
@@ -677,9 +655,5 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
-  // Social Proof Toast interval (starts after 7s, runs every 24s)
-  setTimeout(() => {
-    showNextSocialProof();
-    setInterval(showNextSocialProof, 24000);
-  }, 7000);
+  // Social proof toast deactivated
 });

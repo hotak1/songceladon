@@ -302,9 +302,9 @@
           <span>🛡️</span> <span>已啟用 Google Authenticator 雙重驗證</span>
         </div>
         <label style="display:block; font-size:12px; margin-bottom:6px; font-weight:600;">Google 2FA 六位動態碼</label>
-        <input type="text" id="wp2faTokenInput" class="large-text" maxlength="6" placeholder="000000" style="margin-bottom:16px; width:100%; box-sizing:border-box; font-size:20px; letter-spacing:4px; text-align:center; font-family:monospace;" autocomplete="one-time-code">
+        <input type="text" id="wp2faTokenInput" class="large-text" maxlength="6" placeholder="000000" style="margin-bottom:16px; width:100%; box-sizing:border-box; font-size:20px; letter-spacing:4px; text-align:center; font-family:monospace;" autocomplete="one-time-code" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyAndComplete2FALogin();}" autofocus>
         <button type="button" class="button button-primary" id="wpVerify2faBtn" onclick="verifyAndComplete2FALogin()" style="width:100%; justify-content:center; padding:8px; margin-bottom:8px;">驗證並進入後台</button>
-        <button type="button" class="button" onclick="cancel2FALogin()" style="width:100%; justify-content:center; padding:6px; font-size:12px;">返回密碼輸入</button>
+        
       </div>
 
       <p style="font-size:11px; color:#888; text-align:center; margin-top:14px;">WordPress 風格無代碼內容管理系統</p>
@@ -2097,7 +2097,7 @@
             updateText.innerHTML = `
               <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#008a20; box-shadow:0 0 6px rgba(0,138,32,0.6);"></span>
               <span style="color:#1d2327; font-weight:600;">Cloudflare 邊緣數據即時同步</span>
-              <span style="color:#646970; font-size:11px;">(快照: ${timeStr} | 已更新: ${localNow})</span>
+              <span style="color:#646970; font-size:11px;">(數據時間: ${timeStr})</span>
             `;
           }
         } catch (err) {

@@ -287,7 +287,7 @@
   <div id="wp-login-screen">
     <div class="wp-login-logo">🏺</div>
     <div class="wp-login-form">
-      <h2 style="font-size:16px; margin-bottom:16px; font-weight:600; text-align:center;">登入 Song Celadon CMS</h2>
+      <h2 id="loginTitle" style="font-size:16px; margin-bottom:16px; font-weight:600; text-align:center;">登入 SONG.CELADON CMS</h2>
       <label style="display:block; font-size:12px; margin-bottom:6px;">管理密碼</label>
       <input type="password" id="wpPasswordInput" class="large-text" placeholder="請輸入管理員密碼" style="margin-bottom:16px;" autofocus>
       <button class="button button-primary" id="wpLoginBtn" style="width:100%; justify-content:center; padding:8px;">登入控制台</button>
@@ -300,11 +300,11 @@
     <div class="wpbar-left">
       <a href="https://songceladon.com" target="_blank" class="wp-site-icon">
         <span>🏺</span>
-        <span>Song Celadon 官方網站</span>
+        <span id="adminBarSiteName">SONG.CELADON 官方網站</span>
       </a>
       <span>▾ 查看前台</span>
       <span style="color:#a7aaad;">|</span>
-      <span>💬 客服: cs@songceladon.com</span>
+      <span id="adminBarCsEmail">💬 客服: cs@songceladon.com</span>
     </div>
     <div class="wpbar-right">
       <span id="syncStatus" style="color:#a7aaad;">狀態: 已與雲端同步</span>
@@ -1129,6 +1129,27 @@
       setTimeout(() => { n.style.display = 'none'; }, 5000);
     }
 
+    // Apply settings immediately to Admin UI elements and Document Title
+    function applySettingsToAdminUI(siteTitle, adminEmail) {
+      const title = siteTitle || document.getElementById('wpSiteTitle')?.value?.trim() || 'SONG.CELADON';
+      const email = adminEmail || document.getElementById('wpAdminEmail')?.value?.trim() || 'cs@songceladon.com';
+
+      // Update Admin Portal tab title
+      document.title = `${title} ‹ Admin Portal`;
+
+      // Update Admin Bar top site name
+      const barName = document.getElementById('adminBarSiteName');
+      if (barName) barName.textContent = `${title} 官方網站`;
+
+      // Update Login heading if visible
+      const loginH = document.getElementById('loginTitle');
+      if (loginH) loginH.textContent = `登入 ${title} CMS`;
+
+      // Update Admin Bar CS email
+      const barEmail = document.getElementById('adminBarCsEmail');
+      if (barEmail) barEmail.textContent = `💬 客服: ${email}`;
+    }
+
     // Settings persistence (Local & Remote)
     function saveLocalSettings() {
       const settings = {
@@ -1138,12 +1159,14 @@
         returnPolicy: document.getElementById('wpReturnPolicy')?.value?.trim() || '30-Day Guaranteed Returns'
       };
       localStorage.setItem('song_celadon_settings', JSON.stringify(settings));
+      applySettingsToAdminUI(settings.siteTitle, settings.adminEmail);
+
       const statusEl = document.getElementById('settingsSaveStatus');
       if (statusEl) {
         statusEl.style.display = 'inline';
         setTimeout(() => { statusEl.style.display = 'none'; }, 4000);
       }
-      alert('設定已暫存！請點擊右上角「儲存並發布上線」以同步更新至主網站！');
+      alert('設定已儲存至管理後台！請點擊右上角「儲存並發布上線」以同步更新至前台主網站！');
     }
 
     function loadLocalSettings() {
@@ -1155,8 +1178,14 @@
           if (s.adminEmail && document.getElementById('wpAdminEmail')) document.getElementById('wpAdminEmail').value = s.adminEmail;
           if (s.paypalAccount && document.getElementById('wpPaypalAccount')) document.getElementById('wpPaypalAccount').value = s.paypalAccount;
           if (s.returnPolicy && document.getElementById('wpReturnPolicy')) document.getElementById('wpReturnPolicy').value = s.returnPolicy;
+          applySettingsToAdminUI(s.siteTitle, s.adminEmail);
+        } else {
+          applySettingsToAdminUI();
         }
       } catch (e) {
+        console.warn('Error loading settings', e);
+      }
+    } catch (e) {
         console.warn('Error loading settings', e);
       }
     }
@@ -1206,22 +1235,17 @@
           throw new Error('Failed to update products.json');
         }
 
-        // 3. Sync Site Title to index.html if necessary
+        // 3. Sync Site Title & Admin Email to index.html and admin/index.html on GitHub
         try {
+          // A. Sync to main index.html
           const indexUrl = `https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/index.html`;
           const indexGetRes = await fetch(indexUrl, {
-            headers: {
-              'Authorization': 'token ' + token,
-              'Accept': 'application/vnd.github.v3+json'
-            }
+            headers: { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github.v3+json' }
           });
           if (indexGetRes.ok) {
             const indexData = await indexGetRes.json();
             const currentHtml = decodeURIComponent(escape(atob(indexData.content.replace(/\s/g, ''))));
-            
-            // Check if title or brand needs update
             let updatedHtml = currentHtml;
-            // replace brand-name tags and title
             updatedHtml = updatedHtml.replace(/(<span class="brand-name"[^>]*>)(.*?)(<\/span>)/gi, `$1${siteTitle}$3`);
             updatedHtml = updatedHtml.replace(/(<title>)(.*?)( \| Imperial Chinese Celadon Porcelain)/gi, `$1${siteTitle}$3`);
             updatedHtml = updatedHtml.replace(/(content=")(.*?)( \| Imperial Chinese Celadon)/gi, `$1${siteTitle}$3`);
@@ -1230,15 +1254,37 @@
               const encodedHtml = btoa(unescape(encodeURIComponent(updatedHtml)));
               await fetch(indexUrl, {
                 method: 'PUT',
-                headers: {
-                  'Authorization': 'token ' + token,
-                  'Accept': 'application/vnd.github.v3+json',
-                  'Content-Type': 'application/json'
-                },
+                headers: { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                   message: `CMS: sync site title '${siteTitle}' to index.html`,
                   content: encodedHtml,
                   sha: indexData.sha
+                })
+              });
+            }
+          }
+
+          // B. Sync to admin/index.html default value on GitHub
+          const adminUrl = `https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/admin/index.html`;
+          const adminGetRes = await fetch(adminUrl, {
+            headers: { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github.v3+json' }
+          });
+          if (adminGetRes.ok) {
+            const adminData = await adminGetRes.json();
+            const currentAdminHtml = decodeURIComponent(escape(atob(adminData.content.replace(/\s/g, ''))));
+            let updatedAdminHtml = currentAdminHtml;
+            updatedAdminHtml = updatedAdminHtml.replace(/(id="wpSiteTitle" class="regular-text" value=")(.*?)(")/gi, `$1${siteTitle}$3`);
+            updatedAdminHtml = updatedAdminHtml.replace(/(<title>)(.*?)( ‹ Admin Portal<\/title>)/gi, `$1${siteTitle}$3`);
+
+            if (updatedAdminHtml !== currentAdminHtml) {
+              const encodedAdminHtml = btoa(unescape(encodeURIComponent(updatedAdminHtml)));
+              await fetch(adminUrl, {
+                method: 'PUT',
+                headers: { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  message: `CMS: sync site title '${siteTitle}' to admin portal`,
+                  content: encodedAdminHtml,
+                  sha: adminData.sha
                 })
               });
             }
@@ -1260,6 +1306,14 @@
 
     checkLogin();
     loadLocalSettings();
+    // Live title preview on typing in admin portal
+    document.getElementById('wpSiteTitle')?.addEventListener('input', (e) => {
+      applySettingsToAdminUI(e.target.value);
+    });
+    document.getElementById('wpAdminEmail')?.addEventListener('input', (e) => {
+      applySettingsToAdminUI(null, e.target.value);
+    });
+
     fetchProducts();
   
 

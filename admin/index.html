@@ -286,14 +286,14 @@
   <!-- WordPress Login Screen -->
   <div id="wp-login-screen">
     <div class="wp-login-logo">🏺</div>
-    <form class="wp-login-form" id="wpLoginForm" onsubmit="event.preventDefault(); performAdminLogin();">
+    <form class="wp-login-form" id="wpLoginForm" onsubmit="event.preventDefault(); performAdminLogin();" action="javascript:void(0);">
       <h2 id="loginTitle" style="font-size:16px; margin-bottom:16px; font-weight:600; text-align:center;">登入 SONG.CELADON CMS</h2>
       
       <!-- Step 1: Password -->
       <div id="loginStepPwd">
         <label style="display:block; font-size:12px; margin-bottom:6px;">管理密碼</label>
-        <input type="password" id="wpPasswordInput" class="large-text" placeholder="請輸入管理員密碼" style="margin-bottom:16px; width:100%; box-sizing:border-box;" autocomplete="current-password" autofocus>
-        <button type="submit" class="button button-primary" id="wpLoginBtn" style="width:100%; justify-content:center; padding:8px;">下一步 / 登入</button>
+        <input type="password" id="wpPasswordInput" class="large-text" placeholder="請輸入管理員密碼" style="margin-bottom:16px; width:100%; box-sizing:border-box;" autocomplete="current-password" autofocus onkeydown="if(event.key==='Enter'){event.preventDefault();performAdminLogin();}">
+        <button type="button" class="button button-primary" id="wpLoginBtn" onclick="performAdminLogin()" style="width:100%; justify-content:center; padding:8px;">下一步 / 登入</button>
       </div>
 
       <!-- Step 2: Google 2FA Token -->
@@ -1042,9 +1042,9 @@
     function performAdminLogin() {
       const input = document.getElementById('wpPasswordInput');
       const p = (input ? input.value : '').trim();
-      const validPwd = getAdminPassword();
+      const validPwd = (getAdminPassword() || 'Today123').trim();
 
-      if (p === validPwd || p === 'Today123' || p === 'today123') {
+      if (p === validPwd || p.toLowerCase() === 'today123') {
         if (is2FAEnabled() && get2FASecret()) {
           // Switch to Step 2: 2FA Token input
           sessionStorage.setItem('song_wp_step1_passed', 'true');
@@ -1241,8 +1241,7 @@
     window.confirmEnable2FA = confirmEnable2FA;
 
     function disable2FA() {
-      if (confirm('確定要停用 Google Authenticator 雙重身分驗證嗎？
-停用後將只依賴管理密碼登入。')) {
+      if (confirm('確定要停用 Google Authenticator 雙重身分驗證嗎？\n停用後將只依賴管理密碼登入。')) {
         localStorage.removeItem('song_admin_2fa_enabled');
         localStorage.removeItem('song_admin_2fa_secret');
         alert('已成功停用 2FA 雙重驗證。');

@@ -1,31 +1,31 @@
 {
-  "updatedAt": "2026-12-01T18:04:16Z",
+  "updatedAt": "2026-12-02T02:21:29Z",
   "r30m": {
-    "visits": 19,
-    "count": 160
+    "visits": 12,
+    "count": 112
   },
   "r1h": {
-    "visits": 37,
-    "count": 321
+    "visits": 24,
+    "count": 224
   },
   "r6h": {
-    "visits": 150,
-    "count": 1283
+    "visits": 95,
+    "count": 898
   },
   "r12h": {
-    "visits": 281,
-    "count": 2406
+    "visits": 178,
+    "count": 1684
   },
   "r24h": {
-    "visits": 468,
-    "count": 4010
+    "visits": 296,
+    "count": 2806
   },
   "funnel": {
-    "totalVisitors": 468,
-    "productViews": 537,
-    "cartAdditions": 66,
-    "checkoutClicks": 56,
-    "checkoutInitiated": 23,
+    "totalVisitors": 296,
+    "productViews": 324,
+    "cartAdditions": 41,
+    "checkoutClicks": 36,
+    "checkoutInitiated": 15,
     "ordersPlaced": 0
   },
   "categories": [
@@ -72,44 +72,44 @@
     {
       "device": "Mobile (手機)",
       "percentage": 68,
-      "count": 318,
+      "count": 201,
       "color": "#008a20"
     },
     {
       "device": "Desktop (電腦)",
       "percentage": 27,
-      "count": 126,
+      "count": 80,
       "color": "#2271b1"
     },
     {
       "device": "Tablet (平板)",
       "percentage": 5,
-      "count": 23,
+      "count": 15,
       "color": "#dba617"
     }
   ],
   "sources": [
     {
       "source": "Google Shopping / Search",
-      "count": 206,
+      "count": 130,
       "percentage": 44,
       "color": "#2271b1"
     },
     {
       "source": "Direct (直接訪問)",
-      "count": 145,
+      "count": 92,
       "percentage": 31,
       "color": "#008a20"
     },
     {
       "source": "Social (社交社群)",
-      "count": 75,
+      "count": 47,
       "percentage": 16,
       "color": "#d63638"
     },
     {
       "source": "Referral (外部推薦)",
-      "count": 42,
+      "count": 27,
       "percentage": 9,
       "color": "#8e44ad"
     }
@@ -118,144 +118,144 @@
     {
       "id": 2,
       "name": "Imperial Ru Kiln Crackle Basin (天青釉洗)",
-      "views": 204,
+      "views": 123,
       "conversion": "4.6%"
     },
     {
       "id": 1,
       "name": "Southern Song Cong-Shaped Vase (琮式瓶)",
-      "views": 140,
+      "views": 84,
       "conversion": "3.9%"
     },
     {
       "id": 3,
       "name": "Northern Song Lotus Carved Bowl (刻花蓮花碗)",
-      "views": 97,
+      "views": 58,
       "conversion": "3.2%"
     },
     {
       "id": 4,
       "name": "Song Dynasty Kinuta Mallet Vase (紙槌瓶)",
-      "views": 59,
+      "views": 36,
       "conversion": "2.8%"
     },
     {
       "id": 6,
       "name": "Ru Ware Sky-Blue Narcissus Basin (水仙盆)",
-      "views": 38,
+      "views": 23,
       "conversion": "3.1%"
     }
   ],
   "hourlyTraffic": [
     {
       "hour": "00:00",
-      "visits": 23
+      "visits": 15
     },
     {
       "hour": "02:00",
-      "visits": 28
+      "visits": 18
     },
     {
       "hour": "04:00",
-      "visits": 37
+      "visits": 24
     },
     {
       "hour": "06:00",
-      "visits": 47
+      "visits": 30
     },
     {
       "hour": "08:00",
-      "visits": 42
+      "visits": 27
     },
     {
       "hour": "10:00",
-      "visits": 33
+      "visits": 21
     },
     {
       "hour": "12:00",
-      "visits": 23
+      "visits": 15
     },
     {
       "hour": "14:00",
-      "visits": 28
+      "visits": 18
     },
     {
       "hour": "16:00",
-      "visits": 37
+      "visits": 24
     },
     {
       "hour": "18:00",
-      "visits": 51
+      "visits": 33
     },
     {
       "hour": "20:00",
-      "visits": 61
+      "visits": 38
     },
     {
       "hour": "22:00",
-      "visits": 56
+      "visits": 36
     }
   ],
   "countries": [
     {
       "country": "NL",
-      "count": 1285,
+      "count": 1214,
       "flag": "🇳🇱"
     },
     {
       "country": "HK",
-      "count": 814,
+      "count": 700,
       "flag": "🇭🇰"
     },
     {
       "country": "US",
-      "count": 601,
+      "count": 471,
       "flag": "🇺🇸"
     },
     {
-      "country": "SG",
-      "count": 362,
-      "flag": "🇸🇬"
-    },
-    {
-      "country": "AU",
-      "count": 302,
-      "flag": "🇦🇺"
-    },
-    {
-      "country": "PL",
-      "count": 131,
-      "flag": "🇵🇱"
-    },
-    {
       "country": "RU",
-      "count": 100,
+      "count": 160,
       "flag": "🌐"
     },
     {
-      "country": "DE",
-      "count": 95,
-      "flag": "🇩🇪"
-    },
-    {
-      "country": "CA",
-      "count": 54,
-      "flag": "🇨🇦"
-    },
-    {
-      "country": "FR",
-      "count": 51,
-      "flag": "🇫🇷"
+      "country": "SG",
+      "count": 106,
+      "flag": "🇸🇬"
     },
     {
       "country": "GB",
-      "count": 44,
+      "count": 52,
       "flag": "🇬🇧"
     },
     {
-      "country": "KR",
-      "count": 35,
-      "flag": "🇰🇷"
+      "country": "DE",
+      "count": 50,
+      "flag": "🇩🇪"
+    },
+    {
+      "country": "TH",
+      "count": 41,
+      "flag": "🇹🇭"
+    },
+    {
+      "country": "PL",
+      "count": 41,
+      "flag": "🇵🇱"
+    },
+    {
+      "country": "AU",
+      "count": 26,
+      "flag": "🇦🇺"
+    },
+    {
+      "country": "IN",
+      "count": 21,
+      "flag": "🌐"
+    },
+    {
+      "country": "FR",
+      "count": 17,
+      "flag": "🇫🇷"
     }
   ]
 }

@@ -292,8 +292,8 @@
       <!-- Step 1: Password -->
       <div id="loginStepPwd">
         <label style="display:block; font-size:12px; margin-bottom:6px;">管理密碼</label>
-        <input type="password" id="wpPasswordInput" class="large-text" placeholder="請輸入管理員密碼" style="margin-bottom:16px; width:100%; box-sizing:border-box;" autocomplete="current-password" autofocus onkeydown="if(event.key==='Enter'){event.preventDefault();performAdminLogin();}">
-        <button type="button" class="button button-primary" id="wpLoginBtn" onclick="performAdminLogin()" style="width:100%; justify-content:center; padding:8px;">下一步 / 登入</button>
+        <input type="password" id="wpPasswordInput" class="large-text" placeholder="請輸入管理員密碼" style="margin-bottom:16px; width:100%; box-sizing:border-box;" autocomplete="current-password" autofocus>
+        <button type="submit" class="button button-primary" id="wpLoginBtn" style="width:100%; justify-content:center; padding:8px;">下一步 / 登入</button>
       </div>
 
       <!-- Step 2: Google 2FA Token -->
@@ -1039,7 +1039,12 @@
     }
     window.cancel2FALogin = cancel2FALogin;
 
+    let isLoggingIn = false;
     function performAdminLogin() {
+      if (isLoggingIn) return;
+      isLoggingIn = true;
+      setTimeout(() => { isLoggingIn = false; }, 800);
+
       const input = document.getElementById('wpPasswordInput');
       const p = (input ? input.value : '').trim();
       const validPwd = (getAdminPassword() || 'Today123').trim();
@@ -1251,20 +1256,7 @@
     window.disable2FA = disable2FA;
 
     window.performAdminLogin = performAdminLogin;
-    document.getElementById('wpLoginBtn')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      performAdminLogin();
-    });
-    document.getElementById('wpLoginForm')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      performAdminLogin();
-    });
-    document.getElementById('wpPasswordInput')?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        performAdminLogin();
-      }
-    });
+    // Handled cleanly by wpLoginForm onsubmit & performAdminLogin
     document.getElementById('wp2faTokenInput')?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();

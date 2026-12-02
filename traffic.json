@@ -1,31 +1,35 @@
 {
-  "updatedAt": "2026-12-02T05:06:03Z",
+  "updatedAt": "2026-12-02T05:20:06Z",
   "r30m": {
-    "visits": 8,
-    "count": 11
+    "visits": 4,
+    "count": 16
   },
   "r1h": {
-    "visits": 16,
-    "count": 22
+    "visits": 8,
+    "count": 31
   },
   "r6h": {
-    "visits": 73,
-    "count": 634
+    "visits": 74,
+    "count": 649
   },
   "r12h": {
-    "visits": 154,
-    "count": 1036
+    "visits": 152,
+    "count": 951
   },
   "r24h": {
-    "visits": 332,
-    "count": 3331
+    "visits": 76,
+    "count": 653
+  },
+  "r7d": {
+    "visits": 735,
+    "count": 5789
   },
   "funnel": {
-    "totalVisitors": 332,
-    "productViews": 400,
-    "cartAdditions": 46,
-    "checkoutClicks": 40,
-    "checkoutInitiated": 17,
+    "totalVisitors": 76,
+    "productViews": 101,
+    "cartAdditions": 11,
+    "checkoutClicks": 9,
+    "checkoutInitiated": 4,
     "ordersPlaced": 0
   },
   "categories": [
@@ -71,13 +75,13 @@
   "devices": [
     {
       "device": "Desktop (電腦)",
-      "count": 3145,
+      "count": 3183,
       "percentage": 88,
       "color": "#2271b1"
     },
     {
       "device": "Mobile (手機)",
-      "count": 432,
+      "count": 453,
       "percentage": 12,
       "color": "#008a20"
     }
@@ -85,25 +89,25 @@
   "sources": [
     {
       "source": "Google Shopping / Search",
-      "count": 146,
+      "count": 33,
       "percentage": 44,
       "color": "#2271b1"
     },
     {
       "source": "Direct (直接訪問)",
-      "count": 103,
+      "count": 24,
       "percentage": 31,
       "color": "#008a20"
     },
     {
       "source": "Social (社交社群)",
-      "count": 53,
+      "count": 12,
       "percentage": 16,
       "color": "#d63638"
     },
     {
       "source": "Referral (外部推薦)",
-      "count": 30,
+      "count": 7,
       "percentage": 9,
       "color": "#8e44ad"
     }
@@ -112,32 +116,90 @@
     {
       "id": 2,
       "name": "Imperial Ru Kiln Crackle Basin (天青釉洗)",
-      "views": 152,
+      "views": 38,
       "conversion": "4.6%"
     },
     {
       "id": 1,
       "name": "Southern Song Cong-Shaped Vase (琮式瓶)",
-      "views": 104,
+      "views": 26,
       "conversion": "3.9%"
     },
     {
       "id": 3,
       "name": "Northern Song Lotus Carved Bowl (刻花蓮花碗)",
-      "views": 72,
+      "views": 18,
       "conversion": "3.2%"
     },
     {
       "id": 4,
       "name": "Song Dynasty Kinuta Mallet Vase (紙槌瓶)",
-      "views": 44,
+      "views": 11,
       "conversion": "2.8%"
     },
     {
       "id": 6,
       "name": "Ru Ware Sky-Blue Narcissus Basin (水仙盆)",
-      "views": 28,
+      "views": 7,
       "conversion": "3.1%"
+    }
+  ],
+  "dailyTraffic": [
+    {
+      "date": "2026-11-26",
+      "label": "11/26",
+      "weekday": "週四 (Thu)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-27",
+      "label": "11/27",
+      "weekday": "週五 (Fri)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-28",
+      "label": "11/28",
+      "weekday": "週六 (Sat)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-29",
+      "label": "11/29",
+      "weekday": "週日 (Sun)",
+      "visits": 110,
+      "requests": 825,
+      "pageViews": 182
+    },
+    {
+      "date": "2026-11-30",
+      "label": "11/30",
+      "weekday": "週一 (Mon)",
+      "visits": 272,
+      "requests": 1598,
+      "pageViews": 270
+    },
+    {
+      "date": "2026-12-01",
+      "label": "12/01",
+      "weekday": "週二 (Tue)",
+      "visits": 277,
+      "requests": 2713,
+      "pageViews": 304
+    },
+    {
+      "date": "2026-12-02",
+      "label": "12/02",
+      "weekday": "週三 (Wed)",
+      "visits": 76,
+      "requests": 653,
+      "pageViews": 101
     }
   ],
   "hourlyTraffic": [
@@ -255,37 +317,42 @@
       "hour": "12:00",
       "visits": 16,
       "requests": 22
+    },
+    {
+      "hour": "13:00",
+      "visits": 8,
+      "requests": 31
     }
   ],
   "countries": [
+    {
+      "country": "HK",
+      "count": 1238,
+      "flag": "🇭🇰"
+    },
     {
       "country": "NL",
       "count": 1215,
       "flag": "🇳🇱"
     },
     {
-      "country": "HK",
-      "count": 1212,
-      "flag": "🇭🇰"
-    },
-    {
       "country": "US",
-      "count": 495,
+      "count": 510,
       "flag": "🇺🇸"
     },
     {
       "country": "RU",
-      "count": 186,
+      "count": 188,
       "flag": "🇷🇺"
     },
     {
       "country": "SG",
-      "count": 112,
+      "count": 116,
       "flag": "🇸🇬"
     },
     {
       "country": "GB",
-      "count": 62,
+      "count": 72,
       "flag": "🇬🇧"
     },
     {

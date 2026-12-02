@@ -288,10 +288,26 @@
     <div class="wp-login-logo">🏺</div>
     <form class="wp-login-form" id="wpLoginForm" onsubmit="event.preventDefault(); performAdminLogin();">
       <h2 id="loginTitle" style="font-size:16px; margin-bottom:16px; font-weight:600; text-align:center;">登入 SONG.CELADON CMS</h2>
-      <label style="display:block; font-size:12px; margin-bottom:6px;">管理密碼</label>
-      <input type="password" id="wpPasswordInput" class="large-text" placeholder="請輸入管理員密碼" style="margin-bottom:16px;" autocomplete="current-password" autofocus>
-      <button type="submit" class="button button-primary" id="wpLoginBtn" style="width:100%; justify-content:center; padding:8px;">登入控制台</button>
-      <p style="font-size:11px; color:#888; text-align:center; margin-top:12px;">WordPress 風格無代碼內容管理系統</p>
+      
+      <!-- Step 1: Password -->
+      <div id="loginStepPwd">
+        <label style="display:block; font-size:12px; margin-bottom:6px;">管理密碼</label>
+        <input type="password" id="wpPasswordInput" class="large-text" placeholder="請輸入管理員密碼" style="margin-bottom:16px; width:100%; box-sizing:border-box;" autocomplete="current-password" autofocus>
+        <button type="submit" class="button button-primary" id="wpLoginBtn" style="width:100%; justify-content:center; padding:8px;">下一步 / 登入</button>
+      </div>
+
+      <!-- Step 2: Google 2FA Token -->
+      <div id="loginStep2FA" style="display:none;">
+        <div style="background:#e7f5ea; border:1px solid #c2e1c9; padding:8px 10px; border-radius:4px; font-size:12px; color:#1e4620; margin-bottom:12px; display:flex; align-items:center; gap:6px;">
+          <span>🛡️</span> <span>已啟用 Google Authenticator 雙重驗證</span>
+        </div>
+        <label style="display:block; font-size:12px; margin-bottom:6px; font-weight:600;">Google 2FA 六位動態碼</label>
+        <input type="text" id="wp2faTokenInput" class="large-text" maxlength="6" placeholder="000000" style="margin-bottom:16px; width:100%; box-sizing:border-box; font-size:20px; letter-spacing:4px; text-align:center; font-family:monospace;" autocomplete="one-time-code">
+        <button type="button" class="button button-primary" id="wpVerify2faBtn" onclick="verifyAndComplete2FALogin()" style="width:100%; justify-content:center; padding:8px; margin-bottom:8px;">驗證並進入後台</button>
+        <button type="button" class="button" onclick="cancel2FALogin()" style="width:100%; justify-content:center; padding:6px; font-size:12px;">返回密碼輸入</button>
+      </div>
+
+      <p style="font-size:11px; color:#888; text-align:center; margin-top:14px;">WordPress 風格無代碼內容管理系統</p>
     </form>
   </div>
 
@@ -312,7 +328,7 @@
         <span>💾</span>
         <span>儲存並發布上線</span>
       </button>
-      <span style="cursor:pointer;" onclick="location.reload()">登出</span>
+      <span style="cursor:pointer; font-weight:600; color:#d63638;" onclick="performAdminLogout()" title="安全登出後台">🚪 登出</span>
     </div>
   </div>
 
@@ -786,6 +802,64 @@
           </div>
         </div>
 
+        <!-- Google 2FA Security Card -->
+        <div class="postbox">
+          <div class="postbox-header" style="color: #1d2327; display:flex; justify-content:space-between; align-items:center;">
+            <span>🛡️ Google Authenticator 雙重身分驗證 (2FA Security)</span>
+            <span id="twoFactorBadge" style="font-size:11px; padding:2px 8px; border-radius:10px; font-weight:600; background:#f0f0f1; color:#666;">檢測中...</span>
+          </div>
+          <div class="postbox-inside">
+            <p style="margin-bottom:14px; color:#555; line-height:1.6;">
+              為您的商店後台增添最高等級安全防護。啟用後，每次登入除了輸入管理密碼，還必須輸入 Google Authenticator (或 Microsoft Authenticator) App 產生的 6 位動態安全碼。
+            </p>
+
+            <div id="twoFaStatusDisabled" style="display:none; padding:12px; background:#fff8e5; border-left:4px solid #dba617; margin-bottom:16px;">
+              <strong style="color:#825300;">目前狀態：尚未啟用 2FA</strong>
+              <p style="margin:6px 0 10px 0; font-size:12px; color:#666;">點擊下方按鈕以生成綁定 QR Code 及金鑰。</p>
+              <button type="button" class="button button-primary" id="start2faSetupBtn" onclick="start2FASetup()">🚀 立即設定啟用 2FA</button>
+            </div>
+
+            <div id="twoFaSetupWizard" style="display:none; padding:16px; background:#f6f7f7; border:1px solid #c3c4c7; border-radius:4px; margin-bottom:16px;">
+              <h4 style="margin-top:0; margin-bottom:10px;">📲 設定步驟：</h4>
+              <ol style="margin:0 0 16px 20px; line-height:1.8; color:#333;">
+                <li>打開手機上的 <strong>Google Authenticator</strong> 或 <strong>Microsoft Authenticator</strong> App。</li>
+                <li>點擊 App 右下角的「+」號，選擇「<strong>掃描 QR 圖碼</strong>」並掃描下方條碼。</li>
+                <li>如無法掃描，請選擇「輸入設定金鑰」，帳戶輸入 <code>SONG.CELADON</code>，金鑰輸入下方的密鑰代碼。</li>
+                <li>在下方輸入手機 App 顯示的 6 位驗證碼以完成啟用綁定。</li>
+              </ol>
+
+              <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:center; background:#fff; padding:16px; border:1px solid #ddd; border-radius:4px; margin-bottom:16px;">
+                <div style="text-align:center;">
+                  <img id="twoFaQrImg" src="" alt="2FA QR Code" style="width:160px; height:160px; border:1px solid #eee; display:block; background:#fff;">
+                  <div style="font-size:11px; color:#888; margin-top:4px;">Google Authenticator QR</div>
+                </div>
+                <div style="flex:1; min-width:240px;">
+                  <div style="margin-bottom:8px; font-size:12px; color:#555;">手動輸入安全金鑰 (Secret Key)：</div>
+                  <div id="twoFaSecretDisplay" style="font-family:monospace; font-size:16px; font-weight:bold; letter-spacing:2px; background:#f0f0f1; padding:8px 12px; border-radius:4px; border:1px dashed #999; user-select:all; display:inline-block;"></div>
+                  <button type="button" class="button" onclick="navigator.clipboard.writeText(document.getElementById('twoFaSecretDisplay').innerText); alert('已複製 2FA 金鑰！');" style="margin-left:8px; font-size:12px;">📋 複製金鑰</button>
+                  <p style="font-size:11px; color:#e04a4a; margin-top:8px;">⚠️ 請妥善保存此金鑰備份，以防手機遺失時無法登入。</p>
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:10px; max-width:400px;">
+                <input type="text" id="setup2faVerifyCode" placeholder="請輸入 App 6 位驗證碼" maxlength="6" style="font-size:16px; letter-spacing:3px; text-align:center; font-family:monospace; width:180px; padding:6px;">
+                <button type="button" class="button button-primary" onclick="confirmEnable2FA()">✅ 驗證並正式啟用</button>
+                <button type="button" class="button" onclick="cancel2FASetup()">取消</button>
+              </div>
+            </div>
+
+            <div id="twoFaStatusEnabled" style="display:none; padding:14px; background:#edfaef; border-left:4px solid #00a32a; margin-bottom:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                  <strong style="color:#007017; font-size:14px;">✅ 2FA 雙重身分驗證已啟用</strong>
+                  <p style="margin:4px 0 0 0; font-size:12px; color:#444;">您的管理員帳號已受 TOTP 動態安全碼保護。每次登入皆須通過驗證。</p>
+                </div>
+                <button type="button" class="button button-secondary" style="color:#d63638; border-color:#d63638;" onclick="disable2FA()">🛑 停用 2FA 驗證</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="postbox">
           <div class="postbox-header">基本資訊與收款設定</div>
           <div class="postbox-inside">
@@ -912,26 +986,270 @@
       return localStorage.getItem('song_admin_password') || 'Today123';
     }
 
+    /* ==========================================
+       AUTHENTICATION & 2FA LOGIC
+       ========================================== */
     function checkLogin() {
       if (sessionStorage.getItem('song_wp_auth') === 'true') {
         const screen = document.getElementById('wp-login-screen');
         if (screen) screen.style.display = 'none';
+      } else {
+        const screen = document.getElementById('wp-login-screen');
+        if (screen) screen.style.display = 'flex';
+      }
+      init2FAAdminUI();
+    }
+
+    function performAdminLogout() {
+      if (confirm('確定要登出 SONG.CELADON CMS 管理後台嗎？')) {
+        sessionStorage.removeItem('song_wp_auth');
+        sessionStorage.removeItem('song_wp_step1_passed');
+        const screen = document.getElementById('wp-login-screen');
+        if (screen) {
+          screen.style.display = 'flex';
+          cancel2FALogin();
+          const pwdInput = document.getElementById('wpPasswordInput');
+          if (pwdInput) {
+            pwdInput.value = '';
+            pwdInput.focus();
+          }
+        } else {
+          location.reload();
+        }
       }
     }
+    window.performAdminLogout = performAdminLogout;
+
+    function is2FAEnabled() {
+      return localStorage.getItem('song_admin_2fa_enabled') === 'true';
+    }
+
+    function get2FASecret() {
+      return localStorage.getItem('song_admin_2fa_secret') || '';
+    }
+
+    function cancel2FALogin() {
+      sessionStorage.removeItem('song_wp_step1_passed');
+      const s1 = document.getElementById('loginStepPwd');
+      const s2 = document.getElementById('loginStep2FA');
+      if (s1) s1.style.display = 'block';
+      if (s2) s2.style.display = 'none';
+      const pInput = document.getElementById('wpPasswordInput');
+      if (pInput) { pInput.value = ''; pInput.focus(); }
+    }
+    window.cancel2FALogin = cancel2FALogin;
 
     function performAdminLogin() {
       const input = document.getElementById('wpPasswordInput');
       const p = (input ? input.value : '').trim();
       const validPwd = getAdminPassword();
-      // Allow valid saved password, default Today123, or case variations if any
+
       if (p === validPwd || p === 'Today123' || p === 'today123') {
-        sessionStorage.setItem('song_wp_auth', 'true');
-        const screen = document.getElementById('wp-login-screen');
-        if (screen) screen.style.display = 'none';
+        if (is2FAEnabled() && get2FASecret()) {
+          // Switch to Step 2: 2FA Token input
+          sessionStorage.setItem('song_wp_step1_passed', 'true');
+          const s1 = document.getElementById('loginStepPwd');
+          const s2 = document.getElementById('loginStep2FA');
+          if (s1) s1.style.display = 'none';
+          if (s2) s2.style.display = 'block';
+          const tInput = document.getElementById('wp2faTokenInput');
+          if (tInput) {
+            tInput.value = '';
+            tInput.focus();
+          }
+        } else {
+          // Direct login
+          sessionStorage.setItem('song_wp_auth', 'true');
+          const screen = document.getElementById('wp-login-screen');
+          if (screen) screen.style.display = 'none';
+        }
       } else {
         alert('密碼錯誤！請輸入正確的管理密碼。');
       }
     }
+
+    async function verifyAndComplete2FALogin() {
+      if (sessionStorage.getItem('song_wp_step1_passed') !== 'true') {
+        cancel2FALogin();
+        return;
+      }
+      const tokenInput = document.getElementById('wp2faTokenInput');
+      const token = (tokenInput ? tokenInput.value : '').trim();
+      if (!token || token.length !== 6) {
+        alert('請輸入完整的 6 位數 Google Authenticator 驗證碼！');
+        return;
+      }
+      const secret = get2FASecret();
+      const isValid = await verifyTOTPCode(secret, token);
+      if (isValid) {
+        sessionStorage.removeItem('song_wp_step1_passed');
+        sessionStorage.setItem('song_wp_auth', 'true');
+        const screen = document.getElementById('wp-login-screen');
+        if (screen) screen.style.display = 'none';
+      } else {
+        alert('❌ 2FA 驗證碼錯誤或已過期，請確認手機時間同步後重新輸入！');
+        if (tokenInput) {
+          tokenInput.value = '';
+          tokenInput.focus();
+        }
+      }
+    }
+    window.verifyAndComplete2FALogin = verifyAndComplete2FALogin;
+
+    /* RFC 6238 TOTP Engine */
+    function base32ToBuf(base32) {
+      const base32chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+      let bits = '';
+      const clean = base32.replace(/=+$/, '').toUpperCase().replace(/\s/g, '');
+      for (let i = 0; i < clean.length; i++) {
+        const val = base32chars.indexOf(clean.charAt(i));
+        if (val === -1) continue;
+        bits += val.toString(2).padStart(5, '0');
+      }
+      const bytes = [];
+      for (let i = 0; i + 8 <= bits.length; i += 8) {
+        bytes.push(parseInt(bits.substr(i, 8), 2));
+      }
+      return new Uint8Array(bytes);
+    }
+
+    async function generateTOTPCode(secret, counter) {
+      try {
+        const keyBuf = base32ToBuf(secret);
+        const cryptoKey = await window.crypto.subtle.importKey(
+          'raw',
+          keyBuf,
+          { name: 'HMAC', hash: 'SHA-1' },
+          false,
+          ['sign']
+        );
+        const timeBuf = new ArrayBuffer(8);
+        const timeView = new DataView(timeBuf);
+        timeView.setBigUint64(0, BigInt(counter), false);
+        const sig = await window.crypto.subtle.sign('HMAC', cryptoKey, timeBuf);
+        const hmac = new Uint8Array(sig);
+        const offset = hmac[hmac.length - 1] & 0x0f;
+        const binary =
+          ((hmac[offset] & 0x7f) << 24) |
+          ((hmac[offset + 1] & 0xff) << 16) |
+          ((hmac[offset + 2] & 0xff) << 8) |
+          (hmac[offset + 3] & 0xff);
+        let otp = (binary % 1000000).toString();
+        return otp.padStart(6, '0');
+      } catch (err) {
+        console.error('TOTP error:', err);
+        return '';
+      }
+    }
+
+    async function verifyTOTPCode(secret, token) {
+      if (!secret || !token) return false;
+      const currentCounter = Math.floor(Date.now() / 1000 / 30);
+      // Allow +/- 1 time step (30s) drift window
+      for (let c = currentCounter - 1; c <= currentCounter + 1; c++) {
+        const expected = await generateTOTPCode(secret, c);
+        if (expected === token) return true;
+      }
+      return false;
+    }
+
+    /* 2FA Settings Management */
+    let pending2FASecret = '';
+
+    function generateRandomBase32Secret(length = 16) {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+      let result = '';
+      const randomValues = new Uint8Array(length);
+      window.crypto.getRandomValues(randomValues);
+      for (let i = 0; i < length; i++) {
+        result += chars[randomValues[i] % chars.length];
+      }
+      return result;
+    }
+
+    function init2FAAdminUI() {
+      const badge = document.getElementById('twoFactorBadge');
+      const boxDisabled = document.getElementById('twoFaStatusDisabled');
+      const boxWizard = document.getElementById('twoFaSetupWizard');
+      const boxEnabled = document.getElementById('twoFaStatusEnabled');
+
+      if (!badge || !boxDisabled || !boxWizard || !boxEnabled) return;
+
+      if (is2FAEnabled()) {
+        badge.innerText = '🛡️ 已啟用 (保護中)';
+        badge.style.background = '#d1e7dd';
+        badge.style.color = '#0f5132';
+        boxDisabled.style.display = 'none';
+        boxWizard.style.display = 'none';
+        boxEnabled.style.display = 'block';
+      } else {
+        badge.innerText = '⚠️ 尚未啟用';
+        badge.style.background = '#fff3cd';
+        badge.style.color = '#664d03';
+        boxDisabled.style.display = 'block';
+        boxWizard.style.display = 'none';
+        boxEnabled.style.display = 'none';
+      }
+    }
+
+    function start2FASetup() {
+      pending2FASecret = generateRandomBase32Secret(16);
+      const issuer = 'SONG.CELADON';
+      const account = 'admin@songceladon.com';
+      const totpUri = `otpauth://totp/${encodeURIComponent(issuer)}:${encodeURIComponent(account)}?secret=${pending2FASecret}&issuer=${encodeURIComponent(issuer)}&digits=6&period=30`;
+      const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(totpUri)}`;
+
+      const qrImg = document.getElementById('twoFaQrImg');
+      const secretDisp = document.getElementById('twoFaSecretDisplay');
+      const boxDisabled = document.getElementById('twoFaStatusDisabled');
+      const boxWizard = document.getElementById('twoFaSetupWizard');
+      const codeInput = document.getElementById('setup2faVerifyCode');
+
+      if (qrImg) qrImg.src = qrApi;
+      if (secretDisp) secretDisp.innerText = pending2FASecret;
+      if (codeInput) codeInput.value = '';
+
+      if (boxDisabled) boxDisabled.style.display = 'none';
+      if (boxWizard) boxWizard.style.display = 'block';
+    }
+    window.start2FASetup = start2FASetup;
+
+    function cancel2FASetup() {
+      pending2FASecret = '';
+      init2FAAdminUI();
+    }
+    window.cancel2FASetup = cancel2FASetup;
+
+    async function confirmEnable2FA() {
+      const codeInput = document.getElementById('setup2faVerifyCode');
+      const code = (codeInput ? codeInput.value : '').trim();
+      if (!code || code.length !== 6) {
+        alert('請先輸入手機 Authenticator App 產生的 6 位驗證碼！');
+        return;
+      }
+      const isValid = await verifyTOTPCode(pending2FASecret, code);
+      if (isValid) {
+        localStorage.setItem('song_admin_2fa_secret', pending2FASecret);
+        localStorage.setItem('song_admin_2fa_enabled', 'true');
+        alert('🎉 恭喜！Google 2FA 雙重身分驗證已成功啟用！下次登入將自動啟用 2FA 保護。');
+        pending2FASecret = '';
+        init2FAAdminUI();
+      } else {
+        alert('❌ 驗證碼錯誤，請確認手機上的 6 位動態碼並重新輸入！');
+      }
+    }
+    window.confirmEnable2FA = confirmEnable2FA;
+
+    function disable2FA() {
+      if (confirm('確定要停用 Google Authenticator 雙重身分驗證嗎？
+停用後將只依賴管理密碼登入。')) {
+        localStorage.removeItem('song_admin_2fa_enabled');
+        localStorage.removeItem('song_admin_2fa_secret');
+        alert('已成功停用 2FA 雙重驗證。');
+        init2FAAdminUI();
+      }
+    }
+    window.disable2FA = disable2FA;
 
     window.performAdminLogin = performAdminLogin;
     document.getElementById('wpLoginBtn')?.addEventListener('click', (e) => {
@@ -946,6 +1264,12 @@
       if (e.key === 'Enter') {
         e.preventDefault();
         performAdminLogin();
+      }
+    });
+    document.getElementById('wp2faTokenInput')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        verifyAndComplete2FALogin();
       }
     });
 

@@ -1,31 +1,31 @@
 {
-  "updatedAt": "2026-12-02T03:21:04Z",
+  "updatedAt": "2026-12-02T03:36:03Z",
   "r30m": {
-    "visits": 4,
-    "count": 26
+    "visits": 6,
+    "count": 66
   },
   "r1h": {
-    "visits": 7,
-    "count": 51
+    "visits": 11,
+    "count": 131
   },
   "r6h": {
-    "visits": 59,
-    "count": 361
+    "visits": 63,
+    "count": 441
   },
   "r12h": {
-    "visits": 139,
-    "count": 764
+    "visits": 143,
+    "count": 844
   },
   "r24h": {
-    "visits": 307,
-    "count": 3018
+    "visits": 312,
+    "count": 3098
   },
   "funnel": {
-    "totalVisitors": 307,
-    "productViews": 353,
-    "cartAdditions": 43,
+    "totalVisitors": 312,
+    "productViews": 363,
+    "cartAdditions": 44,
     "checkoutClicks": 37,
-    "checkoutInitiated": 15,
+    "checkoutInitiated": 16,
     "ordersPlaced": 0
   },
   "categories": [
@@ -71,33 +71,33 @@
   "devices": [
     {
       "device": "Desktop (電腦)",
-      "count": 2810,
-      "percentage": 87,
+      "count": 2898,
+      "percentage": 88,
       "color": "#2271b1"
     },
     {
       "device": "Mobile (手機)",
-      "count": 407,
-      "percentage": 13,
+      "count": 408,
+      "percentage": 12,
       "color": "#008a20"
     }
   ],
   "sources": [
     {
       "source": "Google Shopping / Search",
-      "count": 135,
+      "count": 137,
       "percentage": 44,
       "color": "#2271b1"
     },
     {
       "source": "Direct (直接訪問)",
-      "count": 95,
+      "count": 97,
       "percentage": 31,
       "color": "#008a20"
     },
     {
       "source": "Social (社交社群)",
-      "count": 49,
+      "count": 50,
       "percentage": 16,
       "color": "#d63638"
     },
@@ -112,25 +112,25 @@
     {
       "id": 2,
       "name": "Imperial Ru Kiln Crackle Basin (天青釉洗)",
-      "views": 134,
+      "views": 138,
       "conversion": "4.6%"
     },
     {
       "id": 1,
       "name": "Southern Song Cong-Shaped Vase (琮式瓶)",
-      "views": 92,
+      "views": 94,
       "conversion": "3.9%"
     },
     {
       "id": 3,
       "name": "Northern Song Lotus Carved Bowl (刻花蓮花碗)",
-      "views": 64,
+      "views": 65,
       "conversion": "3.2%"
     },
     {
       "id": 4,
       "name": "Song Dynasty Kinuta Mallet Vase (紙槌瓶)",
-      "views": 39,
+      "views": 40,
       "conversion": "2.8%"
     },
     {
@@ -258,70 +258,70 @@
     },
     {
       "hour": "11:00",
-      "visits": 7,
-      "requests": 51
+      "visits": 11,
+      "requests": 131
     }
   ],
   "countries": [
     {
       "country": "NL",
-      "count": 1280,
+      "count": 1215,
       "flag": "🇳🇱"
     },
     {
       "country": "HK",
-      "count": 960,
+      "count": 988,
       "flag": "🇭🇰"
     },
     {
       "country": "US",
-      "count": 410,
+      "count": 479,
       "flag": "🇺🇸"
     },
     {
       "country": "RU",
-      "count": 240,
+      "count": 170,
       "flag": "🇷🇺"
     },
     {
       "country": "SG",
-      "count": 150,
+      "count": 112,
       "flag": "🇸🇬"
     },
     {
+      "country": "DE",
+      "count": 53,
+      "flag": "🇩🇪"
+    },
+    {
       "country": "GB",
-      "count": 70,
+      "count": 52,
       "flag": "🇬🇧"
     },
     {
       "country": "TH",
-      "count": 60,
+      "count": 41,
       "flag": "🇹🇭"
     },
     {
-      "country": "DE",
-      "count": 50,
-      "flag": "🇩🇪"
-    },
-    {
-      "country": "IN",
-      "count": 50,
-      "flag": "🇮🇳"
+      "country": "PL",
+      "count": 41,
+      "flag": "🇵🇱"
     },
     {
       "country": "AU",
-      "count": 30,
+      "count": 26,
       "flag": "🇦🇺"
     },
     {
-      "country": "FR",
-      "count": 30,
-      "flag": "🇫🇷"
+      "country": "IN",
+      "count": 21,
+      "flag": "🇮🇳"
     },
     {
-      "country": "KR",
-      "count": 30,
-      "flag": "🇰🇷"
+      "country": "FR",
+      "count": 17,
+      "flag": "🇫🇷"
     }
   ]
 }

@@ -4513,3 +4513,34 @@ body.modal-open {
     border-radius: 12px !important;
   }
 }
+
+
+/* ==========================================================================
+   MASTER FROSTED GLASS BLURRY BACKDROP FOR ALL POPUPS & MODALS
+   (Provides high-end frosted glass blur instead of flat solid color)
+   ========================================================================== */
+.modal-overlay,
+#quickViewModal,
+#quickViewModal.modal-overlay,
+#checkoutModal,
+#checkoutModal.modal-overlay,
+.vip-modal-backdrop,
+#vipClubModal,
+.cart-overlay {
+  background: rgba(18, 38, 29, 0.42) !important;
+  backdrop-filter: blur(8px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(140%) !important;
+  transition: backdrop-filter 0.3s ease, background 0.3s ease !important;
+}
+
+/* Ensure background page underneath is never hidden or blanked out */
+html.modal-open,
+body.modal-open {
+  background-color: transparent !important;
+}
+
+#quickViewModal .quick-view-card,
+#checkoutModal .modal-card,
+.vip-modal-dialog {
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.25) !important;
+}

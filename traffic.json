@@ -1,28 +1,28 @@
 {
-  "updatedAt": "2026-12-02T02:38:36Z",
+  "updatedAt": "2026-12-02T02:51:03Z",
   "r30m": {
-    "visits": 1,
-    "count": 20
+    "visits": 2,
+    "count": 44
   },
   "r1h": {
-    "visits": 2,
-    "count": 39
+    "visits": 4,
+    "count": 88
   },
   "r6h": {
-    "visits": 72,
-    "count": 261
+    "visits": 74,
+    "count": 310
   },
   "r12h": {
-    "visits": 143,
-    "count": 687
+    "visits": 145,
+    "count": 736
   },
   "r24h": {
-    "visits": 298,
-    "count": 2827
+    "visits": 299,
+    "count": 2882
   },
   "funnel": {
-    "totalVisitors": 298,
-    "productViews": 329,
+    "totalVisitors": 299,
+    "productViews": 335,
     "cartAdditions": 42,
     "checkoutClicks": 36,
     "checkoutInitiated": 15,
@@ -71,7 +71,7 @@
   "devices": [
     {
       "device": "Desktop (電腦)",
-      "count": 2610,
+      "count": 2665,
       "percentage": 87,
       "color": "#2271b1"
     },
@@ -85,13 +85,13 @@
   "sources": [
     {
       "source": "Google Shopping / Search",
-      "count": 131,
+      "count": 132,
       "percentage": 44,
       "color": "#2271b1"
     },
     {
       "source": "Direct (直接訪問)",
-      "count": 92,
+      "count": 93,
       "percentage": 31,
       "color": "#008a20"
     },
@@ -112,25 +112,25 @@
     {
       "id": 2,
       "name": "Imperial Ru Kiln Crackle Basin (天青釉洗)",
-      "views": 125,
+      "views": 127,
       "conversion": "4.6%"
     },
     {
       "id": 1,
       "name": "Southern Song Cong-Shaped Vase (琮式瓶)",
-      "views": 86,
+      "views": 87,
       "conversion": "3.9%"
     },
     {
       "id": 3,
       "name": "Northern Song Lotus Carved Bowl (刻花蓮花碗)",
-      "views": 59,
+      "views": 60,
       "conversion": "3.2%"
     },
     {
       "id": 4,
       "name": "Song Dynasty Kinuta Mallet Vase (紙槌瓶)",
-      "views": 36,
+      "views": 37,
       "conversion": "2.8%"
     },
     {
@@ -258,8 +258,8 @@
     },
     {
       "hour": "10:00",
-      "visits": 2,
-      "requests": 39
+      "visits": 4,
+      "requests": 88
     }
   ],
   "countries": [
@@ -270,7 +270,7 @@
     },
     {
       "country": "HK",
-      "count": 728,
+      "count": 777,
       "flag": "🇭🇰"
     },
     {
@@ -285,7 +285,7 @@
     },
     {
       "country": "SG",
-      "count": 106,
+      "count": 112,
       "flag": "🇸🇬"
     },
     {

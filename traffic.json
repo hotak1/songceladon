@@ -1,31 +1,31 @@
 {
-  "updatedAt": "2026-12-02T04:51:03Z",
+  "updatedAt": "2026-12-02T05:06:03Z",
   "r30m": {
-    "visits": 6,
-    "count": 8
+    "visits": 8,
+    "count": 11
   },
   "r1h": {
-    "visits": 12,
-    "count": 16
+    "visits": 16,
+    "count": 22
   },
   "r6h": {
-    "visits": 69,
-    "count": 628
+    "visits": 73,
+    "count": 634
   },
   "r12h": {
-    "visits": 150,
-    "count": 1030
+    "visits": 154,
+    "count": 1036
   },
   "r24h": {
-    "visits": 329,
-    "count": 3325
+    "visits": 332,
+    "count": 3331
   },
   "funnel": {
-    "totalVisitors": 329,
-    "productViews": 398,
+    "totalVisitors": 332,
+    "productViews": 400,
     "cartAdditions": 46,
-    "checkoutClicks": 39,
-    "checkoutInitiated": 16,
+    "checkoutClicks": 40,
+    "checkoutInitiated": 17,
     "ordersPlaced": 0
   },
   "categories": [
@@ -71,13 +71,13 @@
   "devices": [
     {
       "device": "Desktop (電腦)",
-      "count": 3133,
+      "count": 3145,
       "percentage": 88,
       "color": "#2271b1"
     },
     {
       "device": "Mobile (手機)",
-      "count": 431,
+      "count": 432,
       "percentage": 12,
       "color": "#008a20"
     }
@@ -85,13 +85,13 @@
   "sources": [
     {
       "source": "Google Shopping / Search",
-      "count": 145,
+      "count": 146,
       "percentage": 44,
       "color": "#2271b1"
     },
     {
       "source": "Direct (直接訪問)",
-      "count": 102,
+      "count": 103,
       "percentage": 31,
       "color": "#008a20"
     },
@@ -112,13 +112,13 @@
     {
       "id": 2,
       "name": "Imperial Ru Kiln Crackle Basin (天青釉洗)",
-      "views": 151,
+      "views": 152,
       "conversion": "4.6%"
     },
     {
       "id": 1,
       "name": "Southern Song Cong-Shaped Vase (琮式瓶)",
-      "views": 103,
+      "views": 104,
       "conversion": "3.9%"
     },
     {
@@ -141,11 +141,6 @@
     }
   ],
   "hourlyTraffic": [
-    {
-      "hour": "13:00",
-      "visits": 19,
-      "requests": 42
-    },
     {
       "hour": "14:00",
       "visits": 17,
@@ -258,8 +253,8 @@
     },
     {
       "hour": "12:00",
-      "visits": 12,
-      "requests": 16
+      "visits": 16,
+      "requests": 22
     }
   ],
   "countries": [
@@ -270,12 +265,12 @@
     },
     {
       "country": "HK",
-      "count": 1203,
+      "count": 1212,
       "flag": "🇭🇰"
     },
     {
       "country": "US",
-      "count": 493,
+      "count": 495,
       "flag": "🇺🇸"
     },
     {

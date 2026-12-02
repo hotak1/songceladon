@@ -1,0 +1,42 @@
+name: Auto Sync Cloudflare Traffic
+
+on:
+  schedule:
+    # 每 20 分鐘在 GitHub 雲端自動執行一次（無需開機）
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Run Cloudflare Traffic Sync
+        env:
+          CF_TOKEN: ${{ secrets.CF_TOKEN }}
+          CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
+        run: |
+          python scripts/sync_traffic_cloud.py
+
+      - name: Commit & Push Changes
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          if [ -n "$(git status --porcelain traffic.json)" ]; then
+            git add traffic.json
+            git commit -m "Auto-sync Cloudflare traffic [skip ci]"
+            git push
+            echo "traffic.json updated successfully."
+          else
+            echo "No changes in traffic.json."
+          fi

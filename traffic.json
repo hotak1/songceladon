@@ -1,30 +1,30 @@
 {
-  "updatedAt": "2026-12-02T03:06:04Z",
+  "updatedAt": "2026-12-02T03:21:04Z",
   "r30m": {
-    "visits": 1,
-    "count": 3
+    "visits": 4,
+    "count": 26
   },
   "r1h": {
-    "visits": 2,
-    "count": 6
+    "visits": 7,
+    "count": 51
   },
   "r6h": {
-    "visits": 54,
-    "count": 316
+    "visits": 59,
+    "count": 361
   },
   "r12h": {
-    "visits": 134,
-    "count": 719
+    "visits": 139,
+    "count": 764
   },
   "r24h": {
-    "visits": 302,
-    "count": 2970
+    "visits": 307,
+    "count": 3018
   },
   "funnel": {
-    "totalVisitors": 302,
-    "productViews": 347,
-    "cartAdditions": 42,
-    "checkoutClicks": 36,
+    "totalVisitors": 307,
+    "productViews": 353,
+    "cartAdditions": 43,
+    "checkoutClicks": 37,
     "checkoutInitiated": 15,
     "ordersPlaced": 0
   },
@@ -71,13 +71,13 @@
   "devices": [
     {
       "device": "Desktop (電腦)",
-      "count": 2763,
+      "count": 2810,
       "percentage": 87,
       "color": "#2271b1"
     },
     {
       "device": "Mobile (手機)",
-      "count": 403,
+      "count": 407,
       "percentage": 13,
       "color": "#008a20"
     }
@@ -85,25 +85,25 @@
   "sources": [
     {
       "source": "Google Shopping / Search",
-      "count": 133,
+      "count": 135,
       "percentage": 44,
       "color": "#2271b1"
     },
     {
       "source": "Direct (直接訪問)",
-      "count": 94,
+      "count": 95,
       "percentage": 31,
       "color": "#008a20"
     },
     {
       "source": "Social (社交社群)",
-      "count": 48,
+      "count": 49,
       "percentage": 16,
       "color": "#d63638"
     },
     {
       "source": "Referral (外部推薦)",
-      "count": 27,
+      "count": 28,
       "percentage": 9,
       "color": "#8e44ad"
     }
@@ -112,31 +112,31 @@
     {
       "id": 2,
       "name": "Imperial Ru Kiln Crackle Basin (天青釉洗)",
-      "views": 132,
+      "views": 134,
       "conversion": "4.6%"
     },
     {
       "id": 1,
       "name": "Southern Song Cong-Shaped Vase (琮式瓶)",
-      "views": 90,
+      "views": 92,
       "conversion": "3.9%"
     },
     {
       "id": 3,
       "name": "Northern Song Lotus Carved Bowl (刻花蓮花碗)",
-      "views": 62,
+      "views": 64,
       "conversion": "3.2%"
     },
     {
       "id": 4,
       "name": "Song Dynasty Kinuta Mallet Vase (紙槌瓶)",
-      "views": 38,
+      "views": 39,
       "conversion": "2.8%"
     },
     {
       "id": 6,
       "name": "Ru Ware Sky-Blue Narcissus Basin (水仙盆)",
-      "views": 24,
+      "views": 25,
       "conversion": "3.1%"
     }
   ],
@@ -258,70 +258,70 @@
     },
     {
       "hour": "11:00",
-      "visits": 2,
-      "requests": 6
+      "visits": 7,
+      "requests": 51
     }
   ],
   "countries": [
     {
       "country": "NL",
-      "count": 1215,
+      "count": 1280,
       "flag": "🇳🇱"
     },
     {
       "country": "HK",
-      "count": 869,
+      "count": 960,
       "flag": "🇭🇰"
     },
     {
       "country": "US",
-      "count": 471,
+      "count": 410,
       "flag": "🇺🇸"
     },
     {
       "country": "RU",
-      "count": 166,
+      "count": 240,
       "flag": "🇷🇺"
     },
     {
       "country": "SG",
-      "count": 112,
+      "count": 150,
       "flag": "🇸🇬"
     },
     {
-      "country": "DE",
-      "count": 52,
-      "flag": "🇩🇪"
-    },
-    {
       "country": "GB",
-      "count": 52,
+      "count": 70,
       "flag": "🇬🇧"
     },
     {
       "country": "TH",
-      "count": 41,
+      "count": 60,
       "flag": "🇹🇭"
     },
     {
-      "country": "PL",
-      "count": 41,
-      "flag": "🇵🇱"
-    },
-    {
-      "country": "AU",
-      "count": 26,
-      "flag": "🇦🇺"
+      "country": "DE",
+      "count": 50,
+      "flag": "🇩🇪"
     },
     {
       "country": "IN",
-      "count": 21,
+      "count": 50,
       "flag": "🇮🇳"
     },
     {
+      "country": "AU",
+      "count": 30,
+      "flag": "🇦🇺"
+    },
+    {
       "country": "FR",
-      "count": 17,
+      "count": 30,
       "flag": "🇫🇷"
+    },
+    {
+      "country": "KR",
+      "count": 30,
+      "flag": "🇰🇷"
     }
   ]
 }

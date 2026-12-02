@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-02T02:36:04Z",
+  "updatedAt": "2026-12-02T02:38:36Z",
   "r30m": {
-    "visits": 12,
-    "count": 113
+    "visits": 1,
+    "count": 20
   },
   "r1h": {
-    "visits": 24,
-    "count": 226
+    "visits": 2,
+    "count": 39
   },
   "r6h": {
-    "visits": 95,
-    "count": 905
+    "visits": 72,
+    "count": 261
   },
   "r12h": {
-    "visits": 179,
-    "count": 1696
+    "visits": 143,
+    "count": 687
   },
   "r24h": {
     "visits": 298,
@@ -70,22 +70,16 @@
   ],
   "devices": [
     {
-      "device": "Mobile (手機)",
-      "percentage": 68,
-      "count": 203,
-      "color": "#008a20"
-    },
-    {
       "device": "Desktop (電腦)",
-      "percentage": 27,
-      "count": 80,
+      "count": 2610,
+      "percentage": 87,
       "color": "#2271b1"
     },
     {
-      "device": "Tablet (平板)",
-      "percentage": 5,
-      "count": 15,
-      "color": "#dba617"
+      "device": "Mobile (手機)",
+      "count": 401,
+      "percentage": 13,
+      "color": "#008a20"
     }
   ],
   "sources": [
@@ -148,52 +142,124 @@
   ],
   "hourlyTraffic": [
     {
-      "hour": "00:00",
-      "visits": 15
-    },
-    {
-      "hour": "02:00",
-      "visits": 18
-    },
-    {
-      "hour": "04:00",
-      "visits": 24
-    },
-    {
-      "hour": "06:00",
-      "visits": 30
-    },
-    {
-      "hour": "08:00",
-      "visits": 27
-    },
-    {
-      "hour": "10:00",
-      "visits": 21
+      "hour": "11:00",
+      "visits": 10,
+      "requests": 28
     },
     {
       "hour": "12:00",
-      "visits": 15
+      "visits": 6,
+      "requests": 10
+    },
+    {
+      "hour": "13:00",
+      "visits": 19,
+      "requests": 42
     },
     {
       "hour": "14:00",
-      "visits": 18
+      "visits": 17,
+      "requests": 126
+    },
+    {
+      "hour": "15:00",
+      "visits": 20,
+      "requests": 149
     },
     {
       "hour": "16:00",
-      "visits": 24
+      "visits": 9,
+      "requests": 91
+    },
+    {
+      "hour": "17:00",
+      "visits": 13,
+      "requests": 168
     },
     {
       "hour": "18:00",
-      "visits": 33
+      "visits": 18,
+      "requests": 141
+    },
+    {
+      "hour": "19:00",
+      "visits": 26,
+      "requests": 30
     },
     {
       "hour": "20:00",
-      "visits": 39
+      "visits": 20,
+      "requests": 38
+    },
+    {
+      "hour": "21:00",
+      "visits": 23,
+      "requests": 30
     },
     {
       "hour": "22:00",
-      "visits": 36
+      "visits": 17,
+      "requests": 1236
+    },
+    {
+      "hour": "23:00",
+      "visits": 16,
+      "requests": 112
+    },
+    {
+      "hour": "00:00",
+      "visits": 10,
+      "requests": 41
+    },
+    {
+      "hour": "01:00",
+      "visits": 10,
+      "requests": 116
+    },
+    {
+      "hour": "02:00",
+      "visits": 10,
+      "requests": 105
+    },
+    {
+      "hour": "03:00",
+      "visits": 6,
+      "requests": 12
+    },
+    {
+      "hour": "04:00",
+      "visits": 19,
+      "requests": 40
+    },
+    {
+      "hour": "05:00",
+      "visits": 25,
+      "requests": 89
+    },
+    {
+      "hour": "06:00",
+      "visits": 11,
+      "requests": 40
+    },
+    {
+      "hour": "07:00",
+      "visits": 7,
+      "requests": 16
+    },
+    {
+      "hour": "08:00",
+      "visits": 15,
+      "requests": 59
+    },
+    {
+      "hour": "09:00",
+      "visits": 12,
+      "requests": 18
+    },
+    {
+      "hour": "10:00",
+      "visits": 2,
+      "requests": 39
     }
   ],
   "countries": [
@@ -204,7 +270,7 @@
     },
     {
       "country": "HK",
-      "count": 726,
+      "count": 728,
       "flag": "🇭🇰"
     },
     {
@@ -215,7 +281,7 @@
     {
       "country": "RU",
       "count": 164,
-      "flag": "🌐"
+      "flag": "🇷🇺"
     },
     {
       "country": "SG",
@@ -250,7 +316,7 @@
     {
       "country": "IN",
       "count": 21,
-      "flag": "🌐"
+      "flag": "🇮🇳"
     },
     {
       "country": "FR",

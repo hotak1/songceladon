@@ -1,32 +1,32 @@
 {
-  "updatedAt": "2026-12-02T05:20:06Z",
+  "updatedAt": "2026-12-02T05:21:03Z",
   "r30m": {
-    "visits": 4,
-    "count": 16
+    "visits": 7,
+    "count": 22
   },
   "r1h": {
-    "visits": 8,
-    "count": 31
+    "visits": 14,
+    "count": 44
   },
   "r6h": {
-    "visits": 74,
-    "count": 649
+    "visits": 80,
+    "count": 662
   },
   "r12h": {
-    "visits": 152,
-    "count": 951
+    "visits": 158,
+    "count": 964
   },
   "r24h": {
-    "visits": 76,
-    "count": 653
+    "visits": 77,
+    "count": 667
   },
   "r7d": {
-    "visits": 735,
-    "count": 5789
+    "visits": 736,
+    "count": 5803
   },
   "funnel": {
-    "totalVisitors": 76,
-    "productViews": 101,
+    "totalVisitors": 77,
+    "productViews": 104,
     "cartAdditions": 11,
     "checkoutClicks": 9,
     "checkoutInitiated": 4,
@@ -75,7 +75,7 @@
   "devices": [
     {
       "device": "Desktop (電腦)",
-      "count": 3183,
+      "count": 3184,
       "percentage": 88,
       "color": "#2271b1"
     },
@@ -89,7 +89,7 @@
   "sources": [
     {
       "source": "Google Shopping / Search",
-      "count": 33,
+      "count": 34,
       "percentage": 44,
       "color": "#2271b1"
     },
@@ -116,19 +116,19 @@
     {
       "id": 2,
       "name": "Imperial Ru Kiln Crackle Basin (天青釉洗)",
-      "views": 38,
+      "views": 40,
       "conversion": "4.6%"
     },
     {
       "id": 1,
       "name": "Southern Song Cong-Shaped Vase (琮式瓶)",
-      "views": 26,
+      "views": 27,
       "conversion": "3.9%"
     },
     {
       "id": 3,
       "name": "Northern Song Lotus Carved Bowl (刻花蓮花碗)",
-      "views": 18,
+      "views": 19,
       "conversion": "3.2%"
     },
     {
@@ -197,9 +197,9 @@
       "date": "2026-12-02",
       "label": "12/02",
       "weekday": "週三 (Wed)",
-      "visits": 76,
-      "requests": 653,
-      "pageViews": 101
+      "visits": 77,
+      "requests": 667,
+      "pageViews": 104
     }
   ],
   "hourlyTraffic": [
@@ -320,8 +320,8 @@
     },
     {
       "hour": "13:00",
-      "visits": 8,
-      "requests": 31
+      "visits": 14,
+      "requests": 44
     }
   ],
   "countries": [

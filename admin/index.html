@@ -391,9 +391,11 @@
         <div class="tab-content" id="dashboardTab">
           <div class="wrap-heading" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
             <h1 style="margin:0;">商店概況儀表板 (Store Analytics & Overview)</h1>
-            <div>
-              <span id="trafficLastUpdated" style="font-size:12px; color:#666; margin-right:10px;">尚未更新</span>
-              <button type="button" class="button" id="refreshTrafficBtn" onclick="loadTrafficData()">🔄 立即刷新訪客數據</button>
+<div style="display:flex; align-items:center; gap:8px;">
+              <span id="trafficLastUpdated" style="font-size:12px; color:#50575e; background:#f0f0f1; border:1px solid #dcdcde; padding:4px 10px; border-radius:4px; display:inline-flex; align-items:center; gap:6px;">
+                <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#008a20; box-shadow:0 0 6px rgba(0,138,32,0.6); animation:pulse 2s infinite;"></span>
+                <span>載入即時雲端數據中...</span>
+              </span>
             </div>
           </div>
 
@@ -1466,21 +1468,19 @@
           const localNow = new Date().toLocaleTimeString();
           if (updateText) {
             const timeStr = data.updatedAt ? new Date(data.updatedAt).toLocaleTimeString() : localNow;
-            updateText.innerHTML = `<span style="color:#008a20; font-weight:600;">✓ 已刷新 (${localNow})</span> <span style="color:#888;">| 快照: ${timeStr}</span>`;
-          }
-          if (refreshBtn) {
-            refreshBtn.disabled = false;
-            refreshBtn.innerHTML = '✅ 刷新成功';
-            setTimeout(() => {
-              refreshBtn.innerHTML = '🔄 立即刷新訪客數據';
-            }, 1800);
+            updateText.innerHTML = `
+              <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#008a20; box-shadow:0 0 6px rgba(0,138,32,0.6);"></span>
+              <span style="color:#1d2327; font-weight:600;">Cloudflare 邊緣數據即時同步</span>
+              <span style="color:#646970; font-size:11px;">(快照: ${timeStr} | 已更新: ${localNow})</span>
+            `;
           }
         } catch (err) {
           console.error('Failed to load live traffic:', err);
-          if (updateText) updateText.innerHTML = '<span style="color:#d63638;">讀取失敗，請重試</span>';
-          if (refreshBtn) {
-            refreshBtn.disabled = false;
-            refreshBtn.innerHTML = '🔄 立即刷新訪客數據';
+          if (updateText) {
+            updateText.innerHTML = `
+              <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#dba617;"></span>
+              <span style="color:#646970; font-size:11px;">載入中... 將於稍後自動同步</span>
+            `;
           }
         }
       }
@@ -1552,7 +1552,7 @@
       });
       loadVipSubscribers();
 
-      // Automatically load traffic when clicking on Dashboard tab
+      // Automatically load traffic when clicking on Dashboard tab & auto-refresh every 60s
       document.querySelectorAll('.wp-menu-item').forEach(item => {
         item.addEventListener('click', () => {
           if (item.getAttribute('data-target') === 'dashboardTab') {
@@ -1560,6 +1560,9 @@
           }
         });
       });
+      // Initial load and periodic background auto-refresh every 60 seconds
+      loadTrafficData();
+      setInterval(loadTrafficData, 60000);
 </script>
 </body>
 </html>

@@ -4511,7 +4511,7 @@ body.modal-open {
 
 /* ==========================================================================
    MASTER FROSTED GLASS BLURRY BACKDROP FOR ALL POPUPS & MODALS
-   (Provides high-end frosted glass blur instead of flat solid color)
+   (Provides high-end frosted glass blur revealing website elements underneath)
    ========================================================================== */
 .modal-overlay,
 #quickViewModal,
@@ -4521,9 +4521,9 @@ body.modal-open {
 .vip-modal-backdrop,
 #vipClubModal,
 .cart-overlay {
-  background: rgba(18, 38, 29, 0.32) !important;
-  backdrop-filter: blur(8px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(8px) saturate(140%) !important;
+  background: rgba(18, 38, 29, 0.22) !important;
+  backdrop-filter: blur(5px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(5px) saturate(130%) !important;
   transition: backdrop-filter 0.3s ease, background 0.3s ease !important;
 }
 
@@ -4531,6 +4531,11 @@ body.modal-open {
 html.modal-open,
 body.modal-open {
   background-color: #fcfbf9 !important;
+}
+
+/* When viewing products from collection section, ensure subtle contrast shadows */
+#collection .product-card {
+  box-shadow: 0 4px 14px rgba(22, 42, 33, 0.08);
 }
 
 #quickViewModal .quick-view-card,

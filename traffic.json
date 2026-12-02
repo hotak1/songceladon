@@ -1,28 +1,28 @@
 {
-  "updatedAt": "2026-12-02T04:21:03Z",
+  "updatedAt": "2026-12-02T04:36:03Z",
   "r30m": {
-    "visits": 5,
-    "count": 7
+    "visits": 6,
+    "count": 8
   },
   "r1h": {
-    "visits": 10,
-    "count": 14
+    "visits": 12,
+    "count": 16
   },
   "r6h": {
-    "visits": 67,
-    "count": 626
+    "visits": 69,
+    "count": 628
   },
   "r12h": {
-    "visits": 148,
-    "count": 1028
+    "visits": 150,
+    "count": 1030
   },
   "r24h": {
-    "visits": 328,
-    "count": 3324
+    "visits": 329,
+    "count": 3325
   },
   "funnel": {
-    "totalVisitors": 328,
-    "productViews": 397,
+    "totalVisitors": 329,
+    "productViews": 398,
     "cartAdditions": 46,
     "checkoutClicks": 39,
     "checkoutInitiated": 16,
@@ -71,7 +71,7 @@
   "devices": [
     {
       "device": "Desktop (電腦)",
-      "count": 3129,
+      "count": 3131,
       "percentage": 88,
       "color": "#2271b1"
     },
@@ -85,7 +85,7 @@
   "sources": [
     {
       "source": "Google Shopping / Search",
-      "count": 144,
+      "count": 145,
       "percentage": 44,
       "color": "#2271b1"
     },
@@ -97,7 +97,7 @@
     },
     {
       "source": "Social (社交社群)",
-      "count": 52,
+      "count": 53,
       "percentage": 16,
       "color": "#d63638"
     },
@@ -124,7 +124,7 @@
     {
       "id": 3,
       "name": "Northern Song Lotus Carved Bowl (刻花蓮花碗)",
-      "views": 71,
+      "views": 72,
       "conversion": "3.2%"
     },
     {
@@ -258,8 +258,8 @@
     },
     {
       "hour": "12:00",
-      "visits": 10,
-      "requests": 14
+      "visits": 12,
+      "requests": 16
     }
   ],
   "countries": [
@@ -280,7 +280,7 @@
     },
     {
       "country": "RU",
-      "count": 182,
+      "count": 184,
       "flag": "🇷🇺"
     },
     {
@@ -299,14 +299,14 @@
       "flag": "🇩🇪"
     },
     {
-      "country": "TH",
-      "count": 41,
-      "flag": "🇹🇭"
-    },
-    {
       "country": "PL",
       "count": 41,
       "flag": "🇵🇱"
+    },
+    {
+      "country": "TH",
+      "count": 41,
+      "flag": "🇹🇭"
     },
     {
       "country": "AU",

@@ -1,29 +1,29 @@
 {
-  "updatedAt": "2026-12-02T03:51:06Z",
+  "updatedAt": "2026-12-02T04:06:05Z",
   "r30m": {
-    "visits": 8,
-    "count": 152
+    "visits": 3,
+    "count": 3
   },
   "r1h": {
-    "visits": 16,
-    "count": 303
+    "visits": 6,
+    "count": 6
   },
   "r6h": {
-    "visits": 68,
-    "count": 613
+    "visits": 63,
+    "count": 618
   },
   "r12h": {
-    "visits": 148,
-    "count": 1016
+    "visits": 144,
+    "count": 1020
   },
   "r24h": {
-    "visits": 316,
-    "count": 3266
+    "visits": 319,
+    "count": 3312
   },
   "funnel": {
-    "totalVisitors": 316,
-    "productViews": 388,
-    "cartAdditions": 44,
+    "totalVisitors": 319,
+    "productViews": 393,
+    "cartAdditions": 45,
     "checkoutClicks": 38,
     "checkoutInitiated": 16,
     "ordersPlaced": 0
@@ -71,7 +71,7 @@
   "devices": [
     {
       "device": "Desktop (電腦)",
-      "count": 3101,
+      "count": 3121,
       "percentage": 88,
       "color": "#2271b1"
     },
@@ -85,13 +85,13 @@
   "sources": [
     {
       "source": "Google Shopping / Search",
-      "count": 139,
+      "count": 140,
       "percentage": 44,
       "color": "#2271b1"
     },
     {
       "source": "Direct (直接訪問)",
-      "count": 98,
+      "count": 99,
       "percentage": 31,
       "color": "#008a20"
     },
@@ -103,7 +103,7 @@
     },
     {
       "source": "Referral (外部推薦)",
-      "count": 28,
+      "count": 29,
       "percentage": 9,
       "color": "#8e44ad"
     }
@@ -112,19 +112,19 @@
     {
       "id": 2,
       "name": "Imperial Ru Kiln Crackle Basin (天青釉洗)",
-      "views": 147,
+      "views": 149,
       "conversion": "4.6%"
     },
     {
       "id": 1,
       "name": "Southern Song Cong-Shaped Vase (琮式瓶)",
-      "views": 101,
+      "views": 102,
       "conversion": "3.9%"
     },
     {
       "id": 3,
       "name": "Northern Song Lotus Carved Bowl (刻花蓮花碗)",
-      "views": 70,
+      "views": 71,
       "conversion": "3.2%"
     },
     {
@@ -136,16 +136,11 @@
     {
       "id": 6,
       "name": "Ru Ware Sky-Blue Narcissus Basin (水仙盆)",
-      "views": 27,
+      "views": 28,
       "conversion": "3.1%"
     }
   ],
   "hourlyTraffic": [
-    {
-      "hour": "12:00",
-      "visits": 6,
-      "requests": 10
-    },
     {
       "hour": "13:00",
       "visits": 19,
@@ -259,7 +254,12 @@
     {
       "hour": "11:00",
       "visits": 16,
-      "requests": 303
+      "requests": 342
+    },
+    {
+      "hour": "12:00",
+      "visits": 6,
+      "requests": 6
     }
   ],
   "countries": [
@@ -270,7 +270,7 @@
     },
     {
       "country": "HK",
-      "count": 1195,
+      "count": 1203,
       "flag": "🇭🇰"
     },
     {
@@ -280,7 +280,7 @@
     },
     {
       "country": "RU",
-      "count": 172,
+      "count": 174,
       "flag": "🇷🇺"
     },
     {
@@ -289,24 +289,24 @@
       "flag": "🇸🇬"
     },
     {
+      "country": "GB",
+      "count": 62,
+      "flag": "🇬🇧"
+    },
+    {
       "country": "DE",
       "count": 53,
       "flag": "🇩🇪"
     },
     {
-      "country": "GB",
-      "count": 52,
-      "flag": "🇬🇧"
+      "country": "TH",
+      "count": 41,
+      "flag": "🇹🇭"
     },
     {
       "country": "PL",
       "count": 41,
       "flag": "🇵🇱"
-    },
-    {
-      "country": "TH",
-      "count": 41,
-      "flag": "🇹🇭"
     },
     {
       "country": "AU",

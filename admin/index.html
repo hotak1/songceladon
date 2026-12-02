@@ -770,7 +770,7 @@
             <table class="form-table">
               <tr>
                 <th><label for="wpSiteTitle">網站標題 (Site Title)</label></th>
-                <td><input type="text" id="wpSiteTitle" class="regular-text" value="SONG CELADON"></td>
+                <td><input type="text" id="wpSiteTitle" class="regular-text" value="SONG.CELADON"></td>
               </tr>
               <tr>
                 <th><label for="wpAdminEmail">官方客服 Email</label></th>
@@ -786,7 +786,8 @@
               </tr>
             </table>
             <p style="margin-top:20px;">
-              <button class="button button-primary" onclick="alert('設定已暫存，請點擊右上角「儲存並發布上線」！')">儲存變更</button>
+              <button type="button" class="button button-primary" onclick="saveLocalSettings()">儲存變更</button>
+              <span id="settingsSaveStatus" style="margin-left:10px; color:#1b7e46; font-weight:600; font-size:13px; display:none;">✓ 設定已暫存，請點右上角「儲存並發布上線」！</span>
             </p>
           </div>
         </div>
@@ -1128,7 +1129,39 @@
       setTimeout(() => { n.style.display = 'none'; }, 5000);
     }
 
-    // Save & Publish to GitHub
+    // Settings persistence (Local & Remote)
+    function saveLocalSettings() {
+      const settings = {
+        siteTitle: document.getElementById('wpSiteTitle')?.value?.trim() || 'SONG.CELADON',
+        adminEmail: document.getElementById('wpAdminEmail')?.value?.trim() || 'cs@songceladon.com',
+        paypalAccount: document.getElementById('wpPaypalAccount')?.value?.trim() || 'hotak.patty@gmail.com',
+        returnPolicy: document.getElementById('wpReturnPolicy')?.value?.trim() || '30-Day Guaranteed Returns'
+      };
+      localStorage.setItem('song_celadon_settings', JSON.stringify(settings));
+      const statusEl = document.getElementById('settingsSaveStatus');
+      if (statusEl) {
+        statusEl.style.display = 'inline';
+        setTimeout(() => { statusEl.style.display = 'none'; }, 4000);
+      }
+      alert('設定已暫存！請點擊右上角「儲存並發布上線」以同步更新至主網站！');
+    }
+
+    function loadLocalSettings() {
+      try {
+        const saved = localStorage.getItem('song_celadon_settings');
+        if (saved) {
+          const s = JSON.parse(saved);
+          if (s.siteTitle && document.getElementById('wpSiteTitle')) document.getElementById('wpSiteTitle').value = s.siteTitle;
+          if (s.adminEmail && document.getElementById('wpAdminEmail')) document.getElementById('wpAdminEmail').value = s.adminEmail;
+          if (s.paypalAccount && document.getElementById('wpPaypalAccount')) document.getElementById('wpPaypalAccount').value = s.paypalAccount;
+          if (s.returnPolicy && document.getElementById('wpReturnPolicy')) document.getElementById('wpReturnPolicy').value = s.returnPolicy;
+        }
+      } catch (e) {
+        console.warn('Error loading settings', e);
+      }
+    }
+
+    // Save & Publish to GitHub (Products + Site Settings & Title)
     document.getElementById('wpSaveAndPublishBtn').addEventListener('click', async () => {
       const btn = document.getElementById('wpSaveAndPublishBtn');
       const status = document.getElementById('syncStatus');
@@ -1136,20 +1169,26 @@
       status.textContent = '狀態: 正在同步發布至 Cloudflare 全球 CDN...';
 
       try {
+        const token = GH_CONFIG.getToken();
+        const siteTitle = document.getElementById('wpSiteTitle')?.value?.trim() || 'SONG.CELADON';
+        
+        // 1. Save settings locally
+        saveLocalSettings();
+
+        // 2. Update products.json
         const fileContent = JSON.stringify(allProducts, null, 2);
         const encodedContent = btoa(unescape(encodeURIComponent(fileContent)));
-
-        const token = GH_CONFIG.getToken();
-        const getUrl = `https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/products.json`;
-        const getRes = await fetch(getUrl, {
+        const prodUrl = `https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/products.json`;
+        
+        const prodGetRes = await fetch(prodUrl, {
           headers: {
             'Authorization': 'token ' + token,
             'Accept': 'application/vnd.github.v3+json'
           }
         });
-        const fileData = await getRes.json();
+        const prodFileData = await prodGetRes.json();
 
-        const updateRes = await fetch(getUrl, {
+        const prodUpdateRes = await fetch(prodUrl, {
           method: 'PUT',
           headers: {
             'Authorization': 'token ' + token,
@@ -1159,16 +1198,57 @@
           body: JSON.stringify({
             message: 'CMS: updated products via WordPress Admin',
             content: encodedContent,
-            sha: fileData.sha
+            sha: prodFileData.sha
           })
         });
 
-        if (updateRes.ok) {
-          status.textContent = '狀態: ✅ 發布成功！線上網站已更新';
-          alert('🎉 恭喜！官方網站已成功發布更新，全球訪客立即看到最新商品與價格！');
-        } else {
-          throw new Error('API Error');
+        if (!prodUpdateRes.ok) {
+          throw new Error('Failed to update products.json');
         }
+
+        // 3. Sync Site Title to index.html if necessary
+        try {
+          const indexUrl = `https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/index.html`;
+          const indexGetRes = await fetch(indexUrl, {
+            headers: {
+              'Authorization': 'token ' + token,
+              'Accept': 'application/vnd.github.v3+json'
+            }
+          });
+          if (indexGetRes.ok) {
+            const indexData = await indexGetRes.json();
+            const currentHtml = decodeURIComponent(escape(atob(indexData.content.replace(/\s/g, ''))));
+            
+            // Check if title or brand needs update
+            let updatedHtml = currentHtml;
+            // replace brand-name tags and title
+            updatedHtml = updatedHtml.replace(/(<span class="brand-name"[^>]*>)(.*?)(<\/span>)/gi, `$1${siteTitle}$3`);
+            updatedHtml = updatedHtml.replace(/(<title>)(.*?)( \| Imperial Chinese Celadon Porcelain)/gi, `$1${siteTitle}$3`);
+            updatedHtml = updatedHtml.replace(/(content=")(.*?)( \| Imperial Chinese Celadon)/gi, `$1${siteTitle}$3`);
+
+            if (updatedHtml !== currentHtml) {
+              const encodedHtml = btoa(unescape(encodeURIComponent(updatedHtml)));
+              await fetch(indexUrl, {
+                method: 'PUT',
+                headers: {
+                  'Authorization': 'token ' + token,
+                  'Accept': 'application/vnd.github.v3+json',
+                  'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                  message: `CMS: sync site title '${siteTitle}' to index.html`,
+                  content: encodedHtml,
+                  sha: indexData.sha
+                })
+              });
+            }
+          }
+        } catch (titleSyncErr) {
+          console.warn('Index title sync warning:', titleSyncErr);
+        }
+
+        status.textContent = '狀態: ✅ 發布成功！線上網站已更新';
+        alert('🎉 恭喜！官方網站已成功發布更新，全球訪客立即看到最新商品、價格與網站標題！');
       } catch (err) {
         console.error(err);
         status.textContent = '狀態: ❌ 發布失敗';
@@ -1179,6 +1259,7 @@
     });
 
     checkLogin();
+    loadLocalSettings();
     fetchProducts();
   
 

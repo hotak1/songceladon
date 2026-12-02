@@ -1306,12 +1306,32 @@
 
     checkLogin();
     loadLocalSettings();
-    // Live title preview on typing in admin portal
-    document.getElementById('wpSiteTitle')?.addEventListener('input', (e) => {
-      applySettingsToAdminUI(e.target.value);
-    });
-    document.getElementById('wpAdminEmail')?.addEventListener('input', (e) => {
-      applySettingsToAdminUI(null, e.target.value);
+    // Live title preview & Enter key handler on settings inputs
+    const settingsInputs = ['wpSiteTitle', 'wpAdminEmail', 'wpPaypalAccount', 'wpReturnPolicy'];
+    settingsInputs.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        applySettingsToAdminUI();
+        // Auto-save locally on typing
+        const settings = {
+          siteTitle: document.getElementById('wpSiteTitle')?.value?.trim() || 'SONG.CELADON',
+          adminEmail: document.getElementById('wpAdminEmail')?.value?.trim() || 'cs@songceladon.com',
+          paypalAccount: document.getElementById('wpPaypalAccount')?.value?.trim() || 'hotak.patty@gmail.com',
+          returnPolicy: document.getElementById('wpReturnPolicy')?.value?.trim() || '30-Day Guaranteed Returns'
+        };
+        localStorage.setItem('song_celadon_settings', JSON.stringify(settings));
+      });
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          saveLocalSettings();
+          // Prompt user to publish or trigger publish directly
+          if (confirm('✅ 設定已暫存！是否立即發布上線至全球官方網站？')) {
+            document.getElementById('wpSaveAndPublishBtn')?.click();
+          }
+        }
+      });
     });
 
     fetchProducts();

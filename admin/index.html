@@ -646,30 +646,32 @@
             </div>
           </div>
 
-          <!-- Traffic Trend: Last 7 Days & 24-Hour Distribution -->
+          <!-- Traffic Trend: Last 7 Days, 14 Days, 1 Month & 24-Hour Distribution -->
           <div class="postbox" style="margin-bottom: 20px;">
-            <div class="postbox-header" style="font-weight:600; font-size:13px; display:flex; justify-content:space-between; align-items:center;">
+            <div class="postbox-header" style="font-weight:600; font-size:13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <span id="chartCardTitle">📅 最近 7 天海外流量柱狀趨勢 (Last 7 Days Traffic Trend)</span>
-              <div style="display:flex; gap:6px;">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button type="button" class="button button-small" id="btnView7d" onclick="switchTrafficChartView('7d')" style="background:#2271b1; color:#fff; border-color:#2271b1; font-weight:600;">📊 最近 7 天 (7 Days)</button>
+                <button type="button" class="button button-small" id="btnView14d" onclick="switchTrafficChartView('14d')">📈 最近 14 天 (14 Days)</button>
+                <button type="button" class="button button-small" id="btnView30d" onclick="switchTrafficChartView('30d')">🗓️ 最近 1 個月 (1 Month)</button>
                 <button type="button" class="button button-small" id="btnView24h" onclick="switchTrafficChartView('24h')">⏰ 24小時分佈 (24 Hours)</button>
               </div>
             </div>
             <div class="postbox-inside">
-              <!-- 7-Day Chart Container -->
-              <div id="container7dChart">
-                <div id="sevenDayChart" style="display:flex; align-items:flex-end; gap:16px; height:140px; padding:12px 10px 20px; border-bottom:1px solid #ddd;">
-                  <!-- 7 Days Bar chart injected via JS -->
+              <!-- Multi-Day Chart Container -->
+              <div id="containerDaysChart">
+                <div id="daysBarChart" style="display:flex; align-items:flex-end; gap:8px; height:150px; padding:12px 10px 20px; border-bottom:1px solid #ddd; overflow-x:auto;">
+                  <!-- Dynamic Days Bar chart injected via JS -->
                 </div>
-                <div style="display:flex; justify-content:space-between; font-size:11px; color:#646970; margin-top:8px; padding:0 10px;">
-                  <span>📅 過去一週每日訪客 (Unique Visitors) & 請求量 (Requests) 統計</span>
-                  <span id="summary7dText" style="font-weight:600; color:#1d2327;"></span>
+                <div style="display:flex; justify-content:space-between; font-size:11px; color:#646970; margin-top:8px; padding:0 10px; flex-wrap:wrap; gap:6px;">
+                  <span id="summaryDaysPeriod">📅 每日訪客 (Unique Visitors) & 請求量 (Requests) 統計</span>
+                  <span id="summaryDaysText" style="font-weight:600; color:#1d2327;"></span>
                 </div>
               </div>
 
               <!-- 24-Hour Chart Container (Initially Hidden) -->
               <div id="container24hChart" style="display:none;">
-                <div id="hourlyChart" style="display:flex; align-items:flex-end; gap:6px; height:140px; padding:12px 0 20px; border-bottom:1px solid #ddd;">
+                <div id="hourlyChart" style="display:flex; align-items:flex-end; gap:6px; height:150px; padding:12px 0 20px; border-bottom:1px solid #ddd;">
                   <!-- Hourly Bar chart injected via JS -->
                 </div>
                 <div style="display:flex; justify-content:space-between; font-size:11px; color:#646970; margin-top:8px;">
@@ -1367,29 +1369,57 @@
   
 
       // Live Traffic Analytics Integration
-          // Switch Traffic Chart View (7-Day vs 24-Hour)
-    function switchTrafficChartView(view) {
-      const c7d = document.getElementById('container7dChart');
-      const c24h = document.getElementById('container24hChart');
-      const b7d = document.getElementById('btnView7d');
-      const b24h = document.getElementById('btnView24h');
-      const title = document.getElementById('chartCardTitle');
+      // Switch Traffic Chart View (7-Day, 14-Day, 30-Day, vs 24-Hour)
+      window.currentTrafficDaysMode = '7d';
 
-      if (view === '7d') {
-        if (c7d) c7d.style.display = 'block';
-        if (c24h) c24h.style.display = 'none';
-        if (b7d) { b7d.style.background = '#2271b1'; b7d.style.color = '#fff'; b7d.style.borderColor = '#2271b1'; b7d.style.fontWeight = '600'; }
-        if (b24h) { b24h.style.background = ''; b24h.style.color = ''; b24h.style.borderColor = ''; b24h.style.fontWeight = 'normal'; }
-        if (title) title.textContent = '📅 最近 7 天海外流量柱狀趨勢 (Last 7 Days Traffic Trend)';
-      } else {
-        if (c7d) c7d.style.display = 'none';
-        if (c24h) c24h.style.display = 'block';
-        if (b24h) { b24h.style.background = '#2271b1'; b24h.style.color = '#fff'; b24h.style.borderColor = '#2271b1'; b24h.style.fontWeight = '600'; }
-        if (b7d) { b7d.style.background = ''; b7d.style.color = ''; b7d.style.borderColor = ''; b7d.style.fontWeight = 'normal'; }
-        if (title) title.textContent = '⏰ 24小時海外造訪時段趨勢 (Hourly Traffic Distribution)';
+      function switchTrafficChartView(view) {
+        const cDays = document.getElementById('containerDaysChart');
+        const c24h = document.getElementById('container24hChart');
+        const b7d = document.getElementById('btnView7d');
+        const b14d = document.getElementById('btnView14d');
+        const b30d = document.getElementById('btnView30d');
+        const b24h = document.getElementById('btnView24h');
+        const title = document.getElementById('chartCardTitle');
+
+        const allButtons = [b7d, b14d, b30d, b24h];
+        allButtons.forEach(btn => {
+          if (btn) {
+            btn.style.background = '';
+            btn.style.color = '';
+            btn.style.borderColor = '';
+            btn.style.fontWeight = 'normal';
+          }
+        });
+
+        if (view === '24h') {
+          if (cDays) cDays.style.display = 'none';
+          if (c24h) c24h.style.display = 'block';
+          if (b24h) { b24h.style.background = '#2271b1'; b24h.style.color = '#fff'; b24h.style.borderColor = '#2271b1'; b24h.style.fontWeight = '600'; }
+          if (title) title.textContent = '⏰ 24小時海外造訪時段趨勢 (Hourly Traffic Distribution)';
+        } else {
+          if (cDays) cDays.style.display = 'block';
+          if (c24h) c24h.style.display = 'none';
+          window.currentTrafficDaysMode = view;
+
+          let targetBtn = b7d;
+          let modeTitle = '最近 7 天 (7 Days)';
+          if (view === '14d') { targetBtn = b14d; modeTitle = '最近 14 天 (14 Days)'; }
+          if (view === '30d') { targetBtn = b30d; modeTitle = '最近 1 個月 (1 Month)'; }
+
+          if (targetBtn) {
+            targetBtn.style.background = '#2271b1';
+            targetBtn.style.color = '#fff';
+            targetBtn.style.borderColor = '#2271b1';
+            targetBtn.style.fontWeight = '600';
+          }
+          if (title) title.textContent = `📅 ${modeTitle}海外流量柱狀趨勢 (Traffic Trend)`;
+
+          if (window.lastTrafficData) {
+            renderDaysBarChart(window.lastTrafficData, view);
+          }
+        }
       }
-    }
-    window.switchTrafficChartView = switchTrafficChartView;
+      window.switchTrafficChartView = switchTrafficChartView;
 
     async function loadTrafficData() {
         const refreshBtn = document.getElementById('refreshTrafficBtn');
@@ -1658,36 +1688,67 @@
           // Cache data globally for view switching
           window.lastTrafficData = data;
 
-          // Render 7-Day Bar Chart
-          const d7Chart = document.getElementById('sevenDayChart');
-          const summary7dText = document.getElementById('summary7dText');
-          if (d7Chart && data.dailyTraffic) {
-            d7Chart.innerHTML = '';
-            const maxVisits = Math.max(...data.dailyTraffic.map(d => d.visits), 50);
-            let total7dVisits = 0;
-            let total7dReqs = 0;
+          // Render Multi-Day Bar Chart
+          function renderDaysBarChart(dataObj, mode) {
+            const chartWrap = document.getElementById('daysBarChart');
+            const summaryPeriod = document.getElementById('summaryDaysPeriod');
+            const summaryText = document.getElementById('summaryDaysText');
+            if (!chartWrap) return;
 
-            data.dailyTraffic.forEach(d => {
-              total7dVisits += (d.visits || 0);
-              total7dReqs += (d.requests || 0);
-              const barHeight = d.visits > 0 ? Math.max(14, Math.round((d.visits / maxVisits) * 100)) : 4;
-              const barBg = d.visits > 0 ? 'linear-gradient(180deg, #2271b1 0%, #135e96 100%)' : '#e2e4e7';
+            let series = [];
+            let periodName = '7天';
+            if (mode === '14d') {
+              series = dataObj.dailyTraffic14d || dataObj.dailyTraffic || [];
+              periodName = '14天';
+            } else if (mode === '30d') {
+              series = dataObj.dailyTraffic30d || dataObj.dailyTraffic || [];
+              periodName = '30天 (1個月)';
+            } else {
+              series = dataObj.dailyTraffic7d || dataObj.dailyTraffic || [];
+              periodName = '7天';
+            }
+
+            if (!series || series.length === 0) return;
+
+            chartWrap.innerHTML = '';
+            const maxVisits = Math.max(...series.map(d => d.visits || 0), 40);
+            let totalVisits = 0;
+            let totalReqs = 0;
+
+            const isDense = series.length > 14;
+
+            series.forEach(d => {
+              const visits = d.visits || 0;
+              const reqs = d.requests || 0;
+              totalVisits += visits;
+              totalReqs += reqs;
+
+              const barHeight = visits > 0 ? Math.max(isDense ? 8 : 14, Math.round((visits / maxVisits) * 100)) : 4;
+              const barBg = visits > 0 ? 'linear-gradient(180deg, #2271b1 0%, #135e96 100%)' : '#e2e4e7';
               const barCol = document.createElement('div');
-              barCol.style.cssText = 'flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; cursor:pointer;';
-              barCol.title = `${d.date} (${d.weekday})\n獨立訪客: ${d.visits} 人\n頁面瀏覽: ${d.pageViews} 次\n網路請求: ${d.requests} 次`;
+              barCol.style.cssText = `flex:1; min-width:${isDense ? '18px' : '36px'}; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; cursor:pointer;`;
+              barCol.title = `${d.date} (${d.weekday || ''})\n獨立訪客: ${visits} 人\n頁面瀏覽: ${d.pageViews || 0} 次\n網路請求: ${reqs} 次`;
+              
               barCol.innerHTML = `
-                <span style="font-size:11px; color:${d.visits > 0 ? '#1d2327' : '#8c8f94'}; margin-bottom:5px; font-weight:700;">${d.visits}</span>
-                <div style="width:58%; max-width:48px; min-width:24px; height:${barHeight}%; background:${barBg}; border-radius:4px 4px 0 0; transition:all 0.3s ease; box-shadow:${d.visits > 0 ? '0 2px 4px rgba(0,0,0,0.1)' : 'none'};"></div>
-                <span style="font-size:11px; color:#2c3338; font-weight:600; margin-top:6px;">${d.label}</span>
-                <span style="font-size:9px; color:#8c8f94; margin-top:1px;">${d.weekday.split(' ')[0]}</span>
+                <span style="font-size:${isDense ? '9px' : '11px'}; color:${visits > 0 ? '#1d2327' : '#8c8f94'}; margin-bottom:4px; font-weight:700;">${visits > 0 ? visits : ''}</span>
+                <div style="width:${isDense ? '70%' : '56%'}; max-width:44px; min-width:${isDense ? '10px' : '18px'}; height:${barHeight}%; background:${barBg}; border-radius:3px 3px 0 0; transition:all 0.3s ease; box-shadow:${visits > 0 ? '0 2px 4px rgba(0,0,0,0.1)' : 'none'};"></div>
+                <span style="font-size:${isDense ? '9px' : '11px'}; color:#2c3338; font-weight:600; margin-top:5px; white-space:nowrap;">${d.label || d.date}</span>
+                <span style="font-size:9px; color:#8c8f94; margin-top:1px; display:${isDense ? 'none' : 'block'};">${d.weekday ? d.weekday.split(' ')[0] : ''}</span>
               `;
-              d7Chart.appendChild(barCol);
+              chartWrap.appendChild(barCol);
             });
 
-            if (summary7dText) {
-              summary7dText.innerHTML = `7天累計獨立訪客: <span style="color:#2271b1; font-weight:700;">${total7dVisits.toLocaleString()}</span> 人 | 請求總數: <span style="color:#008a20; font-weight:700;">${total7dReqs.toLocaleString()}</span> 次`;
+            if (summaryPeriod) {
+              summaryPeriod.textContent = `📅 過去 ${periodName} 每日訪客 (Unique Visitors) & 請求量 (Requests) 統計`;
+            }
+            if (summaryText) {
+              summaryText.innerHTML = `${periodName}累計獨立訪客: <span style="color:#2271b1; font-weight:700;">${totalVisits.toLocaleString()}</span> 人 | 請求總數: <span style="color:#008a20; font-weight:700;">${totalReqs.toLocaleString()}</span> 次`;
             }
           }
+          window.renderDaysBarChart = renderDaysBarChart;
+
+          // Initial Render with selected days mode
+          renderDaysBarChart(data, window.currentTrafficDaysMode || '7d');
 
           // Hourly Chart (24h)
           const hrChart = document.getElementById('hourlyChart');

@@ -1,32 +1,40 @@
 {
-  "updatedAt": "2026-12-02T05:51:04Z",
+  "updatedAt": "2026-12-02T05:56:56Z",
   "r30m": {
     "visits": 8,
-    "count": 184
+    "count": 188
   },
   "r1h": {
     "visits": 17,
-    "count": 369
+    "count": 377
   },
   "r6h": {
     "visits": 83,
-    "count": 987
+    "count": 995
   },
   "r12h": {
     "visits": 161,
-    "count": 1289
+    "count": 1297
   },
   "r24h": {
     "visits": 81,
-    "count": 988
+    "count": 995
   },
   "r7d": {
     "visits": 740,
-    "count": 6124
+    "count": 6131
+  },
+  "r14d": {
+    "visits": 740,
+    "count": 6131
+  },
+  "r30d": {
+    "visits": 740,
+    "count": 6131
   },
   "funnel": {
     "totalVisitors": 81,
-    "productViews": 110,
+    "productViews": 111,
     "cartAdditions": 11,
     "checkoutClicks": 10,
     "checkoutInitiated": 4,
@@ -75,7 +83,7 @@
   "devices": [
     {
       "device": "Desktop (電腦)",
-      "count": 3497,
+      "count": 3526,
       "percentage": 89,
       "color": "#2271b1"
     },
@@ -198,8 +206,422 @@
       "label": "12/02",
       "weekday": "週三 (Wed)",
       "visits": 81,
-      "requests": 988,
-      "pageViews": 110
+      "requests": 995,
+      "pageViews": 111
+    }
+  ],
+  "dailyTraffic7d": [
+    {
+      "date": "2026-11-26",
+      "label": "11/26",
+      "weekday": "週四 (Thu)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-27",
+      "label": "11/27",
+      "weekday": "週五 (Fri)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-28",
+      "label": "11/28",
+      "weekday": "週六 (Sat)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-29",
+      "label": "11/29",
+      "weekday": "週日 (Sun)",
+      "visits": 110,
+      "requests": 825,
+      "pageViews": 182
+    },
+    {
+      "date": "2026-11-30",
+      "label": "11/30",
+      "weekday": "週一 (Mon)",
+      "visits": 272,
+      "requests": 1598,
+      "pageViews": 270
+    },
+    {
+      "date": "2026-12-01",
+      "label": "12/01",
+      "weekday": "週二 (Tue)",
+      "visits": 277,
+      "requests": 2713,
+      "pageViews": 304
+    },
+    {
+      "date": "2026-12-02",
+      "label": "12/02",
+      "weekday": "週三 (Wed)",
+      "visits": 81,
+      "requests": 995,
+      "pageViews": 111
+    }
+  ],
+  "dailyTraffic14d": [
+    {
+      "date": "2026-11-19",
+      "label": "11/19",
+      "weekday": "週四 (Thu)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-20",
+      "label": "11/20",
+      "weekday": "週五 (Fri)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-21",
+      "label": "11/21",
+      "weekday": "週六 (Sat)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-22",
+      "label": "11/22",
+      "weekday": "週日 (Sun)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-23",
+      "label": "11/23",
+      "weekday": "週一 (Mon)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-24",
+      "label": "11/24",
+      "weekday": "週二 (Tue)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-25",
+      "label": "11/25",
+      "weekday": "週三 (Wed)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-26",
+      "label": "11/26",
+      "weekday": "週四 (Thu)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-27",
+      "label": "11/27",
+      "weekday": "週五 (Fri)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-28",
+      "label": "11/28",
+      "weekday": "週六 (Sat)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-29",
+      "label": "11/29",
+      "weekday": "週日 (Sun)",
+      "visits": 110,
+      "requests": 825,
+      "pageViews": 182
+    },
+    {
+      "date": "2026-11-30",
+      "label": "11/30",
+      "weekday": "週一 (Mon)",
+      "visits": 272,
+      "requests": 1598,
+      "pageViews": 270
+    },
+    {
+      "date": "2026-12-01",
+      "label": "12/01",
+      "weekday": "週二 (Tue)",
+      "visits": 277,
+      "requests": 2713,
+      "pageViews": 304
+    },
+    {
+      "date": "2026-12-02",
+      "label": "12/02",
+      "weekday": "週三 (Wed)",
+      "visits": 81,
+      "requests": 995,
+      "pageViews": 111
+    }
+  ],
+  "dailyTraffic30d": [
+    {
+      "date": "2026-11-03",
+      "label": "11/03",
+      "weekday": "週二 (Tue)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-04",
+      "label": "11/04",
+      "weekday": "週三 (Wed)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-05",
+      "label": "11/05",
+      "weekday": "週四 (Thu)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-06",
+      "label": "11/06",
+      "weekday": "週五 (Fri)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-07",
+      "label": "11/07",
+      "weekday": "週六 (Sat)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-08",
+      "label": "11/08",
+      "weekday": "週日 (Sun)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-09",
+      "label": "11/09",
+      "weekday": "週一 (Mon)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-10",
+      "label": "11/10",
+      "weekday": "週二 (Tue)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-11",
+      "label": "11/11",
+      "weekday": "週三 (Wed)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-12",
+      "label": "11/12",
+      "weekday": "週四 (Thu)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-13",
+      "label": "11/13",
+      "weekday": "週五 (Fri)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-14",
+      "label": "11/14",
+      "weekday": "週六 (Sat)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-15",
+      "label": "11/15",
+      "weekday": "週日 (Sun)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-16",
+      "label": "11/16",
+      "weekday": "週一 (Mon)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-17",
+      "label": "11/17",
+      "weekday": "週二 (Tue)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-18",
+      "label": "11/18",
+      "weekday": "週三 (Wed)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-19",
+      "label": "11/19",
+      "weekday": "週四 (Thu)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-20",
+      "label": "11/20",
+      "weekday": "週五 (Fri)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-21",
+      "label": "11/21",
+      "weekday": "週六 (Sat)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-22",
+      "label": "11/22",
+      "weekday": "週日 (Sun)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-23",
+      "label": "11/23",
+      "weekday": "週一 (Mon)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-24",
+      "label": "11/24",
+      "weekday": "週二 (Tue)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-25",
+      "label": "11/25",
+      "weekday": "週三 (Wed)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-26",
+      "label": "11/26",
+      "weekday": "週四 (Thu)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-27",
+      "label": "11/27",
+      "weekday": "週五 (Fri)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-28",
+      "label": "11/28",
+      "weekday": "週六 (Sat)",
+      "visits": 0,
+      "requests": 0,
+      "pageViews": 0
+    },
+    {
+      "date": "2026-11-29",
+      "label": "11/29",
+      "weekday": "週日 (Sun)",
+      "visits": 110,
+      "requests": 825,
+      "pageViews": 182
+    },
+    {
+      "date": "2026-11-30",
+      "label": "11/30",
+      "weekday": "週一 (Mon)",
+      "visits": 272,
+      "requests": 1598,
+      "pageViews": 270
+    },
+    {
+      "date": "2026-12-01",
+      "label": "12/01",
+      "weekday": "週二 (Tue)",
+      "visits": 277,
+      "requests": 2713,
+      "pageViews": 304
+    },
+    {
+      "date": "2026-12-02",
+      "label": "12/02",
+      "weekday": "週三 (Wed)",
+      "visits": 81,
+      "requests": 995,
+      "pageViews": 111
     }
   ],
   "hourlyTraffic": [
@@ -321,13 +743,13 @@
     {
       "hour": "13:00",
       "visits": 17,
-      "requests": 369
+      "requests": 377
     }
   ],
   "countries": [
     {
       "country": "HK",
-      "count": 1270,
+      "count": 1296,
       "flag": "🇭🇰"
     },
     {
@@ -362,7 +784,7 @@
     },
     {
       "country": "DE",
-      "count": 53,
+      "count": 56,
       "flag": "🇩🇪"
     },
     {

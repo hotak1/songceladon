@@ -1,43 +1,43 @@
 {
-  "updatedAt": "2026-12-06T02:21:56Z",
+  "updatedAt": "2026-12-06T10:49:12Z",
   "r30m": {
-    "visits": 1,
-    "count": 3
+    "visits": 5,
+    "count": 11
   },
   "r1h": {
-    "visits": 2,
-    "count": 6
+    "visits": 10,
+    "count": 22
   },
   "r6h": {
-    "visits": 39,
-    "count": 134
+    "visits": 41,
+    "count": 105
   },
   "r12h": {
-    "visits": 88,
-    "count": 484
+    "visits": 80,
+    "count": 201
   },
   "r24h": {
-    "visits": 16,
-    "count": 42
+    "visits": 62,
+    "count": 189
   },
   "r7d": {
-    "visits": 1215,
-    "count": 9163
+    "visits": 1261,
+    "count": 9310
   },
   "r14d": {
-    "visits": 1325,
-    "count": 9988
+    "visits": 1371,
+    "count": 10135
   },
   "r30d": {
-    "visits": 1325,
-    "count": 9988
+    "visits": 1371,
+    "count": 10135
   },
   "funnel": {
-    "totalVisitors": 16,
-    "productViews": 10,
-    "cartAdditions": 5,
-    "checkoutClicks": 4,
-    "checkoutInitiated": 2,
+    "totalVisitors": 62,
+    "productViews": 43,
+    "cartAdditions": 9,
+    "checkoutClicks": 7,
+    "checkoutInitiated": 3,
     "ordersPlaced": 0
   },
   "categories": [
@@ -83,39 +83,39 @@
   "devices": [
     {
       "device": "Desktop (電腦)",
-      "count": 634,
-      "percentage": 83,
+      "count": 751,
+      "percentage": 81,
       "color": "#2271b1"
     },
     {
       "device": "Mobile (手機)",
-      "count": 130,
-      "percentage": 17,
+      "count": 175,
+      "percentage": 19,
       "color": "#008a20"
     }
   ],
   "sources": [
     {
       "source": "Google Shopping / Search",
-      "count": 7,
+      "count": 27,
       "percentage": 44,
       "color": "#2271b1"
     },
     {
       "source": "Direct (直接訪問)",
-      "count": 5,
+      "count": 19,
       "percentage": 31,
       "color": "#008a20"
     },
     {
       "source": "Social (社交社群)",
-      "count": 3,
+      "count": 10,
       "percentage": 16,
       "color": "#d63638"
     },
     {
       "source": "Referral (外部推薦)",
-      "count": 1,
+      "count": 6,
       "percentage": 9,
       "color": "#8e44ad"
     }
@@ -124,31 +124,31 @@
     {
       "id": 2,
       "name": "Imperial Ru Kiln Crackle Basin (天青釉洗)",
-      "views": 4,
+      "views": 16,
       "conversion": "4.6%"
     },
     {
       "id": 1,
       "name": "Southern Song Cong-Shaped Vase (琮式瓶)",
-      "views": 3,
+      "views": 11,
       "conversion": "3.9%"
     },
     {
       "id": 3,
       "name": "Northern Song Lotus Carved Bowl (刻花蓮花碗)",
-      "views": 2,
+      "views": 8,
       "conversion": "3.2%"
     },
     {
       "id": 4,
       "name": "Song Dynasty Kinuta Mallet Vase (紙槌瓶)",
-      "views": 1,
+      "views": 5,
       "conversion": "2.8%"
     },
     {
       "id": 6,
       "name": "Ru Ware Sky-Blue Narcissus Basin (水仙盆)",
-      "views": 1,
+      "views": 3,
       "conversion": "3.1%"
     }
   ],
@@ -205,9 +205,9 @@
       "date": "2026-12-06",
       "label": "12/06",
       "weekday": "週日 (Sun)",
-      "visits": 16,
-      "requests": 42,
-      "pageViews": 10
+      "visits": 62,
+      "requests": 189,
+      "pageViews": 43
     }
   ],
   "dailyTraffic7d": [
@@ -263,9 +263,9 @@
       "date": "2026-12-06",
       "label": "12/06",
       "weekday": "週日 (Sun)",
-      "visits": 16,
-      "requests": 42,
-      "pageViews": 10
+      "visits": 62,
+      "requests": 189,
+      "pageViews": 43
     }
   ],
   "dailyTraffic14d": [
@@ -377,9 +377,9 @@
       "date": "2026-12-06",
       "label": "12/06",
       "weekday": "週日 (Sun)",
-      "visits": 16,
-      "requests": 42,
-      "pageViews": 10
+      "visits": 62,
+      "requests": 189,
+      "pageViews": 43
     }
   ],
   "dailyTraffic30d": [
@@ -619,52 +619,12 @@
       "date": "2026-12-06",
       "label": "12/06",
       "weekday": "週日 (Sun)",
-      "visits": 16,
-      "requests": 42,
-      "pageViews": 10
+      "visits": 62,
+      "requests": 189,
+      "pageViews": 43
     }
   ],
   "hourlyTraffic": [
-    {
-      "hour": "11:00",
-      "visits": 3,
-      "requests": 11
-    },
-    {
-      "hour": "12:00",
-      "visits": 2,
-      "requests": 9
-    },
-    {
-      "hour": "13:00",
-      "visits": 8,
-      "requests": 26
-    },
-    {
-      "hour": "14:00",
-      "visits": 9,
-      "requests": 27
-    },
-    {
-      "hour": "15:00",
-      "visits": 5,
-      "requests": 22
-    },
-    {
-      "hour": "16:00",
-      "visits": 7,
-      "requests": 17
-    },
-    {
-      "hour": "17:00",
-      "visits": 3,
-      "requests": 15
-    },
-    {
-      "hour": "18:00",
-      "visits": 9,
-      "requests": 18
-    },
     {
       "hour": "19:00",
       "visits": 6,
@@ -743,33 +703,78 @@
     {
       "hour": "10:00",
       "visits": 2,
-      "requests": 6
+      "requests": 10
+    },
+    {
+      "hour": "11:00",
+      "visits": 9,
+      "requests": 24
+    },
+    {
+      "hour": "12:00",
+      "visits": 5,
+      "requests": 11
+    },
+    {
+      "hour": "13:00",
+      "visits": 11,
+      "requests": 26
+    },
+    {
+      "hour": "14:00",
+      "visits": 2,
+      "requests": 5
+    },
+    {
+      "hour": "15:00",
+      "visits": 5,
+      "requests": 18
+    },
+    {
+      "hour": "16:00",
+      "visits": 10,
+      "requests": 22
+    },
+    {
+      "hour": "17:00",
+      "visits": 3,
+      "requests": 12
+    },
+    {
+      "hour": "18:00",
+      "visits": 10,
+      "requests": 22
     }
   ],
   "countries": [
     {
       "country": "RU",
-      "count": 220,
+      "count": 287,
       "flag": "🇷🇺"
     },
     {
-      "country": "NL",
-      "count": 195,
-      "flag": "🇳🇱"
-    },
-    {
       "country": "US",
-      "count": 154,
+      "count": 204,
       "flag": "🇺🇸"
     },
     {
+      "country": "NL",
+      "count": 201,
+      "flag": "🇳🇱"
+    },
+    {
       "country": "SG",
-      "count": 89,
+      "count": 95,
       "flag": "🇸🇬"
     },
     {
+      "country": "CN",
+      "count": 25,
+      "flag": "🇨🇳"
+    },
+    {
       "country": "DE",
-      "count": 16,
+      "count": 18,
       "flag": "🇩🇪"
     },
     {
@@ -783,29 +788,24 @@
       "flag": "🇨🇦"
     },
     {
-      "country": "CN",
+      "country": "KR",
       "count": 11,
-      "flag": "🇨🇳"
+      "flag": "🇰🇷"
     },
     {
-      "country": "KR",
-      "count": 10,
-      "flag": "🇰🇷"
+      "country": "BR",
+      "count": 9,
+      "flag": "🇧🇷"
+    },
+    {
+      "country": "JP",
+      "count": 8,
+      "flag": "🇯🇵"
     },
     {
       "country": "ZA",
       "count": 8,
       "flag": "🌐"
-    },
-    {
-      "country": "JP",
-      "count": 6,
-      "flag": "🇯🇵"
-    },
-    {
-      "country": "BR",
-      "count": 6,
-      "flag": "🇧🇷"
     }
   ]
 }
